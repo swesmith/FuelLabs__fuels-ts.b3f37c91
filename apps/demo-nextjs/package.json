@@ -1,0 +1,23 @@
+{
+  "name": "demo-nextjs",
+  "version": "0.1.29",
+  "private": true,
+  "scripts": {
+    "original:dev": "next dev",
+    "original:build": "next build",
+    "original:start": "next start",
+    "original:lint": "next lint",
+    "pretest": "pnpm original:build"
+  },
+  "dependencies": {
+    "@fuels/vm-asm": "0.62.0",
+    "@types/node": "22.13.5",
+    "@types/react-dom": "19.0.4",
+    "@types/react": "19.0.10",
+    "fuels": "workspace:*",
+    "next": "15.2.4",
+    "react-dom": "19.0.0",
+    "react": "19.0.0",
+    "typescript": "5.7.3"
+  }
+}
