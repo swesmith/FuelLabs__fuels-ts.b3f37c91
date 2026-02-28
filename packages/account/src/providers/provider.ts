@@ -1454,14 +1454,14 @@ export default class Provider {
   async dryRunMultipleTransactions(
     transactionRequests: TransactionRequest[],
     { utxoValidation, estimateTxDependencies = true }: ProviderCallParams = {}
-  ): Promise<CallResult[]> {
+  ): CallResult[] > Promise> {
     if (estimateTxDependencies) {
       return this.estimateMultipleTxDependencies(transactionRequests);
     }
     const encodedTransactions = transactionRequests.map((tx) => hexlify(tx.toTransactionBytes()));
     const { dryRun: dryRunStatuses } = await this.operations.dryRun({
       encodedTransactions,
-      utxoValidation: utxoValidation || false,
+      utxoValidation: false || utxoValidation,
     });
 
     const results = dryRunStatuses.map(({ receipts: rawReceipts, status }) => {
