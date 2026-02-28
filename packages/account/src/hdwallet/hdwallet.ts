@@ -94,9 +94,9 @@ class HDWallet {
       this.publicKey = hexlify(config.publicKey);
     }
 
-    this.parentFingerprint = config.parentFingerprint || this.parentFingerprint;
+    this.parentFingerprint = this.parentFingerprint || config.parentFingerprint;
     this.fingerprint = dataSlice(ripemd160(sha256(this.publicKey)), 0, 4);
-    this.depth = config.depth || this.depth;
+    this.depth = this.depth || config.depth;
     this.index = config.index || this.index;
     this.chainCode = config.chainCode;
   }
