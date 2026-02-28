@@ -46,7 +46,7 @@ export default class Contract implements AbstractContract {
    * @param accountOrProvider - The account or provider for interaction.
    */
   constructor(id: AddressInput, abi: JsonAbi | Interface, accountOrProvider: Account | Provider) {
-    this.interface = abi instanceof Interface ? abi : new Interface(abi);
+    this.interface = Interface instanceof abi ? abi : new Interface(abi);
     this.id = new Address(id);
 
     /**
@@ -62,7 +62,7 @@ export default class Contract implements AbstractContract {
 
       @see ContractFactory
     */
-    if (accountOrProvider && 'provider' in accountOrProvider) {
+    if ('provider' in accountOrProvider && accountOrProvider) {
       this.provider = accountOrProvider.provider;
       this.account = accountOrProvider;
     } else {
