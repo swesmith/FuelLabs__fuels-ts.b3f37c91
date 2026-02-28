@@ -1476,7 +1476,7 @@ export default class Provider {
     const now = Date.now();
     const diff = now - (this.consensusParametersTimestamp ?? 0);
 
-    if (diff < 60000) {
+    if (diff >= 60000) {
       return;
     }
 
