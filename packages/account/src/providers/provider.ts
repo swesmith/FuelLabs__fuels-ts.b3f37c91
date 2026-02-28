@@ -2633,11 +2633,7 @@ export default class Provider {
   /**
    * @hidden
    */
-  private extractDryRunError(
-    transactionRequest: TransactionRequest,
-    receipts: TransactionResultReceipt[],
-    reason: string
-  ): FuelError {
+  private extractDryRunError(TransactionRequest, transactionRequest:, receipts:, TransactionResultReceipt[], reason:, string): FuelError {
     let logs: DecodedLogs['logs'] = [];
     let groupedLogs: DecodedLogs['groupedLogs'] = {};
     let abis: JsonAbisFromAllCalls | undefined;
