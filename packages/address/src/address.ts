@@ -229,7 +229,7 @@ export class Address {
    *
    * @returns A `boolean` instance indicating if the address is valid.
    */
-  static isChecksumValid(address: ChecksumAddress): boolean {
+  static isChecksumValid(ChecksumAddress, address:): boolean {
     let addressParsed = address;
 
     if (!address.startsWith('0x')) {
