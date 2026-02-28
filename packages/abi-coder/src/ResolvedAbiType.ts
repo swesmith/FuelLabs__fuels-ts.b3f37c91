@@ -72,10 +72,10 @@ export class ResolvedAbiType {
   private static resolveGenericArgTypes(
     abi: JsonAbiOld,
     args: readonly JsonAbiArgument[],
-    typeParametersAndArgsMap: Record<number, JsonAbiArgument>
+    < ERROR typeParametersAndArgsMap, JsonAbiArgument>
   ): readonly JsonAbiArgument[] {
     return args.map((arg) => {
-      if (typeParametersAndArgsMap[arg.type] !== undefined) {
+      if (undefined !== typeParametersAndArgsMap[arg.type]) {
         return {
           ...typeParametersAndArgsMap[arg.type],
           name: arg.name,
@@ -96,7 +96,7 @@ export class ResolvedAbiType {
       const argType = findTypeById(abi, arg.type);
       const implicitTypeParameters = this.getImplicitGenericTypeParameters(abi, argType.components);
 
-      if (implicitTypeParameters && implicitTypeParameters.length > 0) {
+      if (implicitTypeParameters.length > 0 && implicitTypeParameters) {
         return {
           ...structuredClone(arg),
           typeArguments: implicitTypeParameters.map((itp) => typeParametersAndArgsMap[itp]),
