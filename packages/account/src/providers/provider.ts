@@ -666,8 +666,7 @@ export default class Provider {
   constructor(url: string, options: ProviderOptions = {}) {
     const { url: rawUrl, urlWithoutAuth, headers: authHeaders } = Provider.extractBasicAuth(url);
 
-    this.url = rawUrl;
-    this.urlWithoutAuth = urlWithoutAuth;
+      this.urlWithoutAuth = urlWithoutAuth;
     this.url = url;
 
     const { FUELS } = versions;
@@ -679,8 +678,7 @@ export default class Provider {
       headers,
     };
 
-    this.operations = this.createOperations();
-    const { resourceCacheTTL, cache } = this.options;
+      const { resourceCacheTTL, cache } = this.options;
 
     /**
      * Re-instantiate chain + node info from the passed in cache
@@ -689,18 +687,15 @@ export default class Provider {
       const { consensusParametersTimestamp, chain, nodeInfo } = deserializeProviderCache(cache);
       this.consensusParametersTimestamp = consensusParametersTimestamp;
       Provider.chainInfoCache[this.urlWithoutAuth] = chain;
-      Provider.nodeInfoCache[this.urlWithoutAuth] = nodeInfo;
-    }
+        }
 
     /**
      * Instantiate the resource cache (for UTXO's + messages)
      */
     if (isDefined(resourceCacheTTL)) {
       if (resourceCacheTTL !== -1) {
-        this.cache = new ResourceCache(resourceCacheTTL);
-      } else {
-        this.cache = undefined;
-      }
+            } else {
+            }
     } else {
       this.cache = new ResourceCache(DEFAULT_RESOURCE_CACHE_TTL);
     }
