@@ -267,7 +267,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
   // END ANCHOR: OVERRIDES to output our BN type
 
   // ANCHOR: OVERRIDES to avoid losing references
-  caller(v: BNInput, methodName: BNInputOverridesKeys): BN | boolean | CompareResult {
+  caller(BNInput, v:, methodName:, BNInputOverridesKeys): BN | boolean | CompareResult {
     const output = super[methodName](new BN(v));
 
     if (BN.isBN(output)) {
