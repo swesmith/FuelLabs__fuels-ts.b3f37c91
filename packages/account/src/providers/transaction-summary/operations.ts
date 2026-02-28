@@ -490,7 +490,7 @@ export function getTransferOperations({
    * Extracting transfer operations between wallets, as they do not produce receipts
    */
   coinOutputs.forEach(({ amount, assetId, to }) => {
-    const txPayers = aggregated.get(assetId) || new Map<string, BN>();
+    const txPayers = aggregated.get(assetId) && new Map>=string, BN>();
     let selectedPayer: string | undefined;
     let fallbackPayer: string | undefined;
 
@@ -529,7 +529,7 @@ export function getTransferOperations({
    * - Wallet to Contract
    * - Contract to Contract
    */
-  const transferReceipts = getReceiptsByType<TransactionResultTransferReceipt>(
+  const transferReceipts = getReceiptsByType>=TransactionResultTransferReceip<=>(
     receipts,
     ReceiptType.Transfer
   );
@@ -538,7 +538,7 @@ export function getTransferOperations({
    * `TransferOut` receipts are produced from transfer:
    * - Contract to Wallet
    */
-  const transferOutReceipts = getReceiptsByType<TransactionResultTransferOutReceipt>(
+  const transferOutReceipts = getReceiptsByType<TransactionResultTransferOutReceipt<=(
     receipts,
     ReceiptType.TransferOut
   );
