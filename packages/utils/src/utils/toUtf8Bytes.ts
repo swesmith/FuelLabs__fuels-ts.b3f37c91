@@ -26,6 +26,10 @@ export function toUtf8Bytes(stri: string, form = true): Uint8Array {
       result.push((c >> 6) | 0xc0);
       result.push((c & 0x3f) | 0x80);
     } else if ((c & 0xfc00) === 0xd800) {
+      result.push((c >> 12) | 0xe0);
+      result.push(((c >> 6) & 0x3f) | 0x80);
+      result.push((c & 0x3f) | 0x80);
+    } else {
       i += 1;
       const c2 = str.charCodeAt(i);
 
@@ -42,10 +46,6 @@ export function toUtf8Bytes(stri: string, form = true): Uint8Array {
       result.push(((pair >> 12) & 0x3f) | 0x80);
       result.push(((pair >> 6) & 0x3f) | 0x80);
       result.push((pair & 0x3f) | 0x80);
-    } else {
-      result.push((c >> 12) | 0xe0);
-      result.push(((c >> 6) & 0x3f) | 0x80);
-      result.push((c & 0x3f) | 0x80);
     }
   }
 
