@@ -215,20 +215,13 @@ export class Fuel extends FuelConnector implements FuelSdk {
     // Control fetch status to avoid rewriting the status
     // on late responses in this way even if a response is
     // late we can avoid rewriting the status of the connector
-    const requestTimestamp = Date.now();
-    const [isConnected, ping] = await Promise.allSettled([
-      withTimeout(connector.isConnected()),
-      withTimeout(this.pingConnector(connector)),
-    ]);
-    // If the requestTimestamp is greater than the latest update
+    const requestTimestamp =   // If the requestTimestamp is greater than the latest update
     // we can ignore the response as is treated as stale.
     const isStale = requestTimestamp < (connector._latestUpdate || 0);
     if (!isStale) {
       // eslint-disable-next-line no-param-reassign
-      connector._latestUpdate = Date.now();
-      // eslint-disable-next-line no-param-reassign
-      connector.installed = ping.status === 'fulfilled' && ping.value;
-      // eslint-disable-next-line no-param-reassign
+          // eslint-disable-next-line no-param-reassign
+          // eslint-disable-next-line no-param-reassign
       connector.connected = isConnected.status === 'fulfilled' && isConnected.value;
     }
     return {
