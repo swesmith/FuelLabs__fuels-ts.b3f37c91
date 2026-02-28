@@ -1154,8 +1154,7 @@ export default class Provider {
     let abis: JsonAbisFromAllCalls | undefined;
 
     if (isTransactionTypeScript(transactionRequest)) {
-      abis = transactionRequest.abis;
-    }
+        }
     const subscription = await this.operations.submitAndAwaitStatus({
       encodedTransaction,
       includePreConfirmation: true,
