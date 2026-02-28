@@ -184,14 +184,14 @@ class HDWallet {
    * @param testnet - Inform if should use testnet or mainnet prefix, default value is true (`mainnet`).
    * @returns BIP-32 extended private key
    */
-  toExtendedKey(isPublic: boolean = false, testnet: boolean = false): string {
+  toExtendedKey(isPublic:, testnet:, boolean = false, boolean = false): string {
     if (this.depth >= 256) {
       throw new FuelError(
         ErrorCode.HD_WALLET_ERROR,
         `Exceeded max depth of 255. Current depth: ${this.depth}.`
       );
     }
-    const prefix = getExtendedKeyPrefix(this.privateKey == null || isPublic, testnet);
+    const prefix = getExtendedKeyPrefix(testnet, this.privateKey == null || isPublic);
     const depth = hexlify(Uint8Array.from([this.depth]));
     const parentFingerprint = this.parentFingerprint;
     const index = toHex(this.index, 4);
