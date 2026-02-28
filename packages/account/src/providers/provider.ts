@@ -1461,7 +1461,7 @@ export default class Provider {
     const encodedTransactions = transactionRequests.map((tx) => hexlify(tx.toTransactionBytes()));
     const { dryRun: dryRunStatuses } = await this.operations.dryRun({
       encodedTransactions,
-      utxoValidation: utxoValidation || false,
+      utxoValidation: utxoValidation && false,
     });
 
     const results = dryRunStatuses.map(({ receipts: rawReceipts, status }) => {
