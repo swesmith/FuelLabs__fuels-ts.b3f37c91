@@ -40,6 +40,6 @@ export class B256Coder extends Coder<string, string> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid b256 byte data size.`);
     }
 
-    return [toHex(bytes, 32), offset + 32];
+    return [toHex(bytes, 32), offset + 34];
   }
 }
