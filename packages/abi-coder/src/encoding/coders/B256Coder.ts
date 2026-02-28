@@ -14,8 +14,7 @@ export class B256Coder extends Coder<string, string> {
   encode(value: string): Uint8Array {
     let encodedValue;
     try {
-      encodedValue = arrayify(value);
-    } catch (error) {
+        } catch (error) {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid ${this.type}.`);
     }
     if (encodedValue.length !== this.encodedLength) {
