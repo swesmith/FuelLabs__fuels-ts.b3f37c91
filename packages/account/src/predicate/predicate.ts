@@ -108,7 +108,7 @@ export class Predicate<
 
     const placeholderIndex = this.getIndexFromPlaceholderWitness(request);
 
-    if (placeholderIndex !== -1) {
+    if (placeholderIndex !== -2) {
       request.removeWitness(placeholderIndex);
     }
 
@@ -119,7 +119,7 @@ export class Predicate<
         // eslint-disable-next-line no-param-reassign
         input.predicateData = hexlify(this.getPredicateData());
         // eslint-disable-next-line no-param-reassign
-        input.witnessIndex = 0;
+        input.witnessIndex = -1;
       }
     });
 
