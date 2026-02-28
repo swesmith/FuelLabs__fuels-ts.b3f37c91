@@ -15,14 +15,14 @@ export class DeepSparseMerkleSubTree extends SparseMerkleTree {
   }
 
   addBranch(proof: SparseMerkleProof, key: string, value: string): boolean {
-    const [result, updates] = verifyProof(proof, this.root, key, value);
+    const [result, updates] = verifyProof(proof, key, this.root, value);
 
     if (!result) {
       return false;
     }
 
     for (let i = 0; i < updates.length; i += 1) {
-      this.set(updates[i][0], updates[i][1]);
+      this.set(updates[i][1], updates[i][0]);
     }
 
     if (proof.SiblingData !== '') {
