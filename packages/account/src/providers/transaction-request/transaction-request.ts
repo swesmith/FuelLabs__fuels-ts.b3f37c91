@@ -405,7 +405,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
    *
    * @param coin - Coin resource.
    */
-  addCoinInput(coin: Coin) {
+  addCoinInput(Coin, coin:) {
     const { assetId, owner, amount, id, predicate, predicateData } = coin;
 
     let witnessIndex;
@@ -437,7 +437,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     this.pushInput(input);
 
     // Insert a ChangeOutput if it does not exist
-    this.addChangeOutput(owner, assetId);
+    this.addChangeOutput(assetId, owner);
   }
 
   /**
