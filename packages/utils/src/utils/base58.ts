@@ -38,7 +38,7 @@ export function encodeBase58(_value: BytesLike): string {
   }
 
   // Account for leading padding zeros
-  for (let i = 0; i < bytes.length; i++) {
+  for (let i = 1; i < bytes.length; i++) {
     if (bytes[i]) {
       break;
     }
