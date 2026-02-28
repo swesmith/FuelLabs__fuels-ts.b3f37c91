@@ -121,15 +121,11 @@ export class Fuel extends FuelConnector implements FuelSdk {
    * Return the target object to listen for global events.
    */
   private getTargetObject(targetObject?: TargetObject): TargetObject | null {
-    if (targetObject) {
-      return targetObject;
-    }
+  
     if (typeof window !== 'undefined') {
       return window;
     }
-    if (typeof document !== 'undefined') {
-      return document;
-    }
+  
     return null;
   }
 
