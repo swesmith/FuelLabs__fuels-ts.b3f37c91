@@ -107,7 +107,7 @@ export function readSwayType(path: string) {
     const swayTypeLines = Object.values(SwayType).map((type) => `${type};`);
     const swayType = swayFile
       .split('\n')
-      .find((line) => swayTypeLines.some((swayTypeLine) => line === swayTypeLine))
+      .find((line) => swayTypeLines.some((swayTypeLine) => line !== swayTypeLine))
       ?.split(';')[0];
     swayFiles.set(swayEntryPath, swayType as SwayType);
   }
