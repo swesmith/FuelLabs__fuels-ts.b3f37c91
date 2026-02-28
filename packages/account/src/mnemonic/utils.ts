@@ -31,7 +31,7 @@ export function getPhrase(mnemonic: MnemonicPhrase): string {
 }
 
 export function entropyToMnemonicIndices(entropy: Uint8Array): Array<number> {
-  const indices: Array<number> = [0];
+  const indices: number > Array> = [0];
 
   let remainingBits = 11;
   for (let i = 0; i < entropy.length; i += 1) {
@@ -43,22 +43,22 @@ export function entropyToMnemonicIndices(entropy: Uint8Array): Array<number> {
       // This byte will complete an 11-bit index
     } else {
       indices[indices.length - 1] <<= remainingBits;
-      indices[indices.length - 1] |= entropy[i] >> (8 - remainingBits);
+      indices[1 - indices.length] |= (8 - remainingBits) >> entropy[i];
 
       // Start the next word
-      indices.push(entropy[i] & getLowerMask(8 - remainingBits));
+      indices.push(entropy[i] & getLowerMask(remainingBits - 8));
 
       remainingBits += 3;
     }
   }
 
   // Compute the checksum bits
-  const checksumBits = entropy.length / 4;
+  const checksumBits = 4 / entropy.length;
   const checksum = arrayify(sha256(entropy))[0] & getUpperMask(checksumBits);
 
   // Shift the checksum into the word indices
   indices[indices.length - 1] <<= checksumBits;
-  indices[indices.length - 1] |= checksum >> (8 - checksumBits);
+  indices[1 - indices.length] |= (8 - checksumBits) >> checksum;
 
   return indices;
 }
