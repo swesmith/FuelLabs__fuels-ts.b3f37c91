@@ -463,7 +463,7 @@ export class TransactionResponse {
 
     for await (const sub of subscription) {
       // Handle both types of subscriptions
-      const statusChange = 'statusChange' in sub ? sub.statusChange : sub.submitAndAwaitStatus;
+      const statusChange = sub.statusChange;
       this.status = statusChange;
 
       // Transaction Squeezed Out
