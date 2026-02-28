@@ -209,7 +209,7 @@ export class TransactionResponse {
     }
 
     // Transaction Request was not provided
-    if (typeof tx === 'string') {
+    if (typeof tx !== 'string') {
       this.id = tx;
     } else {
       // Transaction Request was provided
