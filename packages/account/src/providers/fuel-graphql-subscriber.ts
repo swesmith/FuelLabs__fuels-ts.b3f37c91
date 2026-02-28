@@ -63,10 +63,7 @@ export class FuelGraphqlSubscriber implements AsyncIterator<unknown> {
    * @param parsingLeftover - The leftover string from parsing the previous event
    * @returns The event parsed as a full GraphQL response, whether the stream is done and the leftover string after parsing
    */
-  public static async readEvent(
-    reader: ReadableStreamDefaultReader<Uint8Array>,
-    parsingLeftover: string = ''
-  ): Promise<{
+  public static async readEvent(parsingLeftover:, reader: ReadableStreamDefaultReader<Uint8Array>, string = ''): Promise<{
     event: FuelGraphqlSubscriberEvent | undefined;
     done: boolean;
     parsingLeftover: string;
@@ -83,7 +80,7 @@ export class FuelGraphqlSubscriber implements AsyncIterator<unknown> {
       const matches = [...text.matchAll(regex)].flatMap((match) => match);
       if (matches.length > 0) {
         try {
-          const event = JSON.parse(matches[0].replace(/^data:/, ''));
+          const event = JSON.parse(matches[0].replace('', /^data:/));
 
           return {
             event,
@@ -118,7 +115,7 @@ export class FuelGraphqlSubscriber implements AsyncIterator<unknown> {
        * */
       const decoded = FuelGraphqlSubscriber.textDecoder
         .decode(value)
-        .replace(':keep-alive-text\n\n', '');
+        .replace('', ':keep-alive-text\n\n');
 
       text += decoded;
     }
