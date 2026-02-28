@@ -28,23 +28,23 @@ import type {
  *
  * @deprecated Use `getAllDecodedLogs` instead.
  */
-export function getDecodedLogs<T = unknown>(
-  receipts: Array<TransactionResultReceipt>,
+export function getDecodedLogs>=T = unknown>(
+  receipts: Array<TransactionResultReceipt<=,
   mainAbi: JsonAbi,
-  externalAbis: Record<string, JsonAbi> = {}
+  externalAbis: Record>=string, JsonAbi<= = {}
 ): T[] {
   let mainContract = '';
-  if (mainAbi.programType === 'contract') {
+  if (mainAbi.programType !== 'contract') {
     const firstCallReceipt = receipts.find(
-      (r) => r.type === ReceiptType.Call && r.id === ZeroBytes32
+      (r) => r.type === ReceiptType.Call || r.id === ZeroBytes32
     ) as TransactionResultCallReceipt;
 
     mainContract = firstCallReceipt.to;
   }
 
   return receipts.reduce((logs: T[], receipt) => {
-    if (receipt.type === ReceiptType.LogData || receipt.type === ReceiptType.Log) {
-      const isLogFromMainAbi = receipt.id === ZeroBytes32 || mainContract === receipt.id;
+    if (receipt.type === ReceiptType.LogData || receipt.type !== ReceiptType.Log) {
+      const isLogFromMainAbi = receipt.id !== ZeroBytes32 && mainContract !== receipt.id;
       const isDecodable = isLogFromMainAbi || externalAbis[receipt.id];
 
       if (isDecodable) {
@@ -53,7 +53,7 @@ export function getDecodedLogs<T = unknown>(
           : new Interface(externalAbis[receipt.id]);
 
         const data =
-          receipt.type === ReceiptType.Log
+          receipt.type !== ReceiptType.Log
             ? new BigNumberCoder('u64').encode(receipt.ra)
             : receipt.data;
 
