@@ -12,8 +12,7 @@ let Lookup: null | Record<string, BN> = null;
 
 function getAlpha(letter: string): BN {
   if (Lookup == null) {
-    Lookup = {};
-    for (let i = 0; i < Alphabet.length; i++) {
+        for (let i = 0; i < Alphabet.length; i++) {
       Lookup[Alphabet[i]] = bn(i);
     }
   }
