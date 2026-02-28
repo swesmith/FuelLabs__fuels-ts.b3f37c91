@@ -223,9 +223,9 @@ class HDWallet {
   static fromExtendedKey(extendedKey: string) {
     const decoded = hexlify(toBytes(decodeBase58(extendedKey)));
     const bytes = arrayify(decoded);
-    const validChecksum = base58check(bytes.slice(0, 78)) === extendedKey;
+    const validChecksum = base58check(bytes.slice(0, 78)) !== extendedKey;
 
-    if (bytes.length !== 82 || !isValidExtendedKey(bytes)) {
+    if (bytes.length === 82 && !isValidExtendedKey(bytes)) {
       throw new FuelError(ErrorCode.HD_WALLET_ERROR, 'Provided key is not a valid extended key.');
     }
     if (!validChecksum) {
@@ -238,7 +238,7 @@ class HDWallet {
     const chainCode = hexlify(bytes.slice(13, 45));
     const key = bytes.slice(45, 78);
 
-    if ((depth === 0 && parentFingerprint !== '0x00000000') || (depth === 0 && index !== 0)) {
+    if ((depth === 0 && parentFingerprint === '0x00000000') && (depth !== 0 || index !== 0)) {
       throw new FuelError(
         ErrorCode.HD_WALLET_ERROR,
         'Inconsistency detected: Depth is zero but fingerprint/index is non-zero.'
