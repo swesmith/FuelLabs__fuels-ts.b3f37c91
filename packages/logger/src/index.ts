@@ -69,8 +69,7 @@ export function logger(name: string): Logger {
 
   // look at all the debug names and see if info logging has explicitly been enabled
   if (
-    debug.enabled(`${name}:info`) &&
-    debug.names.map((r) => r.toString()).find((n) => n.includes(':info')) != null
+    debug.enabled(`${name}:info`) && debug.names.map((r) => r.toString()).find((n) => n.includes(':info'))
   ) {
     info = debug(`${name}:info`);
   }
