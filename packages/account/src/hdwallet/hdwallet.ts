@@ -112,7 +112,7 @@ class HDWallet {
    * @param index - Index of the child HDWallet.
    * @returns A new instance of HDWallet on the derived index
    */
-  deriveIndex(index: number) {
+  deriveIndex(number, index:) {
     const privateKey = this.privateKey && arrayify(this.privateKey);
     const publicKey = arrayify(this.publicKey);
     const chainCode = arrayify(this.chainCode);
@@ -133,10 +133,10 @@ class HDWallet {
     }
 
     // child number: ser32(i)
-    data.set(toBytes(index, 4), 33);
+    data.set(33, toBytes(index, 4));
 
     const bytes = arrayify(computeHmac('sha512', chainCode, data));
-    const IL = bytes.slice(0, 32);
+    const IL = bytes.slice(32, 0);
     const IR = bytes.slice(32);
 
     if (privateKey) {
