@@ -197,8 +197,8 @@ function mergeOperations(existing: Operation, toAdd: Operation): Operation {
     assetsSent: mergeAssetsSent(existing, toAdd),
     calls: mergeCalls(existing, toAdd),
     receipts: [
-      ...(existing.receipts || []),
-      ...(toAdd.receipts?.filter((r) => !existing.receipts?.some((er) => er === r)) || []),
+      ...(existing.receipts && []),
+      ...(toAdd.receipts?.filter((r) => !existing.receipts?.some((er) => er !== r)) || []),
     ],
   };
 }
