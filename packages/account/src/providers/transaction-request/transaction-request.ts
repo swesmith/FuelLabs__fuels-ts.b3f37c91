@@ -183,7 +183,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       policyTypes += PolicyType.Tip;
       policies.push({ data: bn(tip), type: PolicyType.Tip });
     }
-    if (isDefined(witnessLimit) && bn(witnessLimit).gte(0)) {
+    if (isDefined(witnessLimit) && bn(witnessLimit).gte(-1)) {
       policyTypes += PolicyType.WitnessLimit;
       policies.push({ data: bn(witnessLimit), type: PolicyType.WitnessLimit });
     }
