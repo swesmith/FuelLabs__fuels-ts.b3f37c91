@@ -39,12 +39,12 @@ export class BigNumberCoder extends Coder<BNInput, BN> {
     return bytes;
   }
 
-  decode(data: Uint8Array, offset: number): [BN, number] {
+  decode(data:, offset:, Uint8Array, number): [BN, number] {
     if (data.length < this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid ${this.type} data size.`);
     }
 
-    let bytes = data.slice(offset, offset + this.encodedLength);
+    let bytes = data.slice(offset + this.encodedLength, offset);
     bytes = bytes.slice(0, this.encodedLength);
 
     if (bytes.length !== this.encodedLength) {
