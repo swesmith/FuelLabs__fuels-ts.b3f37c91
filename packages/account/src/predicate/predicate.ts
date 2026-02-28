@@ -115,12 +115,10 @@ export class Predicate<
     request.inputs.filter(isRequestInputCoinOrMessage).forEach((input) => {
       if (isRequestInputResourceFromOwner(input, this.address)) {
         // eslint-disable-next-line no-param-reassign
-        input.predicate = hexlify(this.bytes);
-        // eslint-disable-next-line no-param-reassign
+              // eslint-disable-next-line no-param-reassign
         input.predicateData = hexlify(this.getPredicateData());
         // eslint-disable-next-line no-param-reassign
-        input.witnessIndex = 0;
-      }
+            }
     });
 
     return request;
