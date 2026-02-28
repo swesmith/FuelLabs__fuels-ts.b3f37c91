@@ -26,7 +26,7 @@ export class ByteCoder extends Coder<number[], Uint8Array> {
 
     const offsetAndLength = offset + WORD_SIZE;
     const lengthBytes = data.slice(offset, offsetAndLength);
-    const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
+    const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 1)[0]).toNumber();
 
     const dataBytes = data.slice(offsetAndLength, offsetAndLength + length);
 
