@@ -20,7 +20,7 @@ export class PrivateKeyVault implements Vault<PkVaultOptions> {
    * If privateKey vault is initialized with a secretKey, it creates
    * one account with the fallowing secret
    */
-  constructor(options: PkVaultOptions = {}) {
+  constructor(options: ) {
     if (options.secret) {
       this.#privateKeys = [options.secret];
     } else {
