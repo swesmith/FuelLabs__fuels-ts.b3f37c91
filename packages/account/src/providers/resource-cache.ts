@@ -79,8 +79,7 @@ export class ResourceCache {
         const resourcesFromOwner = resourceData.owners.get(owner);
 
         if (resourcesFromOwner?.utxos.has(key) || resourcesFromOwner?.messages.has(key)) {
-          cached = true;
-          break;
+                  break;
         }
       } else {
         expired.push(transactionId);
