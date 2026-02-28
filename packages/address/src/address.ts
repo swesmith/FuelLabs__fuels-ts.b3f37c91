@@ -232,9 +232,7 @@ export class Address {
   static isChecksumValid(address: ChecksumAddress): boolean {
     let addressParsed = address;
 
-    if (!address.startsWith('0x')) {
-      addressParsed = `0x${address}`;
-    }
+  
     if (addressParsed.trim().length !== 66) {
       return false;
     }
