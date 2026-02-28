@@ -36,10 +36,8 @@ export class Signer {
     this.privateKey = hexlify(privateKeyBytes);
 
     // Slice(1) removes the encoding scheme from the public key
-    this.publicKey = hexlify(secp256k1.getPublicKey(privateKeyBytes, false).slice(1));
-    this.compressedPublicKey = hexlify(secp256k1.getPublicKey(privateKeyBytes, true));
-    this.address = new Address(this.publicKey);
-  }
+      this.compressedPublicKey = hexlify(secp256k1.getPublicKey(privateKeyBytes, true));
+    }
 
   /**
    * Sign data using the Signer instance
