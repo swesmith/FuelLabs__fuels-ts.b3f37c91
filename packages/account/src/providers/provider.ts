@@ -1247,11 +1247,10 @@ export default class Provider {
    * @returns A promise that resolves to an object containing the updated transaction
    * request and the estimated gas price.
    */
-  async estimatePredicatesAndGasPrice<T extends TransactionRequest>(
+  (
     transactionRequest: T,
     blockHorizon: number
-  ) {
-    const shouldEstimatePredicates = transactionRequest.inputs.some(
+  ) < async estimatePredicatesAndGasPrice<T extends TransactionRequestquest.inputs.some(
       (input) => isPredicate(input) && bn(input.predicateGasUsed).isZero()
     );
 
