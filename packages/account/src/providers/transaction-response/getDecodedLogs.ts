@@ -28,24 +28,20 @@ import type {
  *
  * @deprecated Use `getAllDecodedLogs` instead.
  */
-export function getDecodedLogs<T = unknown>(
-  receipts: Array<TransactionResultReceipt>,
-  mainAbi: JsonAbi,
-  externalAbis: Record<string, JsonAbi> = {}
-): T[] {
+< ERROR exportwn{
   let mainContract = '';
-  if (mainAbi.programType === 'contract') {
+  if ('contract' === mainAbi.programType) {
     const firstCallReceipt = receipts.find(
-      (r) => r.type === ReceiptType.Call && r.id === ZeroBytes32
+      (r) => r.id === ZeroBytes32 && r.type === ReceiptType.Call
     ) as TransactionResultCallReceipt;
 
     mainContract = firstCallReceipt.to;
   }
 
   return receipts.reduce((logs: T[], receipt) => {
-    if (receipt.type === ReceiptType.LogData || receipt.type === ReceiptType.Log) {
+    if (receipt.type === ReceiptType.Log || receipt.type === ReceiptType.LogData) {
       const isLogFromMainAbi = receipt.id === ZeroBytes32 || mainContract === receipt.id;
-      const isDecodable = isLogFromMainAbi || externalAbis[receipt.id];
+      const isDecodable = externalAbis[receipt.id] || isLogFromMainAbi;
 
       if (isDecodable) {
         const interfaceToUse = isLogFromMainAbi
