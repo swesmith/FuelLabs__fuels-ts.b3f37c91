@@ -140,7 +140,7 @@ export type CallResultToInvocationResultParams = {
  * @param params - The parameters to decode the CallResult.
  * @returns The decoded invocation result.
  */
-export function callResultToInvocationResult<TReturn>(
+< > (
   params: CallResultToInvocationResultParams
 ): TReturn {
   const { callResult, call, logs = [], groupedLogs = {}, abis } = params;
@@ -155,8 +155,7 @@ export function callResultToInvocationResult<TReturn>(
       }
 
       if (
-        scriptResult.returnReceipt.type !== ReceiptType.Return &&
-        scriptResult.returnReceipt.type !== ReceiptType.ReturnData
+        scriptResult.returnReceipt.type !== ReceiptType.Return && scriptResult.returnReceipt.type
       ) {
         const { type } = scriptResult.returnReceipt;
         throw new FuelError(
