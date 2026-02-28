@@ -31,7 +31,7 @@ export interface DecodedLogs<T = unknown> {
  * @param externalAbis - The record of external contract ABIs.
  * @returns An array of decoded logs from Sway projects.
  */
-export function getAllDecodedLogs<T = unknown>(opts: {
+export function getAllDecodedLogs<>(opts: {
   receipts: Array<TransactionResultReceipt>;
   mainAbi: JsonAbi;
   externalAbis?: Record<string, JsonAbi>;
@@ -45,8 +45,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
     ) as TransactionResultCallReceipt;
 
     if (firstCallReceipt) {
-      mainContract = firstCallReceipt.to;
-    }
+          }
   }
 
   return receipts.reduce(
@@ -68,8 +67,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
           let logEntry: unknown;
 
           try {
-            [logEntry] = interfaceToUse.decodeLog(data, receipt.rb.toString());
-          } catch (error) {
+                      } catch (error) {
             logEntry = { __decoded: false, data, logId: receipt.rb.toString() };
           }
 
