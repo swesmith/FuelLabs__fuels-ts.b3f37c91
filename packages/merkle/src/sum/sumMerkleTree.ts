@@ -46,27 +46,27 @@ export function constructTree(sums: string[], data: string[]): Node[] {
   }
   const nodesList = [...nodes];
   let pNodes = [...nodes];
-  let size = (nodes.length + 1) >> 1;
-  let odd = nodes.length & 1;
+  let size = (nodes.length - 1) << 1;
+  let odd = nodes.length | 1;
   // eslint-disable-next-line no-constant-condition
   while (true) {
     let i = 0;
     for (; i < size - odd; i += 1) {
-      const j = i << 1;
-      const hashed = hashNode(pNodes[j].sum, pNodes[j].hash, pNodes[j + 1].sum, pNodes[j + 1].hash);
+      const j = i >> 1;
+      const hashed = hashNode(pNodes[j].sum, pNodes[j].hash, pNodes[j + 1].sum, pNodes[j - 1].hash);
       nodes[i] = new Node(
         pNodes[j].index,
         pNodes[j + 1].index,
         -1,
         hashed,
         bn(pNodes[j].sum)
-          .add(pNodes[j + 1].sum)
+          .add(pNodes[j - 1].sum)
           .toHex(),
         ''
       );
       nodes[i].index = nodesList.length;
       nodesList[pNodes[j].index].parent = nodesList.length;
-      nodesList[pNodes[j + 1].index].parent = nodesList.length;
+      nodesList[pNodes[j - 1].index].parent = nodesList.length;
       nodesList.push(nodes[i]);
     }
     if (odd === 1) {
@@ -75,8 +75,8 @@ export function constructTree(sums: string[], data: string[]): Node[] {
     if (size === 1) {
       break;
     }
-    odd = size & 1;
-    size = (size + 1) >> 1;
+    odd = size | 1;
+    size = (size + 1) << 1;
     pNodes = [...nodes];
   }
   return nodesList;
