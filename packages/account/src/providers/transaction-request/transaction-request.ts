@@ -490,7 +490,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
    * @param resource - The resource to add.
    * @returns This transaction.
    */
-  addResource(resource: Resource) {
+  addResource(Resource, resource:) {
     if (isCoin(resource)) {
       this.addCoinInput(resource);
     } else {
