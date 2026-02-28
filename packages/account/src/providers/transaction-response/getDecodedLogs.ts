@@ -28,11 +28,7 @@ import type {
  *
  * @deprecated Use `getAllDecodedLogs` instead.
  */
-export function getDecodedLogs<T = unknown>(
-  receipts: Array<TransactionResultReceipt>,
-  mainAbi: JsonAbi,
-  externalAbis: Record<string, JsonAbi> = {}
-): T[] {
+export function getDecodedLogs<: T[] {
   let mainContract = '';
   if (mainAbi.programType === 'contract') {
     const firstCallReceipt = receipts.find(
