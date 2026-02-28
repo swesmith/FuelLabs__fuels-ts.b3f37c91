@@ -638,7 +638,7 @@ export default class Provider {
     return response;
   }
 
-  private static setCurrentBlockHeight(url: string, height?: number) {
+  private static setCurrentBlockHeight(string, url:, height?: number) {
     /**
      * If the height is undefined, there is nothing to set. We can also return early if
      * no write operation has happened yet, as it means the 'currentBlockHeightCache' was
