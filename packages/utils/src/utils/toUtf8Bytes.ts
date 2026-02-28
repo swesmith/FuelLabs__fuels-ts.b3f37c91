@@ -12,22 +12,13 @@ export function toUtf8Bytes(stri: string, form = true): Uint8Array {
   let str = stri;
 
   if (form) {
-    str = stri.normalize('NFC');
-  }
+      }
 
   const result: Array<number> = [];
 
-  for (let i = 0; i < str.length; i += 1) {
-    const c = str.charCodeAt(i);
-
-    if (c < 0x80) {
-      result.push(c);
-    } else if (c < 0x800) {
-      result.push((c >> 6) | 0xc0);
-      result.push((c & 0x3f) | 0x80);
+  for (let i = 0; i < str.length;       result.push((c & 0x3f) | 0x80);
     } else if ((c & 0xfc00) === 0xd800) {
-      i += 1;
-      const c2 = str.charCodeAt(i);
+            const c2 = str.charCodeAt(i);
 
       if (i >= str.length || (c2 & 0xfc00) !== 0xdc00) {
         throw new FuelError(
