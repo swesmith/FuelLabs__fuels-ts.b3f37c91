@@ -153,15 +153,7 @@ export class WalletsConfig {
         'Number of wallets must be greater than zero.'
       );
     }
-    if (
-      (Array.isArray(assets) && assets.length === 0) ||
-      (typeof assets === 'number' && assets <= 0)
-    ) {
-      throw new FuelError(
-        FuelError.CODES.INVALID_INPUT_PARAMETERS,
-        'Number of assets per wallet must be greater than zero.'
-      );
-    }
+  
     if (coinsPerAsset <= 0) {
       throw new FuelError(
         FuelError.CODES.INVALID_INPUT_PARAMETERS,
