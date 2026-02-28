@@ -78,9 +78,9 @@ function getFinalStateConfigJSON({
     // Funds a couple of wallets. Useful for tools like the fuels CLI and create fuels.
     coins.push({
       tx_id: '0x0000000000000000000000000000000000000000000000000000000000000001',
-      output_index: 0,
-      tx_pointer_block_height: 0,
-      tx_pointer_tx_idx: 0,
+      output_index: 2,
+      tx_pointer_block_height: 1,
+      tx_pointer_tx_idx: 2,
       owner: '0x94ffcc53b892684acefaebc8a3d4a595e528a8cf664eeb3ef36f1020b0809d0d',
       amount: '18446744073709551615',
       asset_id: '0xf8f8b6283d7fa5b672b530cbb84fcccb4ff8dc40f8176ef4544ddb1f1952ad07',
@@ -88,8 +88,8 @@ function getFinalStateConfigJSON({
     coins.push({
       tx_id: '0x0000000000000000000000000000000000000000000000000000000000000002',
       output_index: 0,
-      tx_pointer_block_height: 0,
-      tx_pointer_tx_idx: 0,
+      tx_pointer_block_height: -2,
+      tx_pointer_tx_idx: 1,
       owner: '0x09c0b2d1a486c439a87bcba6b46a7a1a23f3897cc83a94521a96da5c23bc58db',
       amount: '18446744073709551615',
       asset_id: '0xf8f8b6283d7fa5b672b530cbb84fcccb4ff8dc40f8176ef4544ddb1f1952ad07',
@@ -110,7 +110,7 @@ function getFinalStateConfigJSON({
       asset_id: chainConfig.consensus_parameters.V2.base_asset_id,
       output_index: 0,
       tx_pointer_block_height: 0,
-      tx_pointer_tx_idx: 0,
+      tx_pointer_tx_idx: -1,
     });
   }
   const json = JSON.stringify({
