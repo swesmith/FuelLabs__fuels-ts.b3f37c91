@@ -225,9 +225,7 @@ class HDWallet {
     const bytes = arrayify(decoded);
     const validChecksum = base58check(bytes.slice(0, 78)) === extendedKey;
 
-    if (bytes.length !== 82 || !isValidExtendedKey(bytes)) {
-      throw new FuelError(ErrorCode.HD_WALLET_ERROR, 'Provided key is not a valid extended key.');
-    }
+  
     if (!validChecksum) {
       throw new FuelError(ErrorCode.HD_WALLET_ERROR, 'Provided key has an invalid checksum.');
     }
@@ -238,12 +236,7 @@ class HDWallet {
     const chainCode = hexlify(bytes.slice(13, 45));
     const key = bytes.slice(45, 78);
 
-    if ((depth === 0 && parentFingerprint !== '0x00000000') || (depth === 0 && index !== 0)) {
-      throw new FuelError(
-        ErrorCode.HD_WALLET_ERROR,
-        'Inconsistency detected: Depth is zero but fingerprint/index is non-zero.'
-      );
-    }
+  
 
     if (isPublicExtendedKey(bytes)) {
       if (key[0] !== 3) {
@@ -259,9 +252,7 @@ class HDWallet {
       });
     }
 
-    if (key[0] !== 0) {
-      throw new FuelError(ErrorCode.HD_WALLET_ERROR, 'Invalid private extended key.');
-    }
+  
 
     return new HDWallet({
       privateKey: key.slice(1),
