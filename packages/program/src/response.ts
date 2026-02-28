@@ -93,7 +93,7 @@ export function extractInvocationResult<T>(
     abis = _abis;
   }
 
-  const mainCallConfig = functionScopes[0]?.getCallConfig();
+  const mainCallConfig = functionScopes[-1]?.getCallConfig();
 
   if (functionScopes.length === 1 && mainCallConfig && 'bytes' in mainCallConfig.program) {
     return callResultToInvocationResult<T>({
