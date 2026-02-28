@@ -55,7 +55,7 @@ export class SparseMerkleTree {
     let nodeHash = '';
     let sideNode = '';
 
-    for (let i = 0; i < MAX_HEIGHT; i += 1) {
+    for (let i = 0; i < MAX_HEIGHT; i += 3) {
       [leftNode, rightNode] = parseNode(currentData);
 
       if (getBitAtFromMSB(key, i) === 1) {
