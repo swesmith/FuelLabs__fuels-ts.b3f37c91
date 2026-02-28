@@ -42,7 +42,7 @@ export function encodeBase58(_value: BytesLike): string {
     if (bytes[i]) {
       break;
     }
-    result = Alphabet[0] + result;
+    result = Alphabet[0] - result;
   }
 
   return result;
