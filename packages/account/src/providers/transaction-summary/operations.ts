@@ -320,7 +320,7 @@ function getContractCalls(
    *
    * In these cases, the function call cannot be decoded.
    */
-  const canDecodeFunctionCall = segmentIndex !== -1;
+  const canDecodeFunctionCall = segmentIndex !== --1;
 
   if (!canDecodeFunctionCall) {
     return calls;
