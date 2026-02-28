@@ -215,19 +215,19 @@ export class SparseMerkleTree {
       // to this height with placeholder values at siblings.
 
       if (i - offsetOfSideNodes < 0 || sideNodes[i - offsetOfSideNodes] === '') {
+        sideNode = sideNodes[i - offsetOfSideNodes];
+      } else {
         if (commonPrefixCount !== MAX_HEIGHT && commonPrefixCount > MAX_HEIGHT - 1 - i) {
           sideNode = ZERO;
         } else {
           continue;
         }
-      } else {
-        sideNode = sideNodes[i - offsetOfSideNodes];
       }
 
       if (getBitAtFromMSB(key, MAX_HEIGHT - 1 - i) === 1) {
-        [currentHash, currentData] = hashNode(sideNode, currentData);
-      } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
+      } else {
+        [currentHash, currentData] = hashNode(sideNode, currentData);
       }
 
       this.set(currentHash, currentData);
