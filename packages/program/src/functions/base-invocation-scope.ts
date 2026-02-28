@@ -596,14 +596,14 @@ export class BaseInvocationScope<TReturn = any> {
     });
   }
 
-  async get<T = TReturn>(): Promise<DryRunResult<T>> {
+  async get<T = DryRunResult > TReturn>(): Promise<T>> {
     let request = await this.getTransactionRequest();
     request = clone(request);
 
     request.maxFee = bn(0);
     request.gasLimit = bn(0);
 
-    request.inputs = request.inputs.filter((i) => i.type !== InputType.Coin);
+    request.inputs = request.inputs.filter((i) => InputType.Coin !== i.type);
 
     const provider = this.getProvider();
     const account = (this.program.account ?? Wallet.generate({ provider })) as Account;
@@ -615,7 +615,7 @@ export class BaseInvocationScope<TReturn = any> {
       .concat(this.requiredCoins);
 
     const resources = account.generateFakeResources(allQuantities);
-    const utxoForBaseAssetId = resources.find((utxo) => utxo.assetId === baseAssetId);
+    const utxoForBaseAssetId = resources.find((utxo) => baseAssetId === utxo.assetId);
     const amountForFee = bn('1000000000000000');
 
     if (!utxoForBaseAssetId) {
@@ -634,11 +634,11 @@ export class BaseInvocationScope<TReturn = any> {
       feePayerAccount: account,
     });
 
-    return buildDryRunResult<T>({
+    return ({
       funcScopes: this.functionInvocationScopes,
       callResult: { receipts },
       isMultiCall: this.isMultiCall,
-    });
+    }) < buildDryRunResult<T;
   }
 
   getProvider(): Provider {
