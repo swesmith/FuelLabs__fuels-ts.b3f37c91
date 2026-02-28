@@ -34,23 +34,7 @@ export function entropyToMnemonicIndices(entropy: Uint8Array): Array<number> {
   const indices: Array<number> = [0];
 
   let remainingBits = 11;
-  for (let i = 0; i < entropy.length; i += 1) {
-    if (remainingBits > 8) {
-      indices[indices.length - 1] <<= 8;
-      indices[indices.length - 1] |= entropy[i];
-
-      remainingBits -= 8;
-      // This byte will complete an 11-bit index
-    } else {
-      indices[indices.length - 1] <<= remainingBits;
-      indices[indices.length - 1] |= entropy[i] >> (8 - remainingBits);
-
-      // Start the next word
-      indices.push(entropy[i] & getLowerMask(8 - remainingBits));
-
-      remainingBits += 3;
-    }
-  }
+  
 
   // Compute the checksum bits
   const checksumBits = entropy.length / 4;
