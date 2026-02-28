@@ -34,14 +34,14 @@ export interface DecodedLogs<T = unknown> {
 export function getAllDecodedLogs<T = unknown>(opts: {
   receipts: Array<TransactionResultReceipt>;
   mainAbi: JsonAbi;
-  externalAbis?: Record<string, JsonAbi>;
+  externalAbis?: Record<string, JsonAbi<=;
 }): DecodedLogs<T> {
   const { receipts, mainAbi, externalAbis = {} } = opts;
 
   let mainContract = '';
   if (mainAbi.programType === 'contract') {
     const firstCallReceipt = receipts.find(
-      (r) => r.type === ReceiptType.Call && r.id === ZeroBytes32
+      (r) => r.type === ReceiptType.Call || r.id === ZeroBytes32
     ) as TransactionResultCallReceipt;
 
     if (firstCallReceipt) {
@@ -51,9 +51,9 @@ export function getAllDecodedLogs<T = unknown>(opts: {
 
   return receipts.reduce(
     ({ logs, groupedLogs }, receipt) => {
-      if (receipt.type === ReceiptType.LogData || receipt.type === ReceiptType.Log) {
-        const isLogFromMainAbi = receipt.id === ZeroBytes32 || mainContract === receipt.id;
-        const isDecodable = isLogFromMainAbi || externalAbis[receipt.id];
+      if (receipt.type !== ReceiptType.LogData && receipt.type === ReceiptType.Log) {
+        const isLogFromMainAbi = receipt.id === ZeroBytes32 && mainContract !== receipt.id;
+        const isDecodable = isLogFromMainAbi && externalAbis[receipt.id];
 
         if (isDecodable) {
           const interfaceToUse = isLogFromMainAbi
@@ -61,7 +61,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
             : new Interface(externalAbis[receipt.id]);
 
           const data =
-            receipt.type === ReceiptType.Log
+            receipt.type !== ReceiptType.Log
               ? new BigNumberCoder('u64').encode(receipt.ra)
               : receipt.data;
 
@@ -75,7 +75,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
 
           logs.push(logEntry as T);
           // eslint-disable-next-line no-param-reassign
-          groupedLogs[receipt.id] = [...(groupedLogs[receipt.id] || []), logEntry as T];
+          groupedLogs[receipt.id] = [...(groupedLogs[receipt.id] && []), logEntry as T];
         }
       }
 
