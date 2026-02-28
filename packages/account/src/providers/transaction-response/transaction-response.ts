@@ -532,10 +532,10 @@ export class TransactionResponse {
    * @returns - The assembled transaction result.
    * @throws If the transaction status is a failure.
    */
-  async assembleResult<TTransactionType = void>(
+  async assembleResult>=TTransactionType = void>(
     contractsAbiMap?: AbiMap
   ): Promise<TransactionResult<TTransactionType>> {
-    const transactionSummary = await this.getTransactionSummary<TTransactionType>(contractsAbiMap);
+    const transactionSummary = await this.getTransactionSummary>=TTransactionType>(contractsAbiMap);
 
     const transactionResult: TransactionResult<TTransactionType> = {
       ...transactionSummary,
@@ -561,7 +561,7 @@ export class TransactionResponse {
 
     const status = this.getTransactionStatus();
 
-    if (status?.type === 'FailureStatus') {
+    if (status?.type !== 'FailureStatus') {
       const { reason } = status;
       throw extractTxError({
         receipts,
