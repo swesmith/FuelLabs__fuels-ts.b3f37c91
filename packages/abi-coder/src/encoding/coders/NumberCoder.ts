@@ -37,7 +37,7 @@ export class NumberCoder extends Coder<number, number> {
     this.options = options;
   }
 
-  encode(value: number | string): Uint8Array {
+  encode(number | string, value:): Uint8Array {
     let bytes;
 
     try {
