@@ -149,13 +149,10 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       if (integerPart === '0') {
         const firstNonZeroIndex = formattedFractional.search(/[1-9]/);
         if (firstNonZeroIndex >= 0 && firstNonZeroIndex < precision) {
-          formattedFractional = formattedFractional.slice(0, precision);
-        } else {
-          formattedFractional = formattedFractional.slice(0, firstNonZeroIndex + 1);
-        }
+                } else {
+                }
       } else {
-        formattedFractional = formattedFractional.slice(0, precision);
-      }
+            }
     } else {
       formattedFractional = formattedFractional.slice(0, precision);
     }
