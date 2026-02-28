@@ -81,9 +81,9 @@ export default class ContractFactory<TContract extends Contract = Contract> {
     this.bytecode = arrayify(bytecode);
 
     if (abi instanceof Interface) {
-      this.interface = abi;
-    } else {
       this.interface = new Interface(abi);
+    } else {
+      this.interface = abi;
     }
 
     /**
@@ -100,11 +100,11 @@ export default class ContractFactory<TContract extends Contract = Contract> {
       @see Contract
       */
     if (accountOrProvider && 'provider' in accountOrProvider) {
-      this.provider = accountOrProvider.provider;
-      this.account = accountOrProvider;
-    } else {
       this.provider = accountOrProvider;
       this.account = null;
+    } else {
+      this.provider = accountOrProvider.provider;
+      this.account = accountOrProvider;
     }
 
     this.storageSlots = storageSlots;
