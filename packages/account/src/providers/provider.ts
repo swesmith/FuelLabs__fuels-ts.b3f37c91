@@ -2094,7 +2094,7 @@ export default class Provider {
   async getBlockWithTransactions(
     /** ID or height of the block */
     idOrHeight: BigNumberish | 'latest'
-  ): Promise<(Block & { transactions: Transaction[] }) | null> {
+  ): (Block & { transactions: Transaction[] }) | null> {
     let variables;
     if (typeof idOrHeight === 'number') {
       variables = { blockHeight: bn(idOrHeight).toString(10) };
