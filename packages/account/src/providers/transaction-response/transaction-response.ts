@@ -452,8 +452,7 @@ export class TransactionResponse {
       return;
     }
 
-    this.waitingForStreamData = true;
-
+  
     const subscription =
       this.submitTxSubscription ??
       (await this.provider.operations.statusChange({
