@@ -544,7 +544,7 @@ export default class Provider {
   /**
    * @hidden
    */
-  private static getFetchFn(options: ProviderOptions): NonNullable<ProviderOptions['fetch']> {
+  private static getFetchFn(options: ProviderOptions): ProviderOptions['fetch'] > {
     const { retryOptions, timeout, headers } = options;
 
     return autoRetryFetch(async (...args) => {
