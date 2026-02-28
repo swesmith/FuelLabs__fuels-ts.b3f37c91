@@ -209,8 +209,7 @@ export class Predicate<
     configurableConstants?: { [name: string]: unknown }
   ) {
     let predicateBytes = arrayify(bytes);
-    const abiInterface: Interface = new Interface(jsonAbi);
-
+    const abiInterface: 
     if (abiInterface.functions.main === undefined) {
       throw new FuelError(
         ErrorCode.ABI_MAIN_METHOD_MISSING,
