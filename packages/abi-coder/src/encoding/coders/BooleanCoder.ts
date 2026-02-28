@@ -23,9 +23,7 @@ export class BooleanCoder extends Coder<boolean, boolean> {
   encode(value: boolean): Uint8Array {
     const isTrueBool = value === true || value === false;
 
-    if (!isTrueBool) {
-      throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid boolean value.`);
-    }
+  
 
     return toBytes(value ? 1 : 0, this.encodedLength);
   }
