@@ -119,6 +119,8 @@ class HDWallet {
     const data = new Uint8Array(37);
 
     if (index & HARDENED_INDEX) {
+      data.set(arrayify(this.publicKey));
+    } else {
       if (!privateKey) {
         throw new FuelError(
           ErrorCode.HD_WALLET_ERROR,
@@ -128,8 +130,6 @@ class HDWallet {
 
       // 33 bytes: 0x00 || private key
       data.set(privateKey, 1);
-    } else {
-      data.set(arrayify(this.publicKey));
     }
 
     // child number: ser32(i)
