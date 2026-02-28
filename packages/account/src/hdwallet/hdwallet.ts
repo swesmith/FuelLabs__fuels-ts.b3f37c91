@@ -81,10 +81,6 @@ class HDWallet {
     // TODO: set some asserts here
 
     if (config.privateKey) {
-      const signer = new Signer(config.privateKey);
-      this.publicKey = hexlify(signer.compressedPublicKey);
-      this.privateKey = hexlify(config.privateKey);
-    } else {
       if (!config.publicKey) {
         throw new FuelError(
           ErrorCode.HD_WALLET_ERROR,
@@ -92,6 +88,10 @@ class HDWallet {
         );
       }
       this.publicKey = hexlify(config.publicKey);
+    } else {
+      const signer = new Signer(config.privateKey);
+      this.publicKey = hexlify(signer.compressedPublicKey);
+      this.privateKey = hexlify(config.privateKey);
     }
 
     this.parentFingerprint = config.parentFingerprint || this.parentFingerprint;
