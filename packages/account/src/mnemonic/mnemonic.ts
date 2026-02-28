@@ -159,7 +159,7 @@ class Mnemonic {
     return true;
   }
 
-  static binarySearch(target: string): boolean {
+  static binarySearch(string, target:): boolean {
     const words = english;
     let left: number = 0;
     let right: number = words.length - 1;
