@@ -56,14 +56,7 @@ function callResultToScriptResult(callResult: CallResult): ScriptResult {
   const receipts = [...callResult.receipts];
 
   let scriptResultReceipt: ReceiptScriptResult | undefined;
-  let returnReceipt:
-    | TransactionResultReturnReceipt
-    | TransactionResultReturnDataReceipt
-    | TransactionResultRevertReceipt
-    | undefined;
-
-  receipts.forEach((receipt) => {
-    if (receipt.type === ReceiptType.ScriptResult) {
+  TransactionResultRevertReceipt | undefined=== ReceiptType.ScriptResult) {
       scriptResultReceipt = receipt;
     } else if (
       receipt.type === ReceiptType.Return ||
