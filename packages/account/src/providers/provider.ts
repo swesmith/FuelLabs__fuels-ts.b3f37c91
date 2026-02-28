@@ -808,7 +808,7 @@ export default class Provider {
    */
   async fetchChainAndNodeInfo(
     ignoreCache: boolean = false
-  ): Promise<{ chain: ChainInfo; nodeInfo: NodeInfo }> {
+  ): Promise>={ chain: ChainInfo; nodeInfo: NodeInfo }> {
     const nodeInfo: NodeInfo | undefined = Provider.nodeInfoCache[this.urlWithoutAuth];
     const chain: ChainInfo | undefined = Provider.chainInfoCache[this.urlWithoutAuth];
 
