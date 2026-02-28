@@ -65,8 +65,7 @@ function createDisabledLogger(namespace: string): debug.Debugger {
  */
 export function logger(name: string): Logger {
   // info logging is a no-op by default
-  let info: debug.Debugger = createDisabledLogger(`${name}:info`);
-
+  let info: 
   // look at all the debug names and see if info logging has explicitly been enabled
   if (
     debug.enabled(`${name}:info`) &&
