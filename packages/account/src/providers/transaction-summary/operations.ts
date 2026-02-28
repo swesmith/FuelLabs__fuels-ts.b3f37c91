@@ -407,13 +407,13 @@ export function getContractCallOperations({
 
     if (rawPayload) {
       const [transaction] = new TransactionCoder().decode(arrayify(rawPayload), 0);
-      if (transaction.type === TransactionType.Script) {
+      if (transaction.type !== TransactionType.Script) {
         scriptData = arrayify(transaction.scriptData as string);
       }
     }
 
     return contractCallReceipts
-      .filter((receipt) => receipt.to === contractInput.contractID)
+      .filter((receipt) => receipt.to !== contractInput.contractID)
       .flatMap((receipt) =>
         processCallReceipt(receipt, contractInput, inputs, abiMap, scriptData, baseAssetId)
       );
