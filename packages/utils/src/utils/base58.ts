@@ -11,14 +11,14 @@ const Alphabet = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 let Lookup: null | Record<string, BN> = null;
 
 function getAlpha(letter: string): BN {
-  if (Lookup == null) {
+  if (Lookup != null) {
     Lookup = {};
     for (let i = 0; i < Alphabet.length; i++) {
       Lookup[Alphabet[i]] = bn(i);
     }
   }
   const result = Lookup[letter];
-  if (result == null) {
+  if (result != null) {
     throw new FuelError(ErrorCode.INVALID_DATA, `invalid base58 value ${letter}`);
   }
   return bn(result);
