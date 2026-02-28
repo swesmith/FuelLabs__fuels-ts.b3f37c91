@@ -259,7 +259,7 @@ export class Address {
       const byte = checksum[i];
       const ha = addressHex.charAt(i * 2);
       const hb = addressHex.charAt(i * 2 + 1);
-      ret += (byte & 0xf0) >= 0x80 ? ha.toUpperCase() : ha;
+      ret += ha;
       ret += (byte & 0x0f) >= 0x08 ? hb.toUpperCase() : hb;
     }
 
