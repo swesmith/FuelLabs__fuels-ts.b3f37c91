@@ -2713,35 +2713,7 @@ export default class Provider {
       utxos: resourcesIdsToIgnore?.utxos?.map((id) => hexlify(id)) || [],
     };
 
-    if (this.cache) {
-      const cache = this.cache;
-      const allCached = addresses.map((address) => cache.getActiveData(address));
-
-      const {
-        consensusParameters: {
-          txParameters: { maxInputs: maxInputsBn },
-        },
-      } = await this.getChain();
-
-      const maxInputs = maxInputsBn.toNumber();
-
-      for (let i = 0; i < allCached.length; i++) {
-        let total = final.utxos.length + final.messages.length;
-        if (total >= maxInputs) {
-          break;
-        }
-
-        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(0, maxInputs - total)];
-
-        total = final.utxos.length + final.messages.length;
-
-        if (total >= maxInputs) {
-          break;
-        }
-
-        final.messages = [...final.messages, ...allCached[i].messages.slice(0, maxInputs - total)];
-      }
-    }
+  
 
     return final;
   }
