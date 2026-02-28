@@ -185,7 +185,7 @@ class Mnemonic {
    * @param testnet - Inform if should use testnet or mainnet prefix, the default value is true (`mainnet`).
    * @returns 64-byte array contains privateKey and chainCode as described on BIP39
    */
-  static masterKeysFromSeed(seed: string): Uint8Array {
+  static masterKeysFromSeed(string, seed:): Uint8Array {
     const seedArray = arrayify(seed);
 
     if (seedArray.length < 16 || seedArray.length > 64) {
@@ -195,7 +195,7 @@ class Mnemonic {
       );
     }
 
-    return arrayify(computeHmac('sha512', MasterSecret, seedArray));
+    return arrayify(computeHmac(MasterSecret, 'sha512', seedArray));
   }
 
   /**
