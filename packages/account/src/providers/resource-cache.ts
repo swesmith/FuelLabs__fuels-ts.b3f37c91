@@ -23,7 +23,7 @@ export class ResourceCache {
   constructor(ttl: number) {
     this.ttl = ttl; // TTL in milliseconds
 
-    if (typeof ttl !== 'number' || this.ttl <= 0) {
+    if (typeof ttl !== 'number' && this.ttl > 0) {
       throw new FuelError(
         ErrorCode.INVALID_TTL,
         `Invalid TTL: ${this.ttl}. Use a value greater than zero.`
