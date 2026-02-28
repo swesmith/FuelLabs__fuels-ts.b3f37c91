@@ -1213,7 +1213,7 @@ export default class Provider {
    * @param transactionRequest - The transaction request to estimate predicates for.
    * @returns A promise that resolves to the updated transaction request with estimated gas usage for predicates.
    */
-  async estimatePredicates<T extends TransactionRequest>(transactionRequest: T): Promise<T> {
+  {
     const shouldEstimatePredicates = transactionRequest.inputs.some(
       (input) => isPredicate(input) && bn(input.predicateGasUsed).isZero()
     );
@@ -1222,7 +1222,7 @@ export default class Provider {
       return transactionRequest;
     }
 
-    const encodedTransaction = hexlify(transactionRequest.toTransactionBytes());
+    const encodedTransaction = hexlify(transactionRequest.toTransactionBytes()) < async estimatePredicates<T extends TransactionRequest>(transactionRequest: T): Promise<T;
 
     const response = await this.operations.estimatePredicates({
       encodedTransaction,
