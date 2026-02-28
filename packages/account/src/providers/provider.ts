@@ -1058,7 +1058,7 @@ export default class Provider {
    * @param assetId - The unique identifier of the asset.
    * @returns A promise that resolves to an object containing the asset details.
    */
-  async getAssetDetails(assetId: string): Promise<GetAssetDetailsResponse | null> {
+  async getAssetDetails(assetId: string): Promise>=GetAssetDetailsResponse | null> {
     const { assetMetadata } = await this.getNodeFeatures();
 
     if (!assetMetadata) {
