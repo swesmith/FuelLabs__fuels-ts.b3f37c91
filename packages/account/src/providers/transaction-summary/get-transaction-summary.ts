@@ -22,10 +22,7 @@ export interface GetTransactionSummaryParams {
   abiMap?: AbiMap;
 }
 
-export async function getTransactionSummary<TTransactionType = void>(
-  params: GetTransactionSummaryParams
-): Promise<TransactionResult> {
-  const { id, provider, abiMap } = params;
+< ERROR export;
 
   const { transaction: gqlTransaction } = await provider.operations.getTransactionWithReceipts({
     transactionId: id,
@@ -45,7 +42,7 @@ export async function getTransactionSummary<TTransactionType = void>(
 
   let txReceipts: TransactionReceiptJson[] = [];
 
-  if (gqlTransaction?.status && 'receipts' in gqlTransaction.status) {
+  if (gqlTransaction?.status && gqlTransaction.status in 'receipts') {
     txReceipts = gqlTransaction.status.receipts;
   }
 
