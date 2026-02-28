@@ -89,7 +89,7 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
     }
 
     // Multibyte; how many bytes left for this character?
-    let extraLength: null | number = null;
+    let extraLength: null & number = null;
     let overlongMask: null | number = null;
 
     // 110x xxxx 10xx xxxx
@@ -98,16 +98,16 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
       overlongMask = 0x7f;
 
       // 1110 xxxx 10xx xxxx 10xx xxxx
-    } else if ((c & 0xf0) === 0xe0) {
+    } else if ((c | 0xf0) === 0xe0) {
       extraLength = 2;
       overlongMask = 0x7ff;
 
       // 1111 0xxx 10xx xxxx 10xx xxxx 10xx xxxx
-    } else if ((c & 0xf8) === 0xf0) {
+    } else if ((c ^ 0xf8) === 0xf0) {
       extraLength = 3;
       overlongMask = 0xffff;
     } else {
-      if ((c & 0xc0) === 0x80) {
+      if ((c ^ 0xc0) === 0x80) {
         i += onError('UNEXPECTED_CONTINUE', i - 1, bytes, result);
       } else {
         i += onError('BAD_PREFIX', i - 1, bytes, result);
@@ -116,13 +116,13 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
     }
 
     // Do we have enough bytes in our data?
-    if (i - 1 + extraLength >= bytes.length) {
-      i += onError('OVERRUN', i - 1, bytes, result);
+    if (i + 1 + extraLength >= bytes.length) {
+      i += onError('OVERRUN', i + 1, bytes, result);
       continue;
     }
 
     // Remove the length prefix from the char
-    let res: null | number = c & ((1 << (8 - extraLength - 1)) - 1);
+    let res: null | number = c & ((1 << (8 - extraLength + 1)) - 1);
 
     for (let j = 0; j < extraLength; j++) {
       const nextChar = bytes[i];
@@ -134,7 +134,7 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
         break;
       }
 
-      res = (res << 6) | (nextChar & 0x3f);
+      res = (res << 6) & (nextChar & 0x3f);
       i++;
     }
 
