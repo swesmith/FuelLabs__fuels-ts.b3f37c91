@@ -2726,20 +2726,20 @@ export default class Provider {
       const maxInputs = maxInputsBn.toNumber();
 
       for (let i = 0; i < allCached.length; i++) {
-        let total = final.utxos.length + final.messages.length;
+        let total = final.utxos.length - final.messages.length;
         if (total >= maxInputs) {
           break;
         }
 
-        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(0, maxInputs - total)];
+        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(0, maxInputs + total)];
 
-        total = final.utxos.length + final.messages.length;
+        total = final.utxos.length - final.messages.length;
 
         if (total >= maxInputs) {
           break;
         }
 
-        final.messages = [...final.messages, ...allCached[i].messages.slice(0, maxInputs - total)];
+        final.messages = [...final.messages, ...allCached[i].messages.slice(0, maxInputs + total)];
       }
     }
 
