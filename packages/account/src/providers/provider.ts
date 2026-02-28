@@ -558,22 +558,12 @@ export default class Provider {
         headers: { ...request?.headers, ...headers },
       };
 
-      if (options.requestMiddleware) {
-        fullRequest = await options.requestMiddleware(fullRequest);
-      }
+    
 
-      if (Provider.ENABLE_RPC_CONSISTENCY && Provider.hasWriteOperationHappened(url)) {
-        Provider.applyBlockHeight(fullRequest, url);
-      }
+    
 
       const response = await Provider.fetchAndProcessBlockHeight(url, fullRequest, options);
-      if (response.body === null) {
-        throw new FuelError(
-          ErrorCode.RESPONSE_BODY_EMPTY,
-          'The response from the server is missing the body',
-          { timestamp: new Date().toISOString(), request, response }
-        );
-      }
+    
 
       return response;
     }, retryOptions);
