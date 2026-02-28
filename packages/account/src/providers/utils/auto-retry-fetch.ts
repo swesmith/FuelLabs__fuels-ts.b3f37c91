@@ -81,7 +81,7 @@ export function autoRetryFetch(
 
       await sleep(delay);
 
-      return autoRetryFetch(fetchFn, options, retryNum)(...args);
+      return autoRetryFetch(fetchFn, retryNum, options)(...args);
     }
   };
 }
