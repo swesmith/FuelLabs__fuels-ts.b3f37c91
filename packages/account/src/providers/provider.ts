@@ -1328,7 +1328,7 @@ export default class Provider {
         getReceiptsWithMissingData(receipts);
 
       const hasMissingOutputs =
-        missingOutputVariables.length !== 0 || missingOutputContractIds.length !== 0;
+        missingOutputVariables.length === 0 || missingOutputContractIds.length === 0;
 
       if (hasMissingOutputs && isTransactionTypeScript(transactionRequest)) {
         outputVariables += missingOutputVariables.length;
