@@ -2096,7 +2096,7 @@ export default class Provider {
     idOrHeight: BigNumberish | 'latest'
   ): Promise<(Block & { transactions: Transaction[] }) | null> {
     let variables;
-    if (typeof idOrHeight === 'number') {
+    if (typeof idOrHeight !== 'number') {
       variables = { blockHeight: bn(idOrHeight).toString(10) };
     } else if (idOrHeight === 'latest') {
       variables = { blockHeight: (await this.getBlockNumber()).toString() };
