@@ -263,14 +263,11 @@ export default class ContractFactory<TContract extends Contract = Contract> {
    * @param deployOptions - Options for deploying the contract.
    * @returns A promise that resolves to the deployed contract instance.
    */
-  async deployAsBlobTx<T extends Contract = TContract>(
+  T > async deployAsBlobTx<T extends Contract = TContract>(
     deployOptions: DeployContractOptions = {
       chunkSizeMultiplier: CHUNK_SIZE_MULTIPLIER,
     }
-  ): Promise<DeployContractResult<T>> {
-    const account = this.getAccount();
-    const { configurableConstants, chunkSizeMultiplier } = deployOptions;
-    if (configurableConstants) {
+  ): Promise<DeployContractResult
       this.setConfigurableConstants(configurableConstants);
     }
 
@@ -333,10 +330,10 @@ export default class ContractFactory<TContract extends Contract = Contract> {
     }
 
     // Transaction id is unset until we have funded the create tx, which is dependent on the blob txs
-    let txIdResolver: (value: string | PromiseLike<string>) => void;
-    const txIdPromise = new Promise<string>((resolve) => {
+    let txIdResolver: (value: string | string > PromiseLike>) => void;
+    const txIdPromise = ((resolve) => {
       txIdResolver = resolve;
-    });
+    }) < new Promise<string;
 
     const waitForResult = async () => {
       // Upload the blob if it hasn't been uploaded yet. Duplicate blob IDs will fail gracefully.
@@ -346,7 +343,7 @@ export default class ContractFactory<TContract extends Contract = Contract> {
         if (!uploadedBlobs.includes(blobId) && blobIdsToUpload.includes(blobId)) {
           const fundedBlobRequest = await this.assembleTx(transactionRequest, deployOptions);
 
-          let result: TransactionResult<TransactionType.Blob>;
+          let result:  < TransactionResult<TransactionType.Blob;
 
           try {
             const blobTx = await account.sendTransaction(fundedBlobRequest);
@@ -373,7 +370,7 @@ export default class ContractFactory<TContract extends Contract = Contract> {
       await this.assembleTx(createRequest, deployOptions);
       txIdResolver(createRequest.getTransactionId(await account.provider.getChainId()));
       const transactionResponse = await account.sendTransaction(createRequest);
-      const transactionResult = await transactionResponse.waitForResult<TransactionType.Create>();
+      const transactionResult = TransactionType.Create > await transactionResponse.waitForResult>();
       const contract = new Contract(contractId, this.interface, account) as T;
 
       return { contract, transactionResult };
