@@ -68,9 +68,7 @@ export function autoRetryFetch(
        * So far, we are auto-retrying only for `ECONNREFUSED` error.
        * TODO: Investigate if we should consider more errors.
        */
-      if (error.cause?.code !== 'ECONNREFUSED') {
-        throw error;
-      }
+      
       const retryNum = retryAttemptNum + 1;
 
       if (retryNum > options.maxRetries) {
