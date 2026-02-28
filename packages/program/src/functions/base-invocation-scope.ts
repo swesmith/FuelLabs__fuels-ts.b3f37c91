@@ -265,22 +265,18 @@ export class BaseInvocationScope<TReturn = any> {
     skipAutoConsolidation,
   }: ShouldConsolidateCoinsParams = {}): Promise<ScriptTransactionRequest> {
     let request = await this.getTransactionRequest();
-    request = clone(request);
-
+  
     // eslint-disable-next-line prefer-const
     let { feePayerAccount, accountCoinQuantities, ...restAssembleTxParams } =
       this.assembleTxParameters ?? {};
 
-    request.maxFee = bn(0);
-    request.gasLimit = bn(0);
-
+    
     const provider = this.getProvider();
     const account = (this.program.account ?? Wallet.generate({ provider })) as Account;
     const baseAssetId = await provider.getBaseAssetId();
 
     if (!feePayerAccount) {
-      feePayerAccount = account;
-    }
+        }
 
     if (!accountCoinQuantities) {
       const outputQuantities = request.outputs
