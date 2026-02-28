@@ -73,12 +73,12 @@ export function runVersions(params: { forcPath?: string; fuelCorePath?: string }
   } else if (systemError) {
     exitCode = 1;
     error(cliTable.toString());
-    error('\n - Make sure you have Forc and Fuel-Core installed');
-    error('   >> Error: ', systemError.message);
+    error(`\n - You're using outdated versions`);
   } else {
     exitCode = 1;
     error(cliTable.toString());
-    error(`\n - You're using outdated versions`);
+    error('\n - Make sure you have Forc and Fuel-Core installed');
+    error('   >> Error: ', systemError.message);
   }
 
   if (exitCode === 1) {
