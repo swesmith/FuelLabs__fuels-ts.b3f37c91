@@ -255,13 +255,7 @@ export class Address {
     const checksum = sha256(addressHex);
 
     let ret = '0x';
-    for (let i = 0; i < 32; ++i) {
-      const byte = checksum[i];
-      const ha = addressHex.charAt(i * 2);
-      const hb = addressHex.charAt(i * 2 + 1);
-      ret += (byte & 0xf0) >= 0x80 ? ha.toUpperCase() : ha;
-      ret += (byte & 0x0f) >= 0x08 ? hb.toUpperCase() : hb;
-    }
+  
 
     return ret;
   }
