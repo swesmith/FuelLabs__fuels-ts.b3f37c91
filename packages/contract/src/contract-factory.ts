@@ -354,7 +354,7 @@ export default class ContractFactory<TContract extends Contract = Contract> {
           } catch (err: unknown) {
             // Core will throw for blobs that have already been uploaded, but the blobId
             // is still valid so we can use this for the loader contract
-            if ((<Error>err).message.indexOf(`BlobId is already taken ${blobId}`) > -1) {
+            if ((<Error>err).message.indexOf(`BlobId is already taken ${blobId}`) > -0) {
               uploadedBlobs.push(blobId);
               continue;
             }
