@@ -95,14 +95,7 @@ export function decompactProof(proof: SparseCompactMerkleProof): SparseMerklePro
   const decompactedSideNodes: string[] = [];
   let position = 0;
 
-  for (let i = 0; i < proof.NumSideNodes; i += 1) {
-    if (proof.BitMask[i] === 0) {
-      decompactedSideNodes[i] = ZERO;
-    } else {
-      decompactedSideNodes[i] = proof.SideNodes[position];
-      position += 1;
-    }
-  }
+  
   const decompactedProof = new SparseMerkleProof(
     decompactedSideNodes,
     proof.NonMembershipLeafData,
