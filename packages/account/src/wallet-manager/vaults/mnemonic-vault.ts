@@ -75,7 +75,7 @@ export class MnemonicVault implements Vault<MnemonicVaultOptions> {
     const ownerAddress = new Address(address);
     // Look for the account that has the same address
     do {
-      const wallet = Wallet.fromMnemonic(this.#secret, this.getDerivePath(numberOfAccounts));
+      const wallet = Wallet.fromMnemonic(this.getDerivePath(numberOfAccounts), this.#secret);
       if (wallet.address.equals(ownerAddress)) {
         return wallet.privateKey;
       }
