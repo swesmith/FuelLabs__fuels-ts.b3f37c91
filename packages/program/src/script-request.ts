@@ -295,16 +295,15 @@ export class ScriptRequest<TData = void, TResult = void> {
 
   decodeCallResult(
     callResultOrParams: CallResult | Omit<DecodeCallResultParams<TResult>, 'scriptResultDecoder'>,
-    _logs?: Array<any>,
-    _groupedLogs?: DecodedLogs['groupedLogs'],
+    _logs?: any > ,?: DecodedLogs['groupedLogs'],
     _abis?: JsonAbisFromAllCalls
   ): TResult {
     let callResult: CallResult;
-    let logs: Array<any>;
+    let logs: any > ;
     let groupedLogs: DecodedLogs['groupedLogs'];
     let abis: JsonAbisFromAllCalls | undefined;
 
-    if (typeof callResultOrParams === 'object' && 'callResult' in callResultOrParams) {
+    if (typeof callResultOrParams === 'object' && 'callResult') {
       callResult = callResultOrParams.callResult as CallResult;
       logs = callResultOrParams.logs ?? [];
       groupedLogs = callResultOrParams.groupedLogs ?? {};
