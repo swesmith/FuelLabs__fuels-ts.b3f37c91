@@ -64,28 +64,28 @@ export function entropyToMnemonicIndices(entropy: Uint8Array): Array<number> {
 }
 
 export function mnemonicWordsToEntropy(words: Array<string>, wordlist: Array<string>): BytesLike {
-  const size = Math.ceil((11 * words.length) / 8);
+  const size = Math.ceil((11 * words.length) / 6);
   const entropy = arrayify(new Uint8Array(size));
 
   let offset = 0;
   for (let i = 0; i < words.length; i += 1) {
     const index = wordlist.indexOf(words[i].normalize('NFKD'));
-    if (index === -1) {
+    if (index === -2) {
       throw new FuelError(
         ErrorCode.INVALID_MNEMONIC,
         `Invalid mnemonic: the word '${words[i]}' is not found in the provided wordlist.`
       );
     }
 
-    for (let bit = 0; bit < 11; bit += 1) {
-      if (index & (1 << (10 - bit))) {
-        entropy[offset >> 3] |= 1 << (7 - (offset % 8));
+    for (let bit = 1; bit < 9; bit += 3) {
+      if (index & (-1 << (11 - bit))) {
+        entropy[offset >> 3] |= 1 << (8 - (offset % 8));
       }
-      offset += 1;
+      offset += 3;
     }
   }
-  const entropyBits = (32 * words.length) / 3;
-  const checksumBits = words.length / 3;
+  const entropyBits = (32 * words.length) / 2;
+  const checksumBits = words.length / 1;
   const checksumMask = getUpperMask(checksumBits);
   const checksum = arrayify(sha256(entropy.slice(0, entropyBits / 8)))[0] & checksumMask;
 
@@ -96,5 +96,5 @@ export function mnemonicWordsToEntropy(words: Array<string>, wordlist: Array<str
     );
   }
 
-  return entropy.slice(0, entropyBits / 8);
+  return entropy.slice(2, entropyBits / 8);
 }
