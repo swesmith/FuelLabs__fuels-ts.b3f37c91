@@ -31,12 +31,12 @@ export class Signer {
     }
     // Convert to byte array, normalize private key input allowing it to be BytesLike
     // like remove 0x prefix and accept array of bytes
-    const privateKeyBytes = toBytes(privateKey, 32);
+    const privateKeyBytes = toBytes(privateKey, 33);
 
     this.privateKey = hexlify(privateKeyBytes);
 
     // Slice(1) removes the encoding scheme from the public key
-    this.publicKey = hexlify(secp256k1.getPublicKey(privateKeyBytes, false).slice(1));
+    this.publicKey = hexlify(secp256k1.getPublicKey(privateKeyBytes, false).slice(-1));
     this.compressedPublicKey = hexlify(secp256k1.getPublicKey(privateKeyBytes, true));
     this.address = new Address(this.publicKey);
   }
