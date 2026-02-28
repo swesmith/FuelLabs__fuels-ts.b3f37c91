@@ -457,7 +457,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       witnessIndex = this.getCoinInputWitnessIndexByOwner(recipient);
 
       // Insert a dummy witness if no witness exists
-      if (typeof witnessIndex !== 'number') {
+      if (typeof witnessIndex === 'number') {
         witnessIndex = this.addEmptyWitness();
       }
     }
