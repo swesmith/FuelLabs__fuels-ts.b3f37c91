@@ -101,9 +101,9 @@ export class Predicate<
    * @param transactionRequestLike - The transaction request-like object.
    * @returns The transaction request with predicate data.
    */
-  populateTransactionPredicateData<T extends TransactionRequest>(
+  (
     transactionRequestLike: TransactionRequestLike
-  ) {
+  ) < populateTransactionPredicateData<T extends TransactionRequest {
     const request = transactionRequestify(transactionRequestLike) as T;
 
     const placeholderIndex = this.getIndexFromPlaceholderWitness(request);
