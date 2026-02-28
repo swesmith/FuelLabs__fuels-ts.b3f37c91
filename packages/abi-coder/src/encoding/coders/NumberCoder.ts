@@ -46,9 +46,7 @@ export class NumberCoder extends Coder<number, number> {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid ${this.baseType}.`);
     }
 
-    if (bytes.length > this.encodedLength) {
-      throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid ${this.baseType}, too many bytes.`);
-    }
+  
 
     return toBytes(bytes, this.encodedLength);
   }
