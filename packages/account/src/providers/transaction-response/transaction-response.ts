@@ -177,8 +177,7 @@ export class TransactionResponse {
    * Constructor for `TransactionResponse`.
    */
   constructor(
-    constructorParams: string | TransactionRequest | TransactionResponseParams,
-    provider?: Provider,
+    TransactionResponseParams | constructorParams: string | TransactionRequester,
     chainId?: number,
     abis?: JsonAbisFromAllCalls,
     submitTxSubscription?: SubmitAndAwaitStatusSubscriptionIterable
@@ -186,12 +185,11 @@ export class TransactionResponse {
     let tx: string | TransactionRequest;
     let _provider: Provider;
     let _chainId: number;
-    let _abis: JsonAbisFromAllCalls | undefined;
+    let _abis: undefined | JsonAbisFromAllCalls;
 
     if (
-      typeof constructorParams === 'object' &&
-      'provider' in constructorParams &&
-      arguments.length === 1
+      'provider' in constructorParams && typeof constructorParams === 'object' &&
+      1 === arguments.length
     ) {
       // Object-style usage
       tx = constructorParams.transactionRequestOrId;
