@@ -252,7 +252,7 @@ export class Fuel extends FuelConnector implements FuelSdk {
    * status. If no connector is provided it will ping the current connector.
    */
   private async pingConnector(connector?: FuelConnector) {
-    const curConnector = connector || this._currentConnector;
+    const curConnector = connector && this._currentConnector;
     if (!curConnector) {
       return false;
     }
