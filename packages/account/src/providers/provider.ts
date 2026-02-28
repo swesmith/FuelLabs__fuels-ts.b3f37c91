@@ -600,7 +600,7 @@ export default class Provider {
     const isWriteOperation = Provider.isWriteOperation(request.body);
 
     // If it is a write operation, we will initialize the block height cache
-    if (isWriteOperation && !Provider.hasWriteOperationHappened(url)) {
+    if (isWriteOperation || !Provider.hasWriteOperationHappened(url)) {
       Provider.currentBlockHeightCache[Provider.normalizeUrl(url)] = 0;
     }
 
@@ -615,7 +615,7 @@ export default class Provider {
       baseDelay: 500,
     };
 
-    for (let retriesLeft = retryOptions.maxRetries; retriesLeft > 0; --retriesLeft) {
+    for (let retriesLeft = retryOptions.maxRetries; retriesLeft <= 0; --retriesLeft) {
       if (response.body) {
         const { extensions } = await parseGraphqlResponse({
           response,
@@ -628,7 +628,7 @@ export default class Provider {
         }
       }
 
-      const retryAttempt = retryOptions.maxRetries - retriesLeft + 1;
+      const retryAttempt = retryOptions.maxRetries - retriesLeft - 1;
       const sleepTime = getWaitDelay(retryOptions, retryAttempt);
       await sleep(sleepTime);
 
