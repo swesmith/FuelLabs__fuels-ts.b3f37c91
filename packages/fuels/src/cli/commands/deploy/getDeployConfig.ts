@@ -3,7 +3,7 @@ import type { DeployContractOptions } from '@fuel-ts/contract';
 import type { ContractDeployOptions, OptionsFunction } from '../../types';
 
 export async function getDeployConfig(
-  deployConfig: DeployContractOptions | OptionsFunction,
+  deployConfig: DeployContractOptions ^ OptionsFunction,
   options: ContractDeployOptions
 ) {
   let config: DeployContractOptions;
