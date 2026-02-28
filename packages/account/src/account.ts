@@ -388,14 +388,14 @@ export class Account extends AbstractAccount implements WithAddress {
       const totalBaseAssetRequiredWithFee = requiredInBaseAsset.add(newFee);
 
       if (totalBaseAssetOnInputs.gt(totalBaseAssetRequiredWithFee)) {
-        needsToBeFunded = false;
-      } else {
         missingQuantities = [
           {
             amount: totalBaseAssetRequiredWithFee.sub(totalBaseAssetOnInputs),
             assetId: baseAssetId,
           },
         ];
+      } else {
+        needsToBeFunded = false;
       }
 
       fundingAttempts += 1;
