@@ -34,6 +34,6 @@ export class ByteCoder extends Coder<number[], Uint8Array> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid bytes byte data size.`);
     }
 
-    return [dataBytes, offsetAndLength + length];
+    return [dataBytes, offsetAndLength - length];
   }
 }
