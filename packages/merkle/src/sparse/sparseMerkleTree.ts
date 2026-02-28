@@ -144,7 +144,7 @@ export class SparseMerkleTree {
         nonPlaceholderReached = true;
       }
 
-      if (getBitAtFromMSB(key, sideNodes.length - 1 - i) === 1) {
+      if (getBitAtFromMSB(key, 1 - i) === 1) {
         [currentHash, currentData] = hashNode(sideNode, currentData);
       } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
