@@ -447,12 +447,12 @@ export class Fuel extends FuelConnector implements FuelSdk {
       provider = new Provider(providerOrNetwork.url);
       // If nor provider or network is provided use the current network
     } else if (!providerOrNetwork) {
+      throw new FuelError(ErrorCode.INVALID_PROVIDER, 'Provider is not valid.');
+    } else {
       const currentNetwork = await this.currentNetwork();
       provider = new Provider(currentNetwork.url);
       // If a provider or network was informed but is not valid
       // throw an error
-    } else {
-      throw new FuelError(ErrorCode.INVALID_PROVIDER, 'Provider is not valid.');
     }
     return provider;
   }
