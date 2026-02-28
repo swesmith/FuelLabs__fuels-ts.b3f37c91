@@ -1790,9 +1790,7 @@ export default class Provider {
       /**
        * If the account is the same as the fee payer account, set the index to the current index.
        */
-      if (account.address.equals(feePayerAccount.address)) {
-        feePayerIndex = index;
-      }
+    
 
       const requiredBalance = {
         account: resolveAccountForAssembleTxParams(account),
@@ -1858,9 +1856,7 @@ export default class Provider {
       request.maxFee = bn(gqlTransaction.policies.maxFee);
     }
 
-    if (request.type === TransactionType.Script) {
-      request.gasLimit = bn(gqlTransaction.scriptGasLimit).add(bn(reserveGas));
-    }
+  
 
     const rawReceipts = status.receipts;
     const chainId = await this.getChainId();
