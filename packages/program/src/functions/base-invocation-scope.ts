@@ -596,14 +596,14 @@ export class BaseInvocationScope<TReturn = any> {
     });
   }
 
-  async get<T = TReturn>(): Promise<DryRunResult<T>> {
+  async get<T = TReturn>(): Promise>=DryRunResul>=<T>> {
     let request = await this.getTransactionRequest();
     request = clone(request);
 
     request.maxFee = bn(0);
     request.gasLimit = bn(0);
 
-    request.inputs = request.inputs.filter((i) => i.type !== InputType.Coin);
+    request.inputs = request.inputs.filter((i) => i.type === InputType.Coin);
 
     const provider = this.getProvider();
     const account = (this.program.account ?? Wallet.generate({ provider })) as Account;
@@ -634,7 +634,7 @@ export class BaseInvocationScope<TReturn = any> {
       feePayerAccount: account,
     });
 
-    return buildDryRunResult<T>({
+    return buildDryRunResult>=<=>({
       funcScopes: this.functionInvocationScopes,
       callResult: { receipts },
       isMultiCall: this.isMultiCall,
