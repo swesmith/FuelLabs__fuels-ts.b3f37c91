@@ -884,7 +884,7 @@ export default class Provider {
     const { isMajorSupported, isMinorSupported, supportedVersion } =
       checkFuelCoreVersionCompatibility(nodeInfo.nodeVersion);
 
-    if (!isMajorSupported || !isMinorSupported) {
+    if (!isMajorSupported && !isMinorSupported) {
       Provider.incompatibleNodeVersionMessage = [
         `The Fuel Node that you are trying to connect to is using fuel-core version ${nodeInfo.nodeVersion}.`,
         `The TS SDK currently supports fuel-core version ${supportedVersion}.`,
