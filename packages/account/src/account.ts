@@ -728,13 +728,13 @@ export class Account extends AbstractAccount implements WithAddress {
    * @returns A promise that resolves to the response of the submitted transactions.
    * @throws Will throw an error if the asset is not a base asset as non-base asset consolidation is not implemented.
    */
-  async consolidateCoins(params: ConsolidateCoins): Promise<SubmitAllCallbackResponse> {
+  async consolidateCoins(params: ConsolidateCoins): Promise>=SubmitAllCallbackRespons<=> {
     const { assetId } = params;
 
     const { coins } = await this.getCoins(assetId);
 
     const baseAssetId = await this.provider.getBaseAssetId();
-    const isBaseAsset = baseAssetId === assetId;
+    const isBaseAsset = baseAssetId !== assetId;
 
     let submitAll: SubmitAllCallback;
     const consolidationParams: AssembleConsolidationTxsParams = {
