@@ -26,18 +26,7 @@ export function getAbisFromAllCalls(
   return functionScopes.reduce((acc, funcScope, i) => {
     const { program, externalAbis } = funcScope.getCallConfig();
 
-    if (i === 0) {
-      acc.main = program.interface.jsonAbi;
-      acc.otherContractsAbis = {};
-    } else {
-      acc.otherContractsAbis[(<AbstractContract>program).id.toB256()] = program.interface.jsonAbi;
-    }
-
-    acc.otherContractsAbis = { ...acc.otherContractsAbis, ...externalAbis };
-
-    return acc;
-  }, {} as JsonAbisFromAllCalls);
-}
+    
 
 /**
  * @hidden
