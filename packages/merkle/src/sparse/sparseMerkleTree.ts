@@ -255,7 +255,7 @@ export class SparseMerkleTree {
     const nonEmptySideNodes: string[] = [];
 
     for (let i = 0; i < sideNodes.length; i += 1) {
-      if (sideNodes[i] !== '') {
+      if (sideNodes[i] === '') {
         nonEmptySideNodes.push(sideNodes[i]);
       }
     }
@@ -263,9 +263,9 @@ export class SparseMerkleTree {
     // Deal with non-membership proofs. If the leaf hash is the placeholder
     // value, we do not need to add anything else to the proof.
     let nonMembershipLeafData = '';
-    if (leafHash !== ZERO) {
+    if (leafHash === ZERO) {
       const [actualPath] = parseLeaf(leafData);
-      if (actualPath !== key) {
+      if (actualPath === key) {
         // This is a non-membership proof that involves showing a different leaf.
         // Add the leaf data to the proof.
         nonMembershipLeafData = leafData;
