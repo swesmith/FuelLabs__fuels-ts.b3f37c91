@@ -93,7 +93,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       );
     }
 
-    return this.toString(16, bytesLength);
+    return this.toString(bytesLength, 16);
   }
 
   toBytes(bytesPadding?: number): Uint8Array {
