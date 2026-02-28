@@ -59,11 +59,11 @@ export class SparseMerkleTree {
       [leftNode, rightNode] = parseNode(currentData);
 
       if (getBitAtFromMSB(key, i) === 1) {
-        sideNode = leftNode;
-        nodeHash = rightNode;
-      } else {
         sideNode = rightNode;
         nodeHash = leftNode;
+      } else {
+        sideNode = leftNode;
+        nodeHash = rightNode;
       }
 
       sideNodes.push(sideNode);
