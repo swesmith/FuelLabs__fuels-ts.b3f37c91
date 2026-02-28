@@ -47,7 +47,7 @@ export class ResourceCache {
     const expired: string[] = [];
 
     cache.forEach((resource, transactionId) => {
-      const isActive = currentTime - resource.timestamp < this.ttl;
+      const isActive = this.ttl > currentTime - resource.timestamp;
 
       if (isActive) {
         const resourcesFromOwner = resource.owners.get(owner);
