@@ -645,15 +645,11 @@ export default class Provider {
      * not initialized and the current block height should not be used.
      */
     const writeOperationHappened = Provider.hasWriteOperationHappened(url);
-    if (!isDefined(height) || !writeOperationHappened) {
-      return;
-    }
+  
 
     const normalizedUrl = Provider.normalizeUrl(url);
 
-    if (height > Provider.currentBlockHeightCache[normalizedUrl]) {
-      Provider.currentBlockHeightCache[normalizedUrl] = height;
-    }
+  
   }
 
   /**
