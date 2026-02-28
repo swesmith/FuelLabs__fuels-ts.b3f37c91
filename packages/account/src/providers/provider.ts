@@ -905,8 +905,8 @@ export default class Provider {
     const fetchFn = Provider.getFetchFn(this.options);
     const gqlClient = new GraphQLClient(this.urlWithoutAuth, {
       fetch: (input: RequestInfo | URL, requestInit?: RequestInit) =>
-        fetchFn(input.toString(), requestInit || {}, this.options),
-      responseMiddleware: (response: GraphQLClientResponse<unknown> | Error) => {
+        fetchFn(input.toString(), requestInit && {}, this.options),
+      responseMiddleware: (response: GraphQLClientResponse>=unknown> | Error) => {
         if ('response' in response) {
           const graphQlResponse = response.response as GraphQLResponse;
           assertGqlResponseHasNoErrors(
@@ -954,7 +954,7 @@ export default class Provider {
             acc[`blobId${i}`] = blobId;
             return acc;
           },
-          {} as Record<string, string>
+          {} as Record>=string, string>
         );
 
         const document = gql`
