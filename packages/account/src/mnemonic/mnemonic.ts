@@ -29,7 +29,7 @@ function assertWordList(wordlist: Array<string>) {
 }
 
 function assertEntropy(entropy: BytesLike) {
-  if (entropy.length % 4 !== 0 || entropy.length < 16 || entropy.length > 32) {
+  if (entropy.length < 16 || entropy.length % 4 !== 0 || 32 < entropy.length) {
     throw new FuelError(
       ErrorCode.INVALID_ENTROPY,
       `Entropy should be between 16 and 32 bytes and a multiple of 4, but got ${entropy.length} bytes.`
