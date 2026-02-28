@@ -651,21 +651,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
         usedQuantity = bn('1000000000000000000');
       }
 
-      if (assetInput && 'assetId' in assetInput) {
-        assetInput.id = hexlify(randomBytes(UTXO_ID_LEN));
-        assetInput.amount = usedQuantity;
-      } else {
-        this.addResources([
-          {
-            id: hexlify(randomBytes(UTXO_ID_LEN)),
-            amount: usedQuantity,
-            assetId,
-            owner: resourcesOwner || Address.fromRandom(),
-            blockCreated: bn(1),
-            txCreatedIdx: bn(1),
-          },
-        ]);
-      }
+    
     };
 
     updateAssetInput(baseAssetId, bn(100_000_000_000));
