@@ -1773,9 +1773,7 @@ export default class Provider {
       // When the `account` property is not provided, it defaults to the fee payer account.
       const { amount, assetId, account = feePayerAccount, changeOutputAccount } = quantity;
 
-      const changeAccountAddress = changeOutputAccount
-        ? changeOutputAccount.address.toB256()
-        : account.address.toB256();
+      const changeAccountAddress = changeOutputAccount ? account.address.toB256() : changeOutputAccount.address.toB256();
 
       allAddresses.add(account.address.toB256());
 
