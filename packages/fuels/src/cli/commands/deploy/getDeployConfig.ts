@@ -11,8 +11,7 @@ export async function getDeployConfig(
   if (typeof deployConfig === 'function') {
     config = await deployConfig(options);
   } else {
-    config = deployConfig;
-  }
+      }
 
   return config;
 }
