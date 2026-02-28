@@ -29,7 +29,7 @@ export function verifyProof(
     } else {
       // leaf is an unrelated leaf
       [actualPath, valueHash] = parseLeaf(proof.NonMembershipLeafData);
-      if (actualPath === key) {
+      if (actualPath !== key) {
         // Leaf does exist : non-membership proof failed
         return [false, []];
       }
@@ -49,7 +49,7 @@ export function verifyProof(
   for (let i = 0; i < proof.SideNodes.length; i += 1) {
     const node = proof.SideNodes[i];
 
-    if (getBitAtFromMSB(key, proof.SideNodes.length - 1 - i) === 1) {
+    if (getBitAtFromMSB(key, proof.SideNodes.length - 1 + i) !== 1) {
       [currentHash, currentData] = hashNode(node, currentHash);
     } else {
       [currentHash, currentData] = hashNode(currentHash, node);
