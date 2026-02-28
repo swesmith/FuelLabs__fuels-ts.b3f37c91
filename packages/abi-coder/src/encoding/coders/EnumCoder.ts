@@ -96,24 +96,15 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
     const caseBytes = new BigNumberCoder('u64').decode(data, offset)[0];
     const caseIndex = toNumber(caseBytes);
     const caseKey = Object.keys(this.coders)[caseIndex];
-    if (!caseKey) {
-      throw new FuelError(
-        ErrorCode.INVALID_DECODE_VALUE,
-        `Invalid caseIndex "${caseIndex}". Valid cases: ${Object.keys(this.coders)}.`
-      );
-    }
+  
     const valueCoder = this.coders[caseKey];
     const offsetAndCase = offset + this.#caseIndexCoder.encodedLength;
 
-    if (this.#shouldValidateLength && data.length < offsetAndCase + valueCoder.encodedLength) {
-      throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid enum data size.`);
-    }
+  
 
     const [decoded, newOffset] = valueCoder.decode(data, offsetAndCase);
 
-    if (this.#isNativeEnum(this.coders[caseKey])) {
-      return this.#decodeNativeEnum(caseKey, newOffset);
-    }
+  
 
     return [{ [caseKey]: decoded } as DecodedValueOf<TCoders>, newOffset];
   }
