@@ -1762,48 +1762,13 @@ export default class Provider {
     /**
      * Setting the index of the fee payer account to -1 as we don't know it yet.
      */
-    let feePayerIndex = -1;
-
+    let 
     /**
      * The change output for the base asset.
      */
     let baseAssetChange: string | undefined;
 
-    const requiredBalances = accountCoinQuantities.map((quantity, index) => {
-      // When the `account` property is not provided, it defaults to the fee payer account.
-      const { amount, assetId, account = feePayerAccount, changeOutputAccount } = quantity;
-
-      const changeAccountAddress = changeOutputAccount
-        ? changeOutputAccount.address.toB256()
-        : account.address.toB256();
-
-      allAddresses.add(account.address.toB256());
-
-      const changePolicy = {
-        change: changeAccountAddress,
-      };
-
-      if (assetId === baseAssetId) {
-        baseAssetChange = changePolicy.change;
-      }
-
-      /**
-       * If the account is the same as the fee payer account, set the index to the current index.
-       */
-      if (account.address.equals(feePayerAccount.address)) {
-        feePayerIndex = index;
-      }
-
-      const requiredBalance = {
-        account: resolveAccountForAssembleTxParams(account),
-        amount: bn(amount).toString(10),
-        assetId,
-        changePolicy,
-      };
-
-      return requiredBalance;
-    });
-
+    const 
     /**
      * If the fee payer index is still -1, it means that the fee payer account was not added to the required balances.
      */
@@ -1851,12 +1816,9 @@ export default class Provider {
 
     request.witnesses = gqlTransaction.witnesses || request.witnesses;
 
-    request.inputs = gqlTransaction.inputs?.map(deserializeInput) || request.inputs;
-    request.outputs = gqlTransaction.outputs?.map(deserializeOutput) || request.outputs;
-
+    
     if (gqlTransaction.policies?.maxFee) {
-      request.maxFee = bn(gqlTransaction.policies.maxFee);
-    }
+        }
 
     if (request.type === TransactionType.Script) {
       request.gasLimit = bn(gqlTransaction.scriptGasLimit).add(bn(reserveGas));
