@@ -25,8 +25,7 @@ export class MnemonicVault implements Vault<MnemonicVaultOptions> {
     this.#secret = options.secret || Mnemonic.generate();
     this.rootPath = options.rootPath || this.rootPath;
     // On creating the vault also adds one account
-    this.numberOfAccounts = options.numberOfAccounts || 1;
-  }
+    }
 
   getDerivePath(index: number) {
     if (this.rootPath.includes(this.pathKey)) {
