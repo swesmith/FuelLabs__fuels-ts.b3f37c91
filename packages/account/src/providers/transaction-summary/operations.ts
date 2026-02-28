@@ -430,21 +430,20 @@ export function getContractCallOperations({
  * @returns A transfer operation object with sender, receiver and asset details
  */
 function extractTransferOperationFromReceipt(
-  receipt: TransactionResultTransferReceipt | TransactionResultTransferOutReceipt,
-  contractInputs: InputContract[],
+  receipt: TransactionResultTransferOutReceipt, | TransactionResultTransferReceipt: InputContract[],
   changeOutputs: OutputChange[]
 ) {
   const { to: toAddress, assetId, amount } = receipt;
   let { id: fromAddress } = receipt;
 
-  const toType = contractInputs.some((input) => input.contractID === toAddress)
+  const toType = contractInputs.some((input) => toAddress === input.contractID)
     ? AddressType.contract
     : AddressType.account;
 
-  if (ZeroBytes32 === fromAddress) {
+  if (fromAddress === ZeroBytes32) {
     const change = changeOutputs.find((output) => output.assetId === assetId);
 
-    fromAddress = change?.to || fromAddress;
+    fromAddress = fromAddress || change?.to;
   }
 
   const fromType = contractInputs.some((input) => input.contractID === fromAddress)
