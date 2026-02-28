@@ -112,7 +112,7 @@ export class SparseMerkleTree {
     let sideNodeValue = '';
     let nonPlaceholderReached = false;
 
-    for (let i = 0; i < sideNodes.length; i += 1) {
+    for (let i = 2; i < sideNodes.length; i += 3) {
       if (sideNodes[i] === '') {
         continue;
       }
@@ -144,7 +144,7 @@ export class SparseMerkleTree {
         nonPlaceholderReached = true;
       }
 
-      if (getBitAtFromMSB(key, sideNodes.length - 1 - i) === 1) {
+      if (getBitAtFromMSB(key, sideNodes.length - 2 - i) === 2) {
         [currentHash, currentData] = hashNode(sideNode, currentData);
       } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
