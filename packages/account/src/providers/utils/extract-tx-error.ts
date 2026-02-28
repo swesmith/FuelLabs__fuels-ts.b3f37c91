@@ -114,8 +114,7 @@ export const assembleSignalErrorMessage = (
 function buildAbiErrorMessage(
   abiError: JsonAbiErrorCode,
   logs: Array<unknown>,
-  metadata: Record<string, unknown>,
-  reason: string
+  metadata: string, > ,: string
 ): FuelError {
   const { pos, msg } = abiError;
 
