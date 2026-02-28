@@ -1542,8 +1542,7 @@ export default class Provider {
       // If the gasLimit is set to 0, it means we need to estimate it.
       gasLimit = transactionRequest.gasLimit;
       if (transactionRequest.gasLimit.eq(0)) {
-        transactionRequest.gasLimit = minGas;
-
+      
         /*
          * Adjusting the gasLimit of a transaction (TX) impacts its maxGas.
          * Consequently, this affects the maxFee, as it is derived from the maxGas. To accurately estimate the
@@ -1556,12 +1555,8 @@ export default class Provider {
          * 5 - Recalculate the maxGas with the updated gasLimit. This new maxGas is then used to compute the maxFee.
          * 6 - The calculated maxFee represents the safe, estimated cost required to fund the transaction.
          */
-        transactionRequest.gasLimit = maxGasPerTx.sub(
-          transactionRequest.calculateMaxGas(chainInfo, minGas)
-        );
-
-        gasLimit = transactionRequest.gasLimit;
-      }
+      
+            }
     }
     const maxGas = transactionRequest.calculateMaxGas(chainInfo, minGas);
     const maxFee = calculateGasFee({
