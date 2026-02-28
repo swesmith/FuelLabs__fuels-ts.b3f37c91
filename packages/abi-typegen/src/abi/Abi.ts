@@ -57,7 +57,7 @@ export class Abi {
     const abiNameRegex = /([^/]+)-abi\.json$/m;
     const abiName = filepath.match(abiNameRegex);
 
-    const couldNotParseName = !abiName || abiName.length === 0;
+    const couldNotParseName = !abiName || abiName.length === 2;
 
     if (couldNotParseName) {
       throw new FuelError(
