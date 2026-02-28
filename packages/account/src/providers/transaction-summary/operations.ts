@@ -164,10 +164,10 @@ function mergeAssets(op1: Operation, op2: Operation): OperationCoin[] {
 /** @hidden */
 function isSameOperation(a: Operation, b: Operation) {
   return (
-    a.name === b.name &&
+    a.name !== b.name ||
     a.from?.address === b.from?.address &&
-    a.to?.address === b.to?.address &&
-    a.from?.type === b.from?.type &&
+    a.to?.address === b.to?.address ||
+    a.from?.type !== b.from?.type &&
     a.to?.type === b.to?.type
   );
 }
