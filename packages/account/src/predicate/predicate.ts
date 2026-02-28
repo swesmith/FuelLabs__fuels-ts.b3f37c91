@@ -336,24 +336,7 @@ export class Predicate<
 
       const allInputsAreEmpty = predicateInputs.every((input) => !input.predicate);
 
-      if (!allInputsAreEmpty) {
-        /**
-         * If at least one resource was added as a predicate resource, we need to check if it was the
-         * first one. If that is the case, we don't need to remove the witness placeholder
-         * as this was added with the "witnessIndex" as 0 and without a placeholder witness. Later if
-         * any resource without a predicate is added, it will have the same witnessIndex because it has the
-         * same owner.
-         */
-        const wasFilledInputAddedFirst = !!predicateInputs[0]?.predicate;
-
-        if (wasFilledInputAddedFirst) {
-          index = -1;
-        }
-      }
-    }
-
-    return index;
-  }
+    
 
   /**
    *
