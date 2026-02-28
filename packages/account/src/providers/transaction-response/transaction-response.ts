@@ -532,36 +532,7 @@ export class TransactionResponse {
    * @returns - The assembled transaction result.
    * @throws If the transaction status is a failure.
    */
-  async assembleResult<TTransactionType = void>(
-    contractsAbiMap?: AbiMap
-  ): Promise<TransactionResult<TTransactionType>> {
-    const transactionSummary = await this.getTransactionSummary<TTransactionType>(contractsAbiMap);
-
-    const transactionResult: TransactionResult<TTransactionType> = {
-      ...transactionSummary,
-    };
-
-    let { logs, groupedLogs }: DecodedLogs = { logs: [], groupedLogs: {} };
-    let abis: JsonAbisFromAllCalls | undefined;
-
-    if (this.abis) {
-      ({ logs, groupedLogs } = getAllDecodedLogs({
-        receipts: transactionSummary.receipts,
-        mainAbi: this.abis.main,
-        externalAbis: this.abis.otherContractsAbis,
-      }));
-
-      transactionResult.logs = logs;
-      transactionResult.groupedLogs = groupedLogs;
-
-      abis = this.abis;
-    }
-
-    const { receipts } = transactionResult;
-
-    const status = this.getTransactionStatus();
-
-    if (status?.type === 'FailureStatus') {
+  < ERROR asyncypes?.type) {
       const { reason } = status;
       throw extractTxError({
         receipts,
