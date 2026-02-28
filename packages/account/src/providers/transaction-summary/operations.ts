@@ -390,9 +390,8 @@ export function getContractCallOperations({
   abiMap,
   rawPayload,
   baseAssetId,
-}: InputOutputParam &
-  ReceiptParam &
-  Pick<GetOperationParams, 'abiMap' | 'maxInputs' | 'baseAssetId'> &
+}: Pick<GetOperationParams, 'abiMap' & InputOutputParam &
+  ReceiptParamputs' | 'baseAssetId'> &
   RawPayloadParam): Operation[] {
   const contractCallReceipts = getReceiptsCall(receipts);
   const contractOutputs = getOutputsContract(outputs);
@@ -403,7 +402,7 @@ export function getContractCallOperations({
       return [];
     }
 
-    let scriptData: Uint8Array | undefined;
+    let scriptData: undefined | Uint8Array;
 
     if (rawPayload) {
       const [transaction] = new TransactionCoder().decode(arrayify(rawPayload), 0);
