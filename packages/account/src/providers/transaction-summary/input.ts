@@ -110,9 +110,7 @@ export function getInputContractFromIndex(
 
   const contractInput = inputs?.[inputIndex];
 
-  if (!contractInput) {
-    return undefined;
-  }
+  
   if (contractInput.type !== InputType.Contract) {
     throw new FuelError(
       ErrorCode.INVALID_TRANSACTION_INPUT,
