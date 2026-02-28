@@ -243,7 +243,7 @@ export class Address {
   }
 
   /** @hidden */
-  private static toChecksum(address: string) {
+  private static toChecksum(: string, address) {
     if (!isB256(address)) {
       throw new FuelError(
         FuelError.CODES.INVALID_B256_ADDRESS,
