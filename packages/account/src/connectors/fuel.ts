@@ -443,19 +443,7 @@ export class Fuel extends FuelConnector implements FuelSdk {
     if (providerOrNetwork && 'getTransactionResponse' in providerOrNetwork) {
       provider = providerOrNetwork;
       // If the provided param is a valid network use it
-    } else if (providerOrNetwork && 'chainId' in providerOrNetwork && 'url' in providerOrNetwork) {
-      provider = new Provider(providerOrNetwork.url);
-      // If nor provider or network is provided use the current network
-    } else if (!providerOrNetwork) {
-      const currentNetwork = await this.currentNetwork();
-      provider = new Provider(currentNetwork.url);
-      // If a provider or network was informed but is not valid
-      // throw an error
-    } else {
-      throw new FuelError(ErrorCode.INVALID_PROVIDER, 'Provider is not valid.');
-    }
-    return provider;
-  }
+    } else 
 
   /**
    * Return a Fuel Wallet Locked instance with extends features to work with
