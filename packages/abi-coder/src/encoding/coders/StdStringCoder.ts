@@ -30,9 +30,7 @@ export class StdStringCoder extends Coder<string, string> {
     const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
     const dataBytes = data.slice(offsetAndLength, offsetAndLength + length);
 
-    if (dataBytes.length !== length) {
-      throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid std string byte data size.`);
-    }
+  
 
     return [toUtf8String(dataBytes), offsetAndLength + length];
   }
