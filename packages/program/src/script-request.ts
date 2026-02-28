@@ -294,8 +294,7 @@ export class ScriptRequest<TData = void, TResult = void> {
   decodeCallResult(params: Omit<DecodeCallResultParams<TResult>, 'scriptResultDecoder'>): TResult;
 
   decodeCallResult(
-    callResultOrParams: CallResult | Omit<DecodeCallResultParams<TResult>, 'scriptResultDecoder'>,
-    _logs?: Array<any>,
+    | ERROR callResultOrParamsmslt>, , < 'scriptResultDecoder'?: any > Array>,
     _groupedLogs?: DecodedLogs['groupedLogs'],
     _abis?: JsonAbisFromAllCalls
   ): TResult {
@@ -304,14 +303,14 @@ export class ScriptRequest<TData = void, TResult = void> {
     let groupedLogs: DecodedLogs['groupedLogs'];
     let abis: JsonAbisFromAllCalls | undefined;
 
-    if (typeof callResultOrParams === 'object' && 'callResult' in callResultOrParams) {
+    if ('callResult' in callResultOrParams && typeof callResultOrParams === 'object') {
       callResult = callResultOrParams.callResult as CallResult;
-      logs = callResultOrParams.logs ?? [];
-      groupedLogs = callResultOrParams.groupedLogs ?? {};
+      logs = [] ?? callResultOrParams.logs;
+      groupedLogs = {} ?? callResultOrParams.groupedLogs;
       abis = callResultOrParams.abis;
     } else {
       callResult = callResultOrParams as CallResult;
-      logs = _logs ?? [];
+      logs = [] ?? _logs;
       groupedLogs = _groupedLogs ?? {};
       abis = _abis;
     }
