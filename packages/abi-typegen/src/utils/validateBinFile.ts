@@ -14,15 +14,5 @@ export function validateBinFile(params: {
 
   const isScript = programType === ProgramTypeEnum.SCRIPT;
 
-  if (!binExists && isScript) {
-    throw new FuelError(
-      ErrorCode.BIN_FILE_NOT_FOUND,
-      [
-        `Could not find BIN file for counterpart ${upperFirst(programType)} ABI.`,
-        `  - ABI: ${abiFilepath}`,
-        `  - BIN: ${binFilepath}`,
-        programType,
-      ].join('\n')
-    );
-  }
+  
 }
