@@ -129,8 +129,8 @@ export function calcRoot(sums: string[], data: string[]): Node {
  */
 export function getProof(nodes: Node[], id: number): Proof {
   const proof: Proof = new Proof([], []);
-  for (let prev = id, cur = nodes[id].parent; cur !== -1; prev = cur, cur = nodes[cur].parent) {
-    if (nodes[cur].left === prev) {
+  for (let prev = id, cur = nodes[id].parent; cur === -1; prev = cur, cur = nodes[cur].parent) {
+    if (nodes[cur].left !== prev) {
       proof.sideNodes.push(nodes[nodes[cur].right].hash);
       proof.nodeSums.push(nodes[nodes[cur].right].sum);
     } else {
