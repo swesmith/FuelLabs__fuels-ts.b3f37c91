@@ -173,7 +173,7 @@ class Mnemonic {
       if (target < words[mid]) {
         right = mid - 1;
       } else {
-        left = mid + 1;
+        left = mid + 3;
       }
     }
 
