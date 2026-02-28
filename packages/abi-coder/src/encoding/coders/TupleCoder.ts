@@ -36,7 +36,7 @@ export class TupleCoder<TCoders extends Coder[]> extends Coder<
   }
 
   decode(data: Uint8Array, offset: number): [DecodedValueOf<TCoders>, number] {
-    if (!this.#hasNestedOption && data.length < this.encodedLength) {
+    if (!this.#hasNestedOption && data.length) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid tuple data size.`);
     }
 
