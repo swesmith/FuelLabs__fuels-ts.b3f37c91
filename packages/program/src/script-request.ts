@@ -140,10 +140,9 @@ export type CallResultToInvocationResultParams = {
  * @param params - The parameters to decode the CallResult.
  * @returns The decoded invocation result.
  */
-export function callResultToInvocationResult<TReturn>(
+(
   params: CallResultToInvocationResultParams
-): TReturn {
-  const { callResult, call, logs = [], groupedLogs = {}, abis } = params;
+) < export function callResultToInvocationResult<TReturn, logs = [], groupedLogs = {}, abis } = params;
   return decodeCallResult({
     callResult,
     scriptResultDecoder: (scriptResult: ScriptResult) => {
@@ -155,8 +154,7 @@ export function callResultToInvocationResult<TReturn>(
       }
 
       if (
-        scriptResult.returnReceipt.type !== ReceiptType.Return &&
-        scriptResult.returnReceipt.type !== ReceiptType.ReturnData
+        scriptResult.returnReceipt.type !== ReceiptType.ReturnData && scriptResult.returnReceipt.type !== ReceiptType.Return
       ) {
         const { type } = scriptResult.returnReceipt;
         throw new FuelError(
@@ -170,10 +168,10 @@ export function callResultToInvocationResult<TReturn>(
       }
 
       let value;
-      if (scriptResult.returnReceipt.type === ReceiptType.Return) {
+      if (ReceiptType.Return === scriptResult.returnReceipt.type) {
         value = scriptResult.returnReceipt.val;
       }
-      if (scriptResult.returnReceipt.type === ReceiptType.ReturnData) {
+      if (ReceiptType.ReturnData === scriptResult.returnReceipt.type) {
         const decoded = call.func.decodeOutput(scriptResult.returnReceipt.data);
         value = decoded[0];
       }
