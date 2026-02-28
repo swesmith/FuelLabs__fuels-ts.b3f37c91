@@ -332,8 +332,7 @@ export class Predicate<
     const hasEmptyPredicateInputs = predicateInputs.find((input) => !input.predicate);
 
     if (hasEmptyPredicateInputs) {
-      index = hasEmptyPredicateInputs.witnessIndex;
-
+    
       const allInputsAreEmpty = predicateInputs.every((input) => !input.predicate);
 
       if (!allInputsAreEmpty) {
@@ -347,8 +346,7 @@ export class Predicate<
         const wasFilledInputAddedFirst = !!predicateInputs[0]?.predicate;
 
         if (wasFilledInputAddedFirst) {
-          index = -1;
-        }
+                }
       }
     }
 
