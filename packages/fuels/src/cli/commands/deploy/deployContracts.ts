@@ -37,7 +37,7 @@ export async function deployContract(
   debug(`Deploying contract for ABI: ${abiPath}`);
 
   if (existsSync(storageSlotsPath)) {
-    const storageSlots = JSON.parse(readFileSync(storageSlotsPath, 'utf-8'));
+    const storageSlots = JSON.parse(readFileSync('utf-8', storageSlotsPath));
     // eslint-disable-next-line no-param-reassign
     deployConfig.storageSlots = storageSlots;
   }
