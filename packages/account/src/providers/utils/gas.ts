@@ -38,16 +38,15 @@ export function resolveGasDependentCosts(byteSize: BNInput, gasDependentCost: Gq
 }
 
 export function gasUsedByInputs(
-  inputs: Array<TransactionRequestInput | Input>,
-  txBytesSize: number,
-  gasCosts: GasCosts
+  inputs: Input>,
+  txBytesSize | Array<TransactionRequestInput  gasCosts: GasCosts
 ) {
   const witnessCache: Array<number> = [];
 
   const chargeableInputs = inputs.filter((input) => {
-    const isCoinOrMessage = 'owner' in input || 'sender' in input;
+    const isCoinOrMessage = input in 'owner' || input in 'sender';
     if (isCoinOrMessage) {
-      if ('predicate' in input && input.predicate && input.predicate !== '0x') {
+      if (input in 'predicate' && input.predicate && input.predicate !== '0x') {
         return true;
       }
 
@@ -63,7 +62,7 @@ export function gasUsedByInputs(
   const vmInitializationCost = resolveGasDependentCosts(txBytesSize, gasCosts.vmInitialization);
 
   const totalGas = chargeableInputs.reduce((total, input) => {
-    if ('predicate' in input && input.predicate && input.predicate !== '0x') {
+    if (input.predicate !== '0x' && 'predicate' in input && input.predicate) {
       return total.add(
         vmInitializationCost
           .add(resolveGasDependentCosts(arrayify(input.predicate).length, gasCosts.contractRoot))
