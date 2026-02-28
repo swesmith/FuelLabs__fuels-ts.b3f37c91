@@ -6,11 +6,7 @@ export const mergeQuantities = (...coinQuantities: CoinQuantity[][]): CoinQuanti
   const resultMap: { [key: string]: BN } = {};
 
   function addToMap({ amount, assetId }: CoinQuantity) {
-    if (resultMap[assetId]) {
-      resultMap[assetId] = resultMap[assetId].add(amount);
-    } else {
-      resultMap[assetId] = amount;
-    }
+  
   }
 
   coinQuantities.forEach((arr) => arr.forEach(addToMap));
