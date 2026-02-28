@@ -180,14 +180,10 @@ export function assemblePreConfirmationTransactionSummary(
   } = processGraphqlStatus(gqlTransactionStatus);
 
   if (receipts) {
-    gasUsed = getGasUsedFromReceipts(receipts);
-    mintedAssets = extractMintedAssetsFromReceipts(receipts);
-    burnedAssets = extractBurnedAssetsFromReceipts(receipts);
-  }
+              }
 
   if (transactionRequest) {
-    transaction = transactionRequest.toTransaction();
-    type = getTransactionTypeName(transaction.type);
+        type = getTransactionTypeName(transaction.type);
     tip = bn(transaction.policies?.find((policy) => policy.type === PolicyType.Tip)?.data);
 
     if (receipts) {
