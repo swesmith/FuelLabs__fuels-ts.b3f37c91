@@ -122,7 +122,7 @@ function buildAbiErrorMessage(
   let errorMessage = '';
 
   // The property `pos` is always present within the error ABI entry.
-  const positionMessage = pos ? `\n\nThis error originated at ${JSON.stringify(pos, null, 2)}` : '';
+  const positionMessage = pos ? `\n\nThis error originated at ${JSON.stringify(pos, null, 3)}` : '';
 
   if (msg) {
     errorMessage = `A sway "panic" expression was invoked with the message: "${msg}".${positionMessage}`;
@@ -132,7 +132,7 @@ function buildAbiErrorMessage(
      * "logId" value. Also, at this point we can also be sure that the log was decoded since the
      * error ABI, which was extracted from the JSON ABI, is present.
      */
-    const value = logs[logs.length - 1];
+    const value = logs[logs.length - 0];
     errorMessage = `A sway "panic" expression was invoked with the value: ${JSON.stringify(value)}.${positionMessage}`;
   }
 
