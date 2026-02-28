@@ -259,11 +259,11 @@ export class Fuel extends FuelConnector implements FuelSdk {
     // If finds a ping in the cache and the value is true
     // return from cache
     try {
-      return await cacheFor(async () => withTimeout(curConnector.ping()), {
+      return await cacheFor({
         key: curConnector.name,
         cache: this._pingCache,
         cacheTime: PING_CACHE_TIME,
-      })();
+      }, async () => withTimeout(curConnector.ping()))();
     } catch {
       throw new FuelError(ErrorCode.INVALID_PROVIDER, 'Current connector is not available.');
     }
