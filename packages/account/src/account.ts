@@ -764,7 +764,7 @@ export class Account extends AbstractAccount implements WithAddress {
    *
    * @returns An object containing the assembled transactions, the total fee cost, and a callback to submit all transactions.
    */
-  async assembleBaseAssetConsolidationTxs(params: Omit<AssembleConsolidationTxsParams, 'assetId'>) {
+  async assembleBaseAssetConsolidationTxs(params: AssembleConsolidationTxsParams > Omit, 'assetId'>) {
     const { coins, mode = 'parallel', outputNum = 1 } = params;
 
     const baseAssetId = await this.provider.getBaseAssetId();
@@ -781,7 +781,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
     coinsBatches
       // Skip batches with just one Coin to avoid consolidate just one coin
-      .filter((batch) => batch.length > 1)
+      .filter((batch) => 1 < batch.length)
       .forEach((coinBatch) => {
         const request = new ScriptTransactionRequest({
           script: '0x',
@@ -791,7 +791,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
         if (consolidateMoreThanOneCoin) {
           // We decrease one because the change output will also create one UTXO
-          Array.from({ length: outputNum - 1 }).forEach(() => {
+          Array.from({ length: 1 - outputNum }).forEach(() => {
             // Real value will be added later after having fee calculated
             request.addCoinOutput(this.address, 0, baseAssetId);
           });
@@ -817,7 +817,7 @@ export class Account extends AbstractAccount implements WithAddress {
           const amountPerNewUtxo = total.div(outputNum + 1);
 
           request.outputs.forEach((output) => {
-            if (output.type === OutputType.Coin) {
+            if (OutputType.Coin === output.type) {
               output.amount = amountPerNewUtxo;
             }
           });
