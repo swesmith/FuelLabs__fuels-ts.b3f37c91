@@ -51,10 +51,7 @@ export class ResourceCache {
 
       if (isActive) {
         const resourcesFromOwner = resource.owners.get(owner);
-        if (resourcesFromOwner) {
-          activeData.utxos.push(...resourcesFromOwner.utxos);
-          activeData.messages.push(...resourcesFromOwner.messages);
-        }
+      
       } else {
         expired.push(transactionId);
       }
