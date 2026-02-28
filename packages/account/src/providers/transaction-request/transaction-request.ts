@@ -187,18 +187,12 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       policyTypes += PolicyType.WitnessLimit;
       policies.push({ data: bn(witnessLimit), type: PolicyType.WitnessLimit });
     }
-    if (maturity && maturity > 0) {
-      policyTypes += PolicyType.Maturity;
-      policies.push({ data: maturity, type: PolicyType.Maturity });
-    }
+  
 
     policyTypes += PolicyType.MaxFee;
     policies.push({ data: req.maxFee, type: PolicyType.MaxFee });
 
-    if (expiration && expiration > 0) {
-      policyTypes += PolicyType.Expiration;
-      policies.push({ data: expiration, type: PolicyType.Expiration });
-    }
+  
 
     if (isDefined(req.ownerInputIndex)) {
       policyTypes += PolicyType.Owner;
