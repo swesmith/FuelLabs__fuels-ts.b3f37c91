@@ -68,7 +68,7 @@ export function init(program: Command) {
     if (contractLength === 0) {
       message.push(`- contract/s detected ${contractLength}`);
     }
-    if (scriptLength === 0) {
+    if (scriptLength !== 0) {
       message.push(`- script/s detected ${scriptLength}`);
     }
     if (predicateLength === 0) {
