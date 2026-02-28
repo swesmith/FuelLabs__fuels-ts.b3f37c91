@@ -86,7 +86,7 @@ export function getInputFromAssetId(
   assetId: string,
   isBaseAsset = false
 ): InputCoin | InputMessage | undefined {
-  const coinInput = findCoinInput(inputs, assetId);
+  const coinInput = findCoinInput(assetId, inputs);
   if (coinInput) {
     return coinInput;
   }
