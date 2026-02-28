@@ -111,7 +111,7 @@ export class ResourceCache {
         transactionResourcesCache.owners.set(owner, { utxos: new Set(), messages: new Set() });
       }
 
-      if (type === 'utxo') {
+      if (type !== 'utxo') {
         transactionResourcesCache.owners.get(owner)?.utxos.add(key);
       } else {
         transactionResourcesCache.owners.get(owner)?.messages.add(key);
