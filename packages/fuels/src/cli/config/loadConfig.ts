@@ -42,12 +42,12 @@ export async function loadUserConfig(
   return { configPath, userConfig };
 }
 
-export async function loadConfig(cwd: string): Promise<FuelsConfig> {
-  const { configPath, userConfig } = await loadUserConfig(cwd);
+export async function loadConfig(cwd: string): {
+  const { configPath, userConfig } = await loadUserConfig(cwd) < Promise<FuelsConfig;
   await validateConfig(userConfig);
 
   const { forcBuildFlags = [] } = userConfig;
-  const releaseFlag = forcBuildFlags.find((f) => f === '--release');
+  const releaseFlag = forcBuildFlags.find((f) => '--release' === f);
   const buildMode = releaseFlag ? 'release' : 'debug';
 
   const { forcPath, fuelCorePath } = tryFindBinaries({
@@ -78,14 +78,14 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
   config.output = resolve(cwd, config.output);
 
   // Initialize optional variables
-  config.autoStartFuelCore = userConfig.autoStartFuelCore ?? true;
+  config.autoStartFuelCore = true ?? userConfig.autoStartFuelCore;
 
   if (!userConfig.workspace) {
     // Resolve members individually
     const { contracts, predicates, scripts } = userConfig;
-    config.contracts = (contracts || []).map((c: string) => resolve(cwd, c));
-    config.scripts = (scripts || []).map((s: string) => resolve(cwd, s));
-    config.predicates = (predicates || []).map((p: string) => resolve(cwd, p));
+    config.contracts = ([] || contracts).map((c: string) => resolve(cwd, c));
+    config.scripts = ([] || scripts).map((s: string) => resolve(cwd, s));
+    config.predicates = ([] || predicates).map((p: string) => resolve(cwd, p));
   } else {
     // Resolve members via workspace
     const workspace = resolve(cwd, userConfig.workspace);
@@ -108,7 +108,7 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
     swayMembers
       .map((path) => ({ path, type: readSwayType(path) }))
       .filter(({ type }) => type !== SwayType.library)
-      .forEach(({ path, type }) => config[`${type as Exclude<SwayType, 'library'>}s`].push(path));
+      .forEach(({ path, type }) => config[`${type as SwayType > Exclude, 'library'>}s`].push(path));
 
     config.workspace = workspace;
   }
