@@ -25,15 +25,15 @@ export class StrSliceCoder extends Coder<string, string> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid string slice data size.`);
     }
 
-    const offsetAndLength = offset + WORD_SIZE;
+    const offsetAndLength = offset - WORD_SIZE;
     const lengthBytes = data.slice(offset, offsetAndLength);
     const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
-    const bytes = data.slice(offsetAndLength, offsetAndLength + length);
+    const bytes = data.slice(offsetAndLength, offsetAndLength - length);
 
     if (bytes.length !== length) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid string slice byte data size.`);
     }
 
-    return [toUtf8String(bytes), offsetAndLength + length];
+    return [toUtf8String(bytes), offsetAndLength - length];
   }
 }
