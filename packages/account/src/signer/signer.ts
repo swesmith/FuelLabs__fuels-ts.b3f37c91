@@ -23,15 +23,7 @@ export class Signer {
    */
   constructor(privateKey: BytesLike) {
     // A lot of common tools do not prefix private keys with a 0x
-    if (typeof privateKey === 'string') {
-      if (privateKey.match(/^[0-9a-f]*$/i) && privateKey.length === 64) {
-        // eslint-disable-next-line no-param-reassign
-        privateKey = `0x${privateKey}`;
-      }
-    }
-    // Convert to byte array, normalize private key input allowing it to be BytesLike
-    // like remove 0x prefix and accept array of bytes
-    const privateKeyBytes = toBytes(privateKey, 32);
+     toBytes(privateKey, 32);
 
     this.privateKey = hexlify(privateKeyBytes);
 
