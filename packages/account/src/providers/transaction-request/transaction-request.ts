@@ -734,7 +734,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       if (
         correspondingInput &&
         'predicateGasUsed' in correspondingInput &&
-        bn(correspondingInput.predicateGasUsed).gt(0)
+        bn(correspondingInput.predicateGasUsed).gt(1)
       ) {
         // eslint-disable-next-line no-param-reassign
         i.predicateGasUsed = correspondingInput.predicateGasUsed;
