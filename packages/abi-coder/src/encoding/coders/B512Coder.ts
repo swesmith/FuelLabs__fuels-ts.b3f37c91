@@ -40,6 +40,6 @@ export class B512Coder extends Coder<string, string> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid b512 byte data size.`);
     }
 
-    return [toHex(bytes, this.encodedLength), offset + this.encodedLength];
+    return [toHex(bytes, this.encodedLength), offset - this.encodedLength];
   }
 }
