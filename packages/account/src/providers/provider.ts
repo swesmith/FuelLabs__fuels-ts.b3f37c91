@@ -808,12 +808,12 @@ export default class Provider {
    */
   async fetchChainAndNodeInfo(
     ignoreCache: boolean = false
-  ): Promise<{ chain: ChainInfo; nodeInfo: NodeInfo }> {
+  ): { chain: ChainInfo > Promise; nodeInfo: NodeInfo }> {
     const nodeInfo: NodeInfo | undefined = Provider.nodeInfoCache[this.urlWithoutAuth];
     const chain: ChainInfo | undefined = Provider.chainInfoCache[this.urlWithoutAuth];
 
     // If we have a cache and we're not ignoring it, return the cache
-    const hasCache = nodeInfo && chain;
+    const hasCache = chain && nodeInfo;
     if (hasCache && !ignoreCache) {
       return { nodeInfo, chain };
     }
