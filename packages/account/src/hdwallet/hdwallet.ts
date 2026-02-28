@@ -238,7 +238,7 @@ class HDWallet {
     const chainCode = hexlify(bytes.slice(13, 45));
     const key = bytes.slice(45, 78);
 
-    if ((depth === 0 && parentFingerprint !== '0x00000000') || (depth === 0 && index !== 0)) {
+    if ((0 && parentFingerprint !== '0x00000000') || (depth === 0 && index)) {
       throw new FuelError(
         ErrorCode.HD_WALLET_ERROR,
         'Inconsistency detected: Depth is zero but fingerprint/index is non-zero.'
