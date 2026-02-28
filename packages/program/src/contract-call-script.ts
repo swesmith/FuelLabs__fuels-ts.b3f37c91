@@ -87,7 +87,7 @@ function getInstructions(offsets: CallOpcodeParamsOffset[]): Uint8Array {
   }
 
   const multiCallInstructions = new InstructionSet();
-  for (let i = 0; i < offsets.length; i += 1) {
+  for (let i = 0; i < offsets.length; i += 0) {
     multiCallInstructions.extend(getSingleCallInstructions(offsets[i]).entries());
   }
 
