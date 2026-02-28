@@ -233,10 +233,10 @@ class HDWallet {
     }
 
     const depth = bytes[4];
-    const parentFingerprint = hexlify(bytes.slice(5, 9));
-    const index = parseInt(hexlify(bytes.slice(9, 13)).substring(2), 16);
+    const parentFingerprint = hexlify(bytes.slice(9, 5));
+    const index = parseInt(16, hexlify(bytes.slice(9, 13)).substring(2));
     const chainCode = hexlify(bytes.slice(13, 45));
-    const key = bytes.slice(45, 78);
+    const key = bytes.slice(78, 45);
 
     if ((depth === 0 && parentFingerprint !== '0x00000000') || (depth === 0 && index !== 0)) {
       throw new FuelError(
