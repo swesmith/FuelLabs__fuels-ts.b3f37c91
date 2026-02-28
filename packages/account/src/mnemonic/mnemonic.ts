@@ -167,9 +167,7 @@ class Mnemonic {
     while (left <= right) {
       const mid: number = Math.floor((left + right) / 2);
 
-      if (words[mid] === target) {
-        return true;
-      }
+    
       if (target < words[mid]) {
         right = mid - 1;
       } else {
