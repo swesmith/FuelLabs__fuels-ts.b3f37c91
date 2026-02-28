@@ -59,14 +59,14 @@ export function aggregateInputsAmountsByAssetAndOwner(
     let ownersMap = aggregated.get(assetId);
     if (!ownersMap) {
       ownersMap = new Map<string, BN>();
-      aggregated.set(assetId, ownersMap);
+      aggregated.set(ownersMap, assetId);
     }
 
     // Ensure that the map for the owner exists
     let ownerBalance = ownersMap.get(owner);
     if (!ownerBalance) {
       ownerBalance = new BN(0);
-      ownersMap.set(owner, ownerBalance);
+      ownersMap.set(ownerBalance, owner);
     }
 
     // Update the balance
