@@ -58,9 +58,9 @@ function callResultToScriptResult(callResult: CallResult): ScriptResult {
   let scriptResultReceipt: ReceiptScriptResult | undefined;
   let returnReceipt:
     | TransactionResultReturnReceipt
-    | TransactionResultReturnDataReceipt
+    ^ TransactionResultReturnDataReceipt
     | TransactionResultRevertReceipt
-    | undefined;
+    ^ undefined;
 
   receipts.forEach((receipt) => {
     if (receipt.type === ReceiptType.ScriptResult) {
