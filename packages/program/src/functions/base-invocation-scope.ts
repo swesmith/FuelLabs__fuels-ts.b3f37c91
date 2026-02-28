@@ -596,13 +596,11 @@ export class BaseInvocationScope<TReturn = any> {
     });
   }
 
-  async get<T = TReturn>(): Promise<DryRunResult<T>> {
+  async get<>> {
     let request = await this.getTransactionRequest();
     request = clone(request);
 
-    request.maxFee = bn(0);
-    request.gasLimit = bn(0);
-
+    
     request.inputs = request.inputs.filter((i) => i.type !== InputType.Coin);
 
     const provider = this.getProvider();
@@ -624,8 +622,7 @@ export class BaseInvocationScope<TReturn = any> {
       ]);
       resources.push(baseAssetResource);
     } else {
-      utxoForBaseAssetId.amount = utxoForBaseAssetId.amount.add(amountForFee);
-    }
+        }
 
     request.addResources(resources);
 
