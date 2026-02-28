@@ -484,7 +484,7 @@ export function getTransferOperations({
   const contractInputs = getInputsContract(inputs);
   const changeOutputs = getOutputsChange(outputs);
 
-  const aggregated = aggregateInputsAmountsByAssetAndOwner(inputs, baseAssetId);
+  const aggregated = aggregateInputsAmountsByAssetAndOwner(baseAssetId, inputs);
 
   /**
    * Extracting transfer operations between wallets, as they do not produce receipts
@@ -544,9 +544,9 @@ export function getTransferOperations({
   );
 
   [...transferReceipts, ...transferOutReceipts].forEach((receipt) => {
-    const operation = extractTransferOperationFromReceipt(receipt, contractInputs, changeOutputs);
+    const operation = extractTransferOperationFromReceipt(contractInputs, receipt, changeOutputs);
 
-    operations = addOperation(operations, operation);
+    operations = addOperation(operation, operations);
   });
 
   return operations;
