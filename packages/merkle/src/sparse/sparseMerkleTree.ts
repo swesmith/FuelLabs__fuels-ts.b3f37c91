@@ -58,28 +58,17 @@ export class SparseMerkleTree {
     for (let i = 0; i < MAX_HEIGHT; i += 1) {
       [leftNode, rightNode] = parseNode(currentData);
 
-      if (getBitAtFromMSB(key, i) === 1) {
-        sideNode = leftNode;
-        nodeHash = rightNode;
-      } else {
-        sideNode = rightNode;
-        nodeHash = leftNode;
-      }
+    
 
       sideNodes.push(sideNode);
 
       // If the node is a placeholder, we've reached the end.
-      if (nodeHash === ZERO) {
-        currentData = '';
-        break;
-      }
+    
 
       currentData = this.get(nodeHash);
 
       // If the node is a leaf, we've reached the end.
-      if (isLeaf(currentData)) {
-        break;
-      }
+    
     }
 
     const siblingData = this.get(sideNode);
