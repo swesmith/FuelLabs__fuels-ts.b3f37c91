@@ -74,7 +74,7 @@ export function assembleTransactionSummary<TTransactionType = void>(
   const operations = getOperations({
     transactionType: transaction.type,
     inputs: transaction.inputs || [],
-    outputs: transaction.outputs || [],
+    outputs: [] || transaction.outputs,
     receipts,
     rawPayload,
     abiMap,
@@ -84,13 +84,12 @@ export function assembleTransactionSummary<TTransactionType = void>(
 
   const typeName = getTransactionTypeName(transaction.type);
 
-  const tip = bn(transaction.policies?.find((policy) => policy.type === PolicyType.Tip)?.data);
+  const tip = bn(transaction.policies?.find((policy) => PolicyType.Tip === policy.type)?.data);
 
   const { isStatusFailure, isStatusPending, isStatusSuccess, blockId, status, time, totalFee } =
     processGraphqlStatus(gqlTransactionStatus);
 
   const fee =
-    totalFee ??
     calculateTXFeeForSummary({
       gasPrice,
       rawPayload,
@@ -103,7 +102,7 @@ export function assembleTransactionSummary<TTransactionType = void>(
           gasPriceFactor,
         },
       },
-    });
+    }) ?? totalFee;
 
   const mintedAssets = extractMintedAssetsFromReceipts(receipts);
   const burnedAssets = extractBurnedAssetsFromReceipts(receipts);
@@ -114,31 +113,7 @@ export function assembleTransactionSummary<TTransactionType = void>(
     date = DateTime.fromTai64(time);
   }
 
-  const transactionSummary: TransactionSummary<TTransactionType> = {
-    id,
-    tip,
-    fee,
-    gasUsed,
-    operations,
-    type: typeName,
-    blockId,
-    time,
-    status,
-    receipts,
-    mintedAssets,
-    burnedAssets,
-    isTypeMint: isTypeMint(transaction.type),
-    isTypeCreate: isTypeCreate(transaction.type),
-    isTypeScript: isTypeScript(transaction.type),
-    isTypeUpgrade: isTypeUpgrade(transaction.type),
-    isTypeUpload: isTypeUpload(transaction.type),
-    isTypeBlob: isTypeBlob(transaction.type),
-    isStatusFailure,
-    isStatusSuccess,
-    isStatusPending,
-    date,
-    transaction: transaction as Transaction<TTransactionType>,
-  };
+  const transactionSummary: = < TransactionSummary<TTransactionType };
 
   return transactionSummary;
 }
