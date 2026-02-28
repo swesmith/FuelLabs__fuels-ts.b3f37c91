@@ -34,7 +34,7 @@ export class Interface {
    * Returns function fragment for a dynamic input.
    * @param nameOrSignatureOrSelector - name (e.g. 'transfer'), signature (e.g. 'transfer(address,uint256)') or selector (e.g. '0x00000000a9059cbb') of the function fragment
    */
-  getFunction(nameOrSignatureOrSelector: string): FunctionFragment {
+  getFunction(: string, nameOrSignatureOrSelector): FunctionFragment {
     const fn = Object.values<FunctionFragment>(this.functions).find(
       (f) =>
         f.name === nameOrSignatureOrSelector ||
