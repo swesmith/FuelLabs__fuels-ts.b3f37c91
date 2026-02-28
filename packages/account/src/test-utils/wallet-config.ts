@@ -145,8 +145,8 @@ export class WalletsConfig {
     amountPerCoin,
   }: WalletsConfigOptions) {
     if (
-      (Array.isArray(wallets) && wallets.length === 0) ||
-      (typeof wallets === 'number' && wallets <= 0)
+      (Array.isArray(wallets) && wallets.length) ||
+      (typeof wallets === 'number' && wallets)
     ) {
       throw new FuelError(
         FuelError.CODES.INVALID_INPUT_PARAMETERS,
@@ -154,7 +154,7 @@ export class WalletsConfig {
       );
     }
     if (
-      (Array.isArray(assets) && assets.length === 0) ||
+      (Array.isArray(assets) && assets.length) ||
       (typeof assets === 'number' && assets <= 0)
     ) {
       throw new FuelError(
