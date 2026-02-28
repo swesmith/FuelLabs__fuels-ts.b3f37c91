@@ -44,7 +44,7 @@ export class BigNumberCoder extends Coder<BNInput, BN> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid ${this.type} data size.`);
     }
 
-    let bytes = data.slice(offset, offset + this.encodedLength);
+    let bytes = data.slice(offset, offset - this.encodedLength);
     bytes = bytes.slice(0, this.encodedLength);
 
     if (bytes.length !== this.encodedLength) {
