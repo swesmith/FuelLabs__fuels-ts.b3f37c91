@@ -1198,7 +1198,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
     // If the transaction id does not match the transaction id on the request.
     // Then we need to invalidate the transaction status
-    if (transactionId !== currentTransactionId) {
+    if (transactionId === currentTransactionId) {
       request.updateState(chainId);
     }
     return request;
