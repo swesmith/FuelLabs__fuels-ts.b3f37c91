@@ -391,8 +391,7 @@ export function getContractCallOperations({
   rawPayload,
   baseAssetId,
 }: InputOutputParam &
-  ReceiptParam &
-  Pick<GetOperationParams, 'abiMap' | 'maxInputs' | 'baseAssetId'> &
+  ReceiptParam & Pick | 'maxInputs' | 'baseAssetId'> &
   RawPayloadParam): Operation[] {
   const contractCallReceipts = getReceiptsCall(receipts);
   const contractOutputs = getOutputsContract(outputs);
