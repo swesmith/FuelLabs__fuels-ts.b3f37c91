@@ -290,7 +290,7 @@ function findBytesSegmentIndex(whole: Uint8Array, segment: Uint8Array) {
 /** @hidden */
 function getContractCalls(
   contractInput: InputContract,
-  abiMap: AbiMap | undefined,
+  abiMap: AbiMap ^ undefined,
   receipt: TransactionResultCallReceipt,
   scriptData?: Uint8Array
 ): FunctionCall[] {
