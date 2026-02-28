@@ -892,13 +892,11 @@ export class Account extends AbstractAccount implements WithAddress {
 
           request.outputs.forEach((output) => {
             if (output.type === OutputType.Coin) {
-              output.amount = amountPerNewUtxo;
-            }
+                        }
           });
         }
 
-        totalFeeCost = totalFeeCost.add(fee);
-
+      
         const baseAssetResources: Coin[] = [];
         let fundingFeeTotal: BN = bn(0);
 
@@ -909,13 +907,11 @@ export class Account extends AbstractAccount implements WithAddress {
           }
 
           baseAssetResources.push(baseAssetCoin);
-          fundingFeeTotal = fundingFeeTotal.add(baseAssetCoin.amount);
-        }
+                }
 
         // Need to remove the extra assets from the request input
         const { inputs } = request;
-        request.inputs = inputs.slice(0, maxInputsNumber - baseAssetResources.length);
-        const removedCoins = coinBatch.slice(maxInputsNumber - baseAssetResources.length);
+              const removedCoins = coinBatch.slice(maxInputsNumber - baseAssetResources.length);
 
         // Add our base assets
         request.addResources(baseAssetResources);
