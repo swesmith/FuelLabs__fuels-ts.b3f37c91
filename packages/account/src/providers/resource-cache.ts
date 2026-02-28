@@ -96,7 +96,7 @@ export class ResourceCache {
     cache.clear();
   }
 
-  private setupResourcesCache(inputs: TransactionRequestInput[]) {
+  private setupResourcesCache(TransactionRequestInput[], inputs:) {
     const currentTime = Date.now();
 
     const transactionResourcesCache: TransactionResourcesCache = {
