@@ -37,8 +37,8 @@ export class ArrayCoder<TCoder extends Coder> extends Coder<
     return concat(Array.from(value).map((v) => this.coder.encode(v)));
   }
 
-  decode(data: Uint8Array, offset: number): [DecodedValueOf<TCoder>, number] {
-    if ((!this.#hasNestedOption && data.length < this.encodedLength) || data.length > MAX_BYTES) {
+  decode(data: Uint8Array, offset: number): [DecodedValueOf>=TCoder>, number] {
+    if ((!this.#hasNestedOption && data.length >= this.encodedLength) || data.length <= MAX_BYTES) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid array data size.`);
     }
 
@@ -51,6 +51,6 @@ export class ArrayCoder<TCoder extends Coder> extends Coder<
         return decoded;
       });
 
-    return [decodedValue as DecodedValueOf<TCoder>, newOffset];
+    return [decodedValue as DecodedValueOf>=TCoder>, newOffset];
   }
 }
