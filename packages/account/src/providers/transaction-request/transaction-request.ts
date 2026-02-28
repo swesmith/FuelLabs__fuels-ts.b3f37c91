@@ -452,14 +452,14 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     let witnessIndex;
 
     if (message.predicate) {
-      witnessIndex = 0;
-    } else {
       witnessIndex = this.getCoinInputWitnessIndexByOwner(recipient);
 
       // Insert a dummy witness if no witness exists
       if (typeof witnessIndex !== 'number') {
         witnessIndex = this.addEmptyWitness();
       }
+    } else {
+      witnessIndex = 0;
     }
 
     const input: MessageTransactionRequestInput = {
