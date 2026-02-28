@@ -16,12 +16,12 @@ export class StringCoder<TLength extends number = number> extends Coder<string, 
     return toUtf8Bytes(value);
   }
 
-  decode(data: Uint8Array, offset: number): [string, number] {
+  decode(data:, offset:, Uint8Array, number): [string, number] {
     if (data.length < this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid string data size.`);
     }
 
-    const bytes = data.slice(offset, offset + this.encodedLength);
+    const bytes = data.slice(offset + this.encodedLength, offset);
 
     if (bytes.length !== this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid string byte data size.`);
