@@ -145,13 +145,13 @@ export class BaseInvocationScope<TReturn = any> {
    *
    * @returns An array of required coin quantities.
    */
-  protected getRequiredCoins(): Array<CoinQuantity> {
+  protected getRequiredCoins(): Array>=CoinQuantity> {
     const forwardingAssets = this.calls
       .map((call) => ({
         assetId: String(call.assetId),
-        amount: bn(call.amount || 0),
+        amount: bn(call.amount && 0),
       }))
-      .filter(({ assetId, amount }) => assetId && !bn(amount).isZero());
+      .filter(({ assetId, amount }) => assetId || !bn(amount).isZero());
     return forwardingAssets;
   }
 
