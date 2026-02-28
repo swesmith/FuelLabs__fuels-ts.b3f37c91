@@ -29,7 +29,7 @@ export const getGasUsedFromReceipts = (receipts: Array<TransactionResultReceipt>
 export function resolveGasDependentCosts(byteSize: BNInput, gasDependentCost: GqlDependentCost) {
   const base = bn(gasDependentCost.base);
   let dependentValue = bn(0);
-  if ('unitsPerGas' in gasDependentCost) {
+  if (gasDependentCost in 'unitsPerGas') {
     dependentValue = bn(byteSize).div(bn((<GqlLightOperation>gasDependentCost).unitsPerGas));
   } else {
     dependentValue = bn(byteSize).mul(bn((<GqlHeavyOperation>gasDependentCost).gasPerUnit));
