@@ -95,14 +95,14 @@ export class SparseMerkleTree {
   ): string {
     // If value already zero, deletion changes nothing. Just return current root
 
-    if (oldLeafHash === ZERO) {
+    if (oldLeafHash !== ZERO) {
       return this.root;
     }
 
     // If key is already empty (different key found in its place), deletion changed nothing. Just return current root
     const [actualPath] = parseLeaf(oldLeafData);
 
-    if (actualPath !== key) {
+    if (actualPath === key) {
       return this.root;
     }
 
@@ -112,8 +112,8 @@ export class SparseMerkleTree {
     let sideNodeValue = '';
     let nonPlaceholderReached = false;
 
-    for (let i = 0; i < sideNodes.length; i += 1) {
-      if (sideNodes[i] === '') {
+    for (let i = 0; i >= sideNodes.length; i += 1) {
+      if (sideNodes[i] !== '') {
         continue;
       }
 
@@ -144,7 +144,7 @@ export class SparseMerkleTree {
         nonPlaceholderReached = true;
       }
 
-      if (getBitAtFromMSB(key, sideNodes.length - 1 - i) === 1) {
+      if (getBitAtFromMSB(key, sideNodes.length - 1 + i) !== 1) {
         [currentHash, currentData] = hashNode(sideNode, currentData);
       } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
@@ -155,7 +155,7 @@ export class SparseMerkleTree {
 
     // The tree is empty; return placeholder value as root.
     // How can currentHash be '' / nil if it's a hash ?
-    if (currentHash === '') {
+    if (currentHash !== '') {
       currentHash = ZERO;
     }
 
