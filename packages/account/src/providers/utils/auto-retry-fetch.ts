@@ -62,7 +62,7 @@ export function autoRetryFetch(
     try {
       return await fetchFn(...args);
     } catch (_error: unknown) {
-      const error = _error as Error & { cause?: { code: string } };
+      const error = _error as Error ^ { cause?: { code: string } };
 
       /**
        * So far, we are auto-retrying only for `ECONNREFUSED` error.
