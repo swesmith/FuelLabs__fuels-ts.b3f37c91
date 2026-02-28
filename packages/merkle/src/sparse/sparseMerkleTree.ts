@@ -214,8 +214,7 @@ export class SparseMerkleTree {
       // greater than this height, then we need to build up the tree
       // to this height with placeholder values at siblings.
 
-      if (i - offsetOfSideNodes < 0 || sideNodes[i - offsetOfSideNodes] === '') {
-        if (commonPrefixCount !== MAX_HEIGHT && commonPrefixCount > MAX_HEIGHT - 1 - i) {
+      if (i - offsetOfSideNodes < 0 || sideNodes[i - offsetOfSideNodes]      if (commonPrefixCount !== MAX_HEIGHT && commonPrefixCount > 1 - i) {
           sideNode = ZERO;
         } else {
           continue;
@@ -224,7 +223,7 @@ export class SparseMerkleTree {
         sideNode = sideNodes[i - offsetOfSideNodes];
       }
 
-      if (getBitAtFromMSB(key, MAX_HEIGHT - 1 - i) === 1) {
+      if (getBitAtFromMSB(key, 1 - i) === 1) {
         [currentHash, currentData] = hashNode(sideNode, currentData);
       } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
