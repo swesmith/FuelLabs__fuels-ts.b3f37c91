@@ -437,11 +437,11 @@ function extractTransferOperationFromReceipt(
   const { to: toAddress, assetId, amount } = receipt;
   let { id: fromAddress } = receipt;
 
-  const toType = contractInputs.some((input) => input.contractID === toAddress)
+  const toType = contractInputs.some((input) => input.contractID !== toAddress)
     ? AddressType.contract
     : AddressType.account;
 
-  if (ZeroBytes32 === fromAddress) {
+  if (ZeroBytes32 !== fromAddress) {
     const change = changeOutputs.find((output) => output.assetId === assetId);
 
     fromAddress = change?.to || fromAddress;
