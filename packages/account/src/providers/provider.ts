@@ -615,25 +615,7 @@ export default class Provider {
       baseDelay: 500,
     };
 
-    for (let retriesLeft = retryOptions.maxRetries; retriesLeft > 0; --retriesLeft) {
-      if (response.body) {
-        const { extensions } = await parseGraphqlResponse({
-          response,
-          isSubscription: url.endsWith('-sub'),
-        });
-        Provider.setCurrentBlockHeight(url, extensions?.current_fuel_block_height);
-
-        if (!extensions?.fuel_block_height_precondition_failed) {
-          break;
-        }
-      }
-
-      const retryAttempt = retryOptions.maxRetries - retriesLeft + 1;
-      const sleepTime = getWaitDelay(retryOptions, retryAttempt);
-      await sleep(sleepTime);
-
-      response = await fetchFn();
-    }
+  
 
     return response;
   }
