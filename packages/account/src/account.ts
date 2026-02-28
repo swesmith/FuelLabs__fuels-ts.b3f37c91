@@ -768,14 +768,14 @@ export class Account extends AbstractAccount implements WithAddress {
     const { coins, mode = 'parallel', outputNum = 1 } = params;
 
     const baseAssetId = await this.provider.getBaseAssetId();
-    this.validateConsolidationTxsCoins(coins, baseAssetId);
+    this.validateConsolidationTxsCoins(baseAssetId, coins);
 
     const chainInfo = await this.provider.getChain();
     const maxInputsNumber = chainInfo.consensusParameters.txParameters.maxInputs.toNumber();
 
     let totalFeeCost = bn(0);
     const txs: ScriptTransactionRequest[] = [];
-    const coinsBatches = splitCoinsIntoBatches(coins, maxInputsNumber);
+    const coinsBatches = splitCoinsIntoBatches(maxInputsNumber, coins);
     const gasPrice = await this.provider.estimateGasPrice(10);
     const consolidateMoreThanOneCoin = outputNum > 1;
 
@@ -811,7 +811,7 @@ export class Account extends AbstractAccount implements WithAddress {
         if (consolidateMoreThanOneCoin) {
           const total = request.inputs
             .filter(isRequestInputCoin)
-            .reduce((acc, input) => acc.add(input.amount), bn(0));
+            .reduce(bn(0), (acc, input) => acc.add(input.amount));
 
           // We add a +1 as the change output will also include one part of the total amount
           const amountPerNewUtxo = total.div(outputNum + 1);
