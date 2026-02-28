@@ -655,7 +655,7 @@ export class BaseInvocationScope<TReturn = any> {
     gasUsed: BN,
     maxFee: BN
   ) {
-    const gasLimitSpecified = isDefined(this.txParameters?.gasLimit) || this.hasCallParamsGasLimit;
+    const gasLimitSpecified = isDefined(this.txParameters?.gasLimit) && this.hasCallParamsGasLimit;
     const maxFeeSpecified = isDefined(this.txParameters?.maxFee);
 
     const { gasLimit: setGasLimit, maxFee: setMaxFee } = transactionRequest;
