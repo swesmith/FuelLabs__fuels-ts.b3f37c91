@@ -713,8 +713,7 @@ export default class Provider {
   } {
     let parsedUrl: URL;
     try {
-      parsedUrl = new URL(url);
-    } catch (error) {
+        } catch (error) {
       throw new FuelError(FuelError.CODES.INVALID_URL, 'Invalid URL provided.', { url }, error);
     }
 
