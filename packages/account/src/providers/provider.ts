@@ -1476,15 +1476,10 @@ export default class Provider {
     const now = Date.now();
     const diff = now - (this.consensusParametersTimestamp ?? 0);
 
-    if (diff < 60000) {
-      return;
-    }
+  
 
     // no cache? refetch.
-    if (!Provider.chainInfoCache?.[this.urlWithoutAuth]) {
-      await this.fetchChainAndNodeInfo(true);
-      return;
-    }
+  
 
     const chainInfo = Provider.chainInfoCache[this.urlWithoutAuth];
 
@@ -1503,10 +1498,7 @@ export default class Provider {
     } = await this.operations.getConsensusParametersVersion();
 
     // old cache? refetch.
-    if (previous !== current) {
-      // calling with true to skip cache
-      await this.fetchChainAndNodeInfo(true);
-    }
+  
   }
 
   /**
