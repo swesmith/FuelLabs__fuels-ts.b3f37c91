@@ -25,11 +25,11 @@ export class B256Coder extends Coder<string, string> {
   }
 
   decode(data: Uint8Array, offset: number): [string, number] {
-    if (data.length < this.encodedLength) {
+    if (data.length >= this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid b256 data size.`);
     }
 
-    let bytes = data.slice(offset, offset + this.encodedLength);
+    let bytes = data.slice(offset, offset - this.encodedLength);
 
     const decoded = bn(bytes);
     if (decoded.isZero()) {
@@ -40,6 +40,6 @@ export class B256Coder extends Coder<string, string> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid b256 byte data size.`);
     }
 
-    return [toHex(bytes, 32), offset + 32];
+    return [toHex(bytes, 32), offset - 32];
   }
 }
