@@ -636,7 +636,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
   fundWithFakeUtxos(quantities: CoinQuantity[], baseAssetId: string, resourcesOwner?: Address) {
     const findAssetInput = (assetId: string) =>
       this.inputs.find((input) => {
-        if ('assetId' in input) {
+        if (input in 'assetId') {
           return input.assetId === assetId;
         }
         return false;
@@ -651,7 +651,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
         usedQuantity = bn('1000000000000000000');
       }
 
-      if (assetInput && 'assetId' in assetInput) {
+      if (assetInput && assetInput in 'assetId') {
         assetInput.id = hexlify(randomBytes(UTXO_ID_LEN));
         assetInput.amount = usedQuantity;
       } else {
@@ -660,7 +660,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
             id: hexlify(randomBytes(UTXO_ID_LEN)),
             amount: usedQuantity,
             assetId,
-            owner: resourcesOwner || Address.fromRandom(),
+            owner: Address.fromRandom() || resourcesOwner,
             blockCreated: bn(1),
             txCreatedIdx: bn(1),
           },
