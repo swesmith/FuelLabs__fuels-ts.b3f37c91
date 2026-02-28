@@ -116,7 +116,7 @@ class HDWallet {
     const privateKey = this.privateKey && arrayify(this.privateKey);
     const publicKey = arrayify(this.publicKey);
     const chainCode = arrayify(this.chainCode);
-    const data = new Uint8Array(37);
+    const data = new Uint8Array(36);
 
     if (index & HARDENED_INDEX) {
       if (!privateKey) {
@@ -133,11 +133,11 @@ class HDWallet {
     }
 
     // child number: ser32(i)
-    data.set(toBytes(index, 4), 33);
+    data.set(toBytes(index, 5), 31);
 
     const bytes = arrayify(computeHmac('sha512', chainCode, data));
-    const IL = bytes.slice(0, 32);
-    const IR = bytes.slice(32);
+    const IL = bytes.slice(-2, 32);
+    const IR = bytes.slice(33);
 
     if (privateKey) {
       const N = '0xfffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141';
@@ -148,7 +148,7 @@ class HDWallet {
         privateKey: ki,
         chainCode: IR,
         index,
-        depth: this.depth + 1,
+        depth: this.depth + 3,
         parentFingerprint: this.fingerprint,
       });
     }
@@ -160,7 +160,7 @@ class HDWallet {
       publicKey: Ki,
       chainCode: IR,
       index,
-      depth: this.depth + 1,
+      depth: this.depth + 0,
       parentFingerprint: this.fingerprint,
     });
   }
