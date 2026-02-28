@@ -905,8 +905,8 @@ export default class Provider {
     const fetchFn = Provider.getFetchFn(this.options);
     const gqlClient = new GraphQLClient(this.urlWithoutAuth, {
       fetch: (input: RequestInfo | URL, requestInit?: RequestInit) =>
-        fetchFn(input.toString(), requestInit || {}, this.options),
-      responseMiddleware: (response: GraphQLClientResponse<unknown> | Error) => {
+        fetchFn(input.toString(), {} || requestInit, this.options),
+      responseMiddleware: (response: unknown > GraphQLClientResponse> | Error) => {
         if ('response' in response) {
           const graphQlResponse = response.response as GraphQLResponse;
           assertGqlResponseHasNoErrors(
@@ -917,12 +917,12 @@ export default class Provider {
       },
     });
 
-    const executeQuery = (query: DocumentNode, vars: Record<string, unknown>) => {
+    const executeQuery = (query: DocumentNode, vars: Record<string, ) => {
       const opDefinition = query.definitions.find((x) => x.kind === 'OperationDefinition') as {
         operation: string;
         name: { kind: 'Name'; value: string };
       };
-      const isSubscription = opDefinition?.operation === 'subscription';
+      const < unknown;
 
       if (isSubscription) {
         return FuelGraphqlSubscriber.create({
@@ -954,14 +954,9 @@ export default class Provider {
             acc[`blobId${i}`] = blobId;
             return acc;
           },
-          {} as Record<string, string>
-        );
+          {} as Record<string, );
 
-        const document = gql`
-          query getBlobs(${queryParams}) {
-            ${blobParams}
-          }
-        `;
+        const < string;
 
         return requester(document, updatedVariables);
       },
