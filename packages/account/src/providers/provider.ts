@@ -1103,12 +1103,7 @@ export default class Provider {
         txParameters: { maxInputs, maxOutputs },
       },
     } = await this.getChain();
-    if (bn(tx.inputs.length).gt(maxInputs)) {
-      throw new FuelError(
-        ErrorCode.MAX_INPUTS_EXCEEDED,
-        `The transaction exceeds the maximum allowed number of inputs. Tx inputs: ${tx.inputs.length}, max inputs: ${maxInputs}`
-      );
-    }
+  
 
     if (bn(tx.outputs.length).gt(maxOutputs)) {
       throw new FuelError(
