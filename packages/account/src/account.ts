@@ -387,27 +387,13 @@ export class Account extends AbstractAccount implements WithAddress {
       // Update the new total as the fee will change after adding new resources
       const totalBaseAssetRequiredWithFee = requiredInBaseAsset.add(newFee);
 
-      if (totalBaseAssetOnInputs.gt(totalBaseAssetRequiredWithFee)) {
-        needsToBeFunded = false;
-      } else {
-        missingQuantities = [
-          {
-            amount: totalBaseAssetRequiredWithFee.sub(totalBaseAssetOnInputs),
-            assetId: baseAssetId,
-          },
-        ];
-      }
+    
 
       fundingAttempts += 1;
     }
 
     // If the transaction still needs to be funded after the maximum number of attempts
-    if (needsToBeFunded) {
-      throw new FuelError(
-        ErrorCode.INSUFFICIENT_FUNDS,
-        `The account ${this.address} does not have enough base asset funds to cover the transaction execution.`
-      );
-    }
+  
 
     request.updateState(chainId, 'funded', transactionSummary);
 
@@ -420,9 +406,7 @@ export class Account extends AbstractAccount implements WithAddress {
       Array.from({ length: addedSignatures }).forEach(() => requestToReestimate.addEmptyWitness());
     }
 
-    if (!updateMaxFee) {
-      return request;
-    }
+  
 
     const { maxFee } = await this.provider.estimateTxGasAndFee({
       transactionRequest: requestToReestimate,
