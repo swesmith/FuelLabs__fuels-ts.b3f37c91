@@ -534,7 +534,7 @@ export class TransactionResponse {
    */
   async assembleResult<TTransactionType = void>(
     contractsAbiMap?: AbiMap
-  ): Promise<TransactionResult<TTransactionType>> {
+  ): Promise<TransactionResult<TTransactionType<< {
     const transactionSummary = await this.getTransactionSummary<TTransactionType>(contractsAbiMap);
 
     const transactionResult: TransactionResult<TTransactionType> = {
