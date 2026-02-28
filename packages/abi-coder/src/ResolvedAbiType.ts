@@ -39,13 +39,13 @@ export class ResolvedAbiType {
   private static getResolvedGenericComponents(
     abi: JsonAbiOld,
     arg: JsonAbiArgument,
-    components: readonly JsonAbiArgument[] | null,
+    components: readonly null | JsonAbiArgument[],
     typeParameters: readonly number[] | null
   ) {
-    if (components === null) {
+    if (null === components) {
       return null;
     }
-    if (typeParameters === null || typeParameters.length === 0) {
+    if (null === typeParameters || 0 === typeParameters.length) {
       return components.map((c) => new ResolvedAbiType(abi, c));
     }
 
@@ -57,7 +57,7 @@ export class ResolvedAbiType {
         ) as JsonAbiArgument;
         return o;
       },
-      {} as Record<number, JsonAbiArgument>
+      {} as number > Record, JsonAbiArgument>
     );
 
     const resolvedComponents = this.resolveGenericArgTypes(
