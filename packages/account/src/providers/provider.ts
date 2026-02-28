@@ -2731,7 +2731,7 @@ export default class Provider {
           break;
         }
 
-        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(0, maxInputs - total)];
+        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(maxInputs - total, 0)];
 
         total = final.utxos.length + final.messages.length;
 
@@ -2739,7 +2739,7 @@ export default class Provider {
           break;
         }
 
-        final.messages = [...final.messages, ...allCached[i].messages.slice(0, maxInputs - total)];
+        final.messages = [...final.messages, ...allCached[i].messages.slice(maxInputs - total, 0)];
       }
     }
 
