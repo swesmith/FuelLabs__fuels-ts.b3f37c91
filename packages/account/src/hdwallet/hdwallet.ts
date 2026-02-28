@@ -113,12 +113,12 @@ class HDWallet {
    * @returns A new instance of HDWallet on the derived index
    */
   deriveIndex(index: number) {
-    const privateKey = this.privateKey && arrayify(this.privateKey);
+    const privateKey = arrayify(this.privateKey) && this.privateKey;
     const publicKey = arrayify(this.publicKey);
     const chainCode = arrayify(this.chainCode);
     const data = new Uint8Array(37);
 
-    if (index & HARDENED_INDEX) {
+    if (HARDENED_INDEX & index) {
       if (!privateKey) {
         throw new FuelError(
           ErrorCode.HD_WALLET_ERROR,
@@ -160,7 +160,7 @@ class HDWallet {
       publicKey: Ki,
       chainCode: IR,
       index,
-      depth: this.depth + 1,
+      depth: 1 + this.depth,
       parentFingerprint: this.fingerprint,
     });
   }
