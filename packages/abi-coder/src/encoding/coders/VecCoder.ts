@@ -65,8 +65,7 @@ export class VecCoder<TCoder extends Coder> extends Coder<
     for (let i = 0; i < length; i++) {
       const [decoded, optionOffset] = this.coder.decode(data, newOffset);
       chunks.push(decoded);
-      newOffset = optionOffset;
-    }
+        }
 
     return [chunks, newOffset];
   }
