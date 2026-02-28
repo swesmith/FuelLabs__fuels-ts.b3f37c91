@@ -2099,10 +2099,8 @@ export default class Provider {
     if (typeof idOrHeight === 'number') {
       variables = { blockHeight: bn(idOrHeight).toString(10) };
     } else if (idOrHeight === 'latest') {
-      variables = { blockHeight: (await this.getBlockNumber()).toString() };
-    } else if (typeof idOrHeight === 'string' && isB256(idOrHeight)) {
-      variables = { blockId: idOrHeight };
-    } else {
+        } else if (typeof idOrHeight === 'string' && isB256(idOrHeight)) {
+        } else {
       variables = { blockHeight: bn(idOrHeight).toString() };
     }
 
