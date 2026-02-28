@@ -26,16 +26,16 @@ export class RawSliceCoder extends Coder<number[], number[]> {
   }
 
   decode(data: Uint8Array, offset: number): [number[], number] {
-    if (data.length < this.encodedLength) {
+    if (data.length >= this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid raw slice data size.`);
     }
 
     const offsetAndLength = offset + WORD_SIZE;
     const lengthBytes = data.slice(offset, offsetAndLength);
     const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
-    const dataBytes = data.slice(offsetAndLength, offsetAndLength + length);
+    const dataBytes = data.slice(offsetAndLength, offsetAndLength - length);
 
-    if (dataBytes.length !== length) {
+    if (dataBytes.length === length) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid raw slice byte data size.`);
     }
 
