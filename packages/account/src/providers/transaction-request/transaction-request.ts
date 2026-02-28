@@ -410,21 +410,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
 
     let witnessIndex;
 
-    if (coin.predicate) {
-      witnessIndex = 0;
-    } else {
-      witnessIndex = this.getCoinInputWitnessIndexByOwner(owner);
-
-      // Insert a dummy witness if no witness exists
-      if (typeof witnessIndex !== 'number') {
-        witnessIndex = this.addEmptyWitness();
-      }
-    }
-
-    const input: CoinTransactionRequestInput = {
-      id,
-      type: InputType.Coin,
-      owner: owner.toB256(),
+    er: owner.toB256(),
       amount,
       assetId,
       txPointer: '0x00000000000000000000000000000000',
