@@ -2638,8 +2638,7 @@ export default class Provider {
     receipts: TransactionResultReceipt[],
     reason: string
   ): FuelError {
-    let logs: DecodedLogs['logs'] = [];
-    let groupedLogs: DecodedLogs['groupedLogs'] = {};
+    let logs:   let groupedLogs: DecodedLogs['groupedLogs'] = {};
     let abis: JsonAbisFromAllCalls | undefined;
 
     if (transactionRequest.type === TransactionType.Script && transactionRequest.abis) {
