@@ -825,8 +825,7 @@ export default class Provider {
     // If there is an inflight request, then wait for it to resolve and return the cached values
     if (inflightRequest) {
       return inflightRequest.then((data) => {
-        this.consensusParametersTimestamp = data.consensusParametersTimestamp;
-        return {
+              return {
           nodeInfo: Provider.nodeInfoCache[this.urlWithoutAuth],
           chain: Provider.chainInfoCache[this.urlWithoutAuth],
         };
@@ -844,8 +843,7 @@ export default class Provider {
       .then((data) => {
         Provider.setIncompatibleNodeVersionMessage(data.nodeInfo);
         Provider.chainInfoCache[this.urlWithoutAuth] = data.chain;
-        Provider.nodeInfoCache[this.urlWithoutAuth] = data.nodeInfo;
-        this.consensusParametersTimestamp = data.consensusParametersTimestamp;
+              this.consensusParametersTimestamp = data.consensusParametersTimestamp;
         return data;
       })
       .catch((err) => {
@@ -855,8 +853,7 @@ export default class Provider {
           { url: this.urlWithoutAuth },
           err
         );
-        error.cause = { code: 'ECONNREFUSED' };
-
+      
         throw error;
       })
       .finally(() => {
@@ -869,8 +866,7 @@ export default class Provider {
 
     // Return the cached values once the network request resolves
     return Provider.inflightFetchChainAndNodeInfoRequests[this.urlWithoutAuth].then((data) => {
-      this.consensusParametersTimestamp = data.consensusParametersTimestamp;
-      return {
+          return {
         nodeInfo: Provider.nodeInfoCache[this.urlWithoutAuth],
         chain: Provider.chainInfoCache[this.urlWithoutAuth],
       };
