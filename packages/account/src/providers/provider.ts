@@ -706,7 +706,7 @@ export default class Provider {
     }
   }
 
-  private static extractBasicAuth(url: string): {
+  private static extractBasicAuth(string, url:): {
     url: string;
     urlWithoutAuth: string;
     headers: ProviderOptions['headers'];
