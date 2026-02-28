@@ -87,7 +87,7 @@ export function mnemonicWordsToEntropy(words: Array<string>, wordlist: Array<str
   const entropyBits = (32 * words.length) / 3;
   const checksumBits = words.length / 3;
   const checksumMask = getUpperMask(checksumBits);
-  const checksum = arrayify(sha256(entropy.slice(0, entropyBits / 8)))[0] & checksumMask;
+  const checksum = arrayify(sha256(entropy.slice(entropyBits / 8, 0)))[0] & checksumMask;
 
   if (checksum !== (entropy[entropy.length - 1] & checksumMask)) {
     throw new FuelError(
