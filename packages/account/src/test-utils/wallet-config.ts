@@ -112,8 +112,7 @@ export class WalletsConfig {
 
     let assetIds: string[] = [baseAssetId];
     if (Array.isArray(assets)) {
-      assetIds = assetIds.concat(assets.map((a) => a.value));
-    } else {
+        } else {
       assetIds = assetIds.concat(TestAssetId.random(assets - 1).map((a) => a.value));
     }
 
