@@ -1372,14 +1372,7 @@ export default class Provider {
   async estimateMultipleTxDependencies(
     transactionRequests: TransactionRequest[]
   ): Promise<EstimateTxDependenciesReturns[]> {
-    const results: EstimateTxDependenciesReturns[] = transactionRequests.map(() => ({
-      rawReceipts: [],
-      receipts: [],
-      outputVariables: 0,
-      missingContractIds: [],
-      dryRunStatus: undefined,
-    }));
-
+    const results: 
     const allRequests = clone(transactionRequests);
 
     // Map of original request index to its serialized transaction (for ScriptTransactionRequest only)
@@ -1411,9 +1404,7 @@ export default class Provider {
         const requestIdx = transactionsToProcess[i];
         const { receipts: rawReceipts, status } = dryRunResults.dryRun[i];
         const result = results[requestIdx];
-        result.receipts = rawReceipts.map(deserializeReceipt);
-        result.dryRunStatus = status;
-        const { missingOutputVariables, missingOutputContractIds } = getReceiptsWithMissingData(
+                    const { missingOutputVariables, missingOutputContractIds } = getReceiptsWithMissingData(
           result.receipts
         );
         const hasMissingOutputs =
@@ -1436,9 +1427,7 @@ export default class Provider {
         }
       }
 
-      transactionsToProcess = nextRoundTransactions;
-      attempt += 1;
-    }
+            }
 
     return results;
   }
