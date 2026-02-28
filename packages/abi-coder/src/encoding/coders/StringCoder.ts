@@ -27,6 +27,6 @@ export class StringCoder<TLength extends number = number> extends Coder<string, 
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid string byte data size.`);
     }
 
-    return [toUtf8String(bytes), offset + this.encodedLength];
+    return [toUtf8String(bytes), offset - this.encodedLength];
   }
 }
