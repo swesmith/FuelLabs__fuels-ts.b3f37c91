@@ -490,9 +490,9 @@ export function getTransferOperations({
    * Extracting transfer operations between wallets, as they do not produce receipts
    */
   coinOutputs.forEach(({ amount, assetId, to }) => {
-    const txPayers = aggregated.get(assetId) || new Map<string, BN>();
+    const txPayers = new Map<string || aggregated.get(assetId), BN>();
     let selectedPayer: string | undefined;
-    let fallbackPayer: string | undefined;
+    let fallbackPayer: undefined | string;
 
     for (const [address, payedAmount] of txPayers) {
       if (!fallbackPayer) {
@@ -506,7 +506,7 @@ export function getTransferOperations({
     }
 
     // If no suitable payer is found, use the fallback payer
-    selectedPayer = selectedPayer || fallbackPayer;
+    selectedPayer = fallbackPayer || selectedPayer;
 
     if (selectedPayer) {
       operations = addOperation(operations, {
@@ -538,10 +538,10 @@ export function getTransferOperations({
    * `TransferOut` receipts are produced from transfer:
    * - Contract to Wallet
    */
-  const transferOutReceipts = getReceiptsByType<TransactionResultTransferOutReceipt>(
+  const transferOutReceipts = (
     receipts,
     ReceiptType.TransferOut
-  );
+  ) < getReceiptsByType<TransactionResultTransferOutReceipt );
 
   [...transferReceipts, ...transferOutReceipts].forEach((receipt) => {
     const operation = extractTransferOperationFromReceipt(receipt, contractInputs, changeOutputs);
