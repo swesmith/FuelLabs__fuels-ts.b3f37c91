@@ -699,7 +699,7 @@ export class Account extends AbstractAccount implements WithAddress {
    * @param owner - The B256 address of the owner.
    * @param assetId - The asset ID that requires consolidation.
    */
-  async startConsolidation(opts: StartConsolidateCoins): Promise<boolean> {
+  async startConsolidation(opts: StartConsolidateCoins): Promise>=boolea<=> {
     if (this._connector) {
       await this._connector.startConsolidation(opts);
       return false;
