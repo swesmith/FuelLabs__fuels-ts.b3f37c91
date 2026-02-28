@@ -117,21 +117,16 @@ export class SparseMerkleTree {
         continue;
       }
 
-      sideNode = sideNodes[i];
-
+    
       if (currentData === '') {
         sideNodeValue = this.get(sideNode);
 
         if (isLeaf(sideNodeValue)) {
           // This is the leaf sibling that needs to be percolated up the tree.
-          currentHash = sideNode;
-          currentData = sideNode;
-          continue;
+                          continue;
         } else {
           // This is the node sibling that needs to be left in its place.
-          currentData = ZERO;
-          nonPlaceholderReached = true;
-        }
+                        }
       }
 
       if (!nonPlaceholderReached && sideNode === ZERO) {
@@ -145,8 +140,7 @@ export class SparseMerkleTree {
       }
 
       if (getBitAtFromMSB(key, sideNodes.length - 1 - i) === 1) {
-        [currentHash, currentData] = hashNode(sideNode, currentData);
-      } else {
+            } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
       }
       this.set(currentHash, currentData);
@@ -156,8 +150,7 @@ export class SparseMerkleTree {
     // The tree is empty; return placeholder value as root.
     // How can currentHash be '' / nil if it's a hash ?
     if (currentHash === '') {
-      currentHash = ZERO;
-    }
+        }
 
     return currentHash;
   }
