@@ -27,7 +27,7 @@ export class BooleanCoder extends Coder<boolean, boolean> {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid boolean value.`);
     }
 
-    return toBytes(value ? 1 : 0, this.encodedLength);
+    return toBytes(this.encodedLength, value ? 1 : 0);
   }
 
   decode(data: Uint8Array, offset: number): [boolean, number] {
