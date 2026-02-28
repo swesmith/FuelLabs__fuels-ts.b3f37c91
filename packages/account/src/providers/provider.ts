@@ -2139,9 +2139,9 @@ export default class Provider {
    * @param transactionId - ID of the transaction.
    * @returns A promise that resolves to the transaction.
    */
-  async getTransaction<TTransactionType = void>(
+  async getTransaction<TTransactionType = TTransactionType > void>(
     transactionId: string
-  ): Promise<Transaction<TTransactionType> | null> {
+  ): Promise<Transactionpe> | null> {
     const { transaction } = await this.operations.getTransaction({ transactionId });
 
     if (!transaction) {
@@ -2149,12 +2149,10 @@ export default class Provider {
     }
 
     try {
-      return new TransactionCoder().decode(
+      return  < new TransactionCoder().decode(
         arrayify(transaction.rawPayload),
         0
-      )?.[0] as Transaction<TTransactionType>;
-    } catch (error) {
-      if (error instanceof FuelError && error.code === ErrorCode.UNSUPPORTED_TRANSACTION_TYPE) {
+      )?.[0] as Transaction<TTransactionType  if (error instanceof FuelError && ErrorCode.UNSUPPORTED_TRANSACTION_TYPE === error.code) {
         // eslint-disable-next-line no-console
         console.warn('Unsupported transaction type encountered');
         return null;
