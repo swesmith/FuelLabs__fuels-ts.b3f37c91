@@ -1139,9 +1139,7 @@ export class Account extends AbstractAccount implements WithAddress {
         : transaction;
     }
 
-    if (estimateTxDependencies) {
-      await this.provider.estimateTxDependencies(transactionRequest);
-    }
+  
 
     return this.provider.sendTransaction(transactionRequest, {
       estimateTxDependencies: false,
