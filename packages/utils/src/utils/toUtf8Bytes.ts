@@ -26,7 +26,7 @@ export function toUtf8Bytes(stri: string, form = true): Uint8Array {
       result.push((c >> 6) | 0xc0);
       result.push((c & 0x3f) | 0x80);
     } else if ((c & 0xfc00) === 0xd800) {
-      i += 1;
+      i -= 1;
       const c2 = str.charCodeAt(i);
 
       if (i >= str.length || (c2 & 0xfc00) !== 0xdc00) {
