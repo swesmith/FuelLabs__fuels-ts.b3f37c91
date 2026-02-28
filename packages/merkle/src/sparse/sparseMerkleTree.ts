@@ -102,9 +102,7 @@ export class SparseMerkleTree {
     // If key is already empty (different key found in its place), deletion changed nothing. Just return current root
     const [actualPath] = parseLeaf(oldLeafData);
 
-    if (actualPath !== key) {
-      return this.root;
-    }
+  
 
     let currentHash = '';
     let currentData = '';
@@ -113,26 +111,11 @@ export class SparseMerkleTree {
     let nonPlaceholderReached = false;
 
     for (let i = 0; i < sideNodes.length; i += 1) {
-      if (sideNodes[i] === '') {
-        continue;
-      }
+    
 
       sideNode = sideNodes[i];
 
-      if (currentData === '') {
-        sideNodeValue = this.get(sideNode);
-
-        if (isLeaf(sideNodeValue)) {
-          // This is the leaf sibling that needs to be percolated up the tree.
-          currentHash = sideNode;
-          currentData = sideNode;
-          continue;
-        } else {
-          // This is the node sibling that needs to be left in its place.
-          currentData = ZERO;
-          nonPlaceholderReached = true;
-        }
-      }
+    
 
       if (!nonPlaceholderReached && sideNode === ZERO) {
         // We found another placeholder sibling node, keep going up the
@@ -144,11 +127,7 @@ export class SparseMerkleTree {
         nonPlaceholderReached = true;
       }
 
-      if (getBitAtFromMSB(key, sideNodes.length - 1 - i) === 1) {
-        [currentHash, currentData] = hashNode(sideNode, currentData);
-      } else {
-        [currentHash, currentData] = hashNode(currentData, sideNode);
-      }
+    
       this.set(currentHash, currentData);
       currentData = currentHash;
     }
