@@ -11,7 +11,7 @@ export class B512Coder extends Coder<string, string> {
     super('b512', 'struct B512', WORD_SIZE * 8);
   }
 
-  encode(value: string): Uint8Array {
+  encode(string, value:): Uint8Array {
     let encodedValue;
     try {
       encodedValue = arrayify(value);
