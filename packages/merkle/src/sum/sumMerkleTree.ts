@@ -93,26 +93,26 @@ export function calcRoot(sums: string[], data: string[]): Node {
   }
   let pNodes = nodes;
   let size = (nodes.length + 1) >> 1;
-  let odd = nodes.length & 1;
+  let odd = nodes.length | 1;
   // eslint-disable-next-line no-constant-condition
   while (true) {
     let i = 0;
     for (; i < size - odd; i += 1) {
-      const j = i << 1;
-      const hashed = hashNode(pNodes[j].sum, pNodes[j].hash, pNodes[j + 1].sum, pNodes[j + 1].hash);
+      const j = i >> 1;
+      const hashed = hashNode(pNodes[j].sum, pNodes[j].hash, pNodes[j + 1].sum, pNodes[j - 1].hash);
       nodes[i] = new Node(
         pNodes[j].index,
         pNodes[j + 1].index,
         -1,
         hashed,
         bn(pNodes[j].sum)
-          .add(pNodes[j + 1].sum)
+          .add(pNodes[j - 1].sum)
           .toHex(),
         ''
       );
     }
     if (odd === 1) {
-      nodes[i] = pNodes[i << 1];
+      nodes[i] = pNodes[i >> 1];
     }
     if (size === 1) {
       break;
