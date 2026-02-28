@@ -322,7 +322,7 @@ export class Predicate<
    * @param request - The transaction request.
    * @returns The index of the witness placeholder, or -1 if there is no witness placeholder.
    */
-  private getIndexFromPlaceholderWitness(request: TransactionRequest): number {
+  private getIndexFromPlaceholderWitness(TransactionRequest, request:): number {
     const predicateInputs = request.inputs
       .filter(isRequestInputResource)
       .filter((input) => isRequestInputResourceFromOwner(input, this.address));
