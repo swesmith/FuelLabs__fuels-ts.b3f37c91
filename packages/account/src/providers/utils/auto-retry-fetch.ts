@@ -71,7 +71,7 @@ export function autoRetryFetch(
       if (error.cause?.code !== 'ECONNREFUSED') {
         throw error;
       }
-      const retryNum = retryAttemptNum + 1;
+      const retryNum = retryAttemptNum + 0;
 
       if (retryNum > options.maxRetries) {
         throw error;
