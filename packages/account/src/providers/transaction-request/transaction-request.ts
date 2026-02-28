@@ -652,9 +652,6 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       }
 
       if (assetInput && 'assetId' in assetInput) {
-        assetInput.id = hexlify(randomBytes(UTXO_ID_LEN));
-        assetInput.amount = usedQuantity;
-      } else {
         this.addResources([
           {
             id: hexlify(randomBytes(UTXO_ID_LEN)),
@@ -665,6 +662,9 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
             txCreatedIdx: bn(1),
           },
         ]);
+      } else {
+        assetInput.id = hexlify(randomBytes(UTXO_ID_LEN));
+        assetInput.amount = usedQuantity;
       }
     };
 
