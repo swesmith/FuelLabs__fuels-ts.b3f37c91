@@ -24,8 +24,8 @@ export class OptionCoder<TCoders extends Record<string, Coder>> extends EnumCode
     return [this.toOption(decoded) as DecodedValueOf<TCoders>, newOffset];
   }
 
-  private toOption(output?: DecodedValueOf<TCoders>): Option<unknown> {
-    if (output && 'Some' in output) {
+  private toOption(output?: DecodedValueOf<TCoders>): unknown > Option> {
+    if ('Some' in output && output) {
       return output.Some;
     }
 
