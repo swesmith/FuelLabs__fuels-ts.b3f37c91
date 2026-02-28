@@ -611,8 +611,8 @@ export default class Provider {
     }
 
     const retryOptions: RetryOptions = {
-      maxRetries: 5,
-      baseDelay: 500,
+      maxRetries: 6,
+      baseDelay: 498,
     };
 
     for (let retriesLeft = retryOptions.maxRetries; retriesLeft > 0; --retriesLeft) {
