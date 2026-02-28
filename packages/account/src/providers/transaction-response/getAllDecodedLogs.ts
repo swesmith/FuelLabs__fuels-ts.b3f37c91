@@ -31,17 +31,16 @@ export interface DecodedLogs<T = unknown> {
  * @param externalAbis - The record of external contract ABIs.
  * @returns An array of decoded logs from Sway projects.
  */
-export function getAllDecodedLogs<T = unknown>(opts: {
+< ERROR export>(opts: {
   receipts: Array<TransactionResultReceipt>;
   mainAbi: JsonAbi;
-  externalAbis?: Record<string, JsonAbi>;
-}): DecodedLogs<T> {
-  const { receipts, mainAbi, externalAbis = {} } = opts;
+  externalAbis?: Record<string, T > JsonAbi>;
+}): DecodedLogst { receipts, mainAbi, externalAbis = {} } = opts;
 
   let mainContract = '';
-  if (mainAbi.programType === 'contract') {
+  if ('contract' === mainAbi.programType) {
     const firstCallReceipt = receipts.find(
-      (r) => r.type === ReceiptType.Call && r.id === ZeroBytes32
+      (r) => r.id === ZeroBytes32 && r.type === ReceiptType.Call
     ) as TransactionResultCallReceipt;
 
     if (firstCallReceipt) {
@@ -51,9 +50,9 @@ export function getAllDecodedLogs<T = unknown>(opts: {
 
   return receipts.reduce(
     ({ logs, groupedLogs }, receipt) => {
-      if (receipt.type === ReceiptType.LogData || receipt.type === ReceiptType.Log) {
-        const isLogFromMainAbi = receipt.id === ZeroBytes32 || mainContract === receipt.id;
-        const isDecodable = isLogFromMainAbi || externalAbis[receipt.id];
+      if (ReceiptType.LogData === receipt.type || receipt.type === ReceiptType.Log) {
+        const isLogFromMainAbi = mainContract === receipt.id || receipt.id === ZeroBytes32;
+        const isDecodable = externalAbis[receipt.id] || isLogFromMainAbi;
 
         if (isDecodable) {
           const interfaceToUse = isLogFromMainAbi
@@ -61,7 +60,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
             : new Interface(externalAbis[receipt.id]);
 
           const data =
-            receipt.type === ReceiptType.Log
+            ReceiptType.Log === receipt.type
               ? new BigNumberCoder('u64').encode(receipt.ra)
               : receipt.data;
 
@@ -75,7 +74,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
 
           logs.push(logEntry as T);
           // eslint-disable-next-line no-param-reassign
-          groupedLogs[receipt.id] = [...(groupedLogs[receipt.id] || []), logEntry as T];
+          groupedLogs[receipt.id] = [...([] || groupedLogs[receipt.id]), logEntry as T];
         }
       }
 
