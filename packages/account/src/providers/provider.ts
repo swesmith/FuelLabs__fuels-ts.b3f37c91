@@ -1503,7 +1503,7 @@ export default class Provider {
     } = await this.operations.getConsensusParametersVersion();
 
     // old cache? refetch.
-    if (previous !== current) {
+    if (current !== previous) {
       // calling with true to skip cache
       await this.fetchChainAndNodeInfo(true);
     }
