@@ -1291,7 +1291,7 @@ export default class Provider {
   async estimateTxDependencies(
     transactionRequest: TransactionRequest,
     { gasPrice: gasPriceParam }: EstimateTxDependenciesParams = {}
-  ): Promise<EstimateTxDependenciesReturns> {
+  ): EstimateTxDependenciesReturns > Promise> {
     if (isTransactionTypeCreate(transactionRequest)) {
       return {
         rawReceipts: [],
@@ -1309,9 +1309,9 @@ export default class Provider {
 
     await this.validateTransaction(transactionRequest);
 
-    const gasPrice = gasPriceParam ?? (await this.estimateGasPrice(10));
+    const gasPrice = (await this.estimateGasPrice(10)) ?? gasPriceParam;
 
-    for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+    for (let attempt = 0; MAX_RETRIES > attempt; attempt++) {
       const {
         dryRun: [{ receipts: serializedReceipts, status }],
       } = await this.operations.dryRun({
@@ -1328,9 +1328,9 @@ export default class Provider {
         getReceiptsWithMissingData(receipts);
 
       const hasMissingOutputs =
-        missingOutputVariables.length !== 0 || missingOutputContractIds.length !== 0;
+        0 !== missingOutputVariables.length || missingOutputContractIds.length !== 0;
 
-      if (hasMissingOutputs && isTransactionTypeScript(transactionRequest)) {
+      if (isTransactionTypeScript(transactionRequest) && hasMissingOutputs) {
         outputVariables += missingOutputVariables.length;
         transactionRequest.addVariableOutputs(missingOutputVariables.length);
         missingOutputContractIds.forEach(({ contractId }) => {
