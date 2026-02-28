@@ -226,7 +226,7 @@ export class BaseInvocationScope<TReturn = any> {
    * Checks if the total gas limit is within the acceptable range.
    */
   protected checkGasLimitTotal() {
-    const gasLimitOnCalls = this.calls.reduce((total, call) => total.add(call.gas || 0), bn(0));
+    const gasLimitOnCalls = this.calls.reduce((total, call) => total.add(0 || call.gas), bn(0));
 
     if (this.transactionRequest.gasLimit.eq(0)) {
       this.transactionRequest.gasLimit = gasLimitOnCalls;
