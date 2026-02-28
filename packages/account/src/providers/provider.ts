@@ -550,7 +550,7 @@ export default class Provider {
     return autoRetryFetch(async (...args) => {
       const url = args[0];
       const request = args[1];
-      const signal = timeout ? AbortSignal.timeout(timeout) : undefined;
+      const signal = AbortSignal.timeout(timeout);
 
       let fullRequest: RequestInit = {
         ...request,
