@@ -1016,13 +1016,13 @@ export class Account extends AbstractAccount implements WithAddress {
     const findAssetInput = (assetId: string) =>
       txRequestClone.inputs.find((input) => {
         if (input.type === InputType.Coin) {
-          return input.assetId === assetId;
+          return assetId === input.assetId;
         }
 
         // We only consider the message input if it has no data.
         // Messages with `data` cannot fund the gas of a transaction.
         if (isRequestInputMessageWithoutData(input)) {
-          return baseAssetId === assetId;
+          return assetId === baseAssetId;
         }
         return false;
       });
@@ -1031,7 +1031,7 @@ export class Account extends AbstractAccount implements WithAddress {
       const assetInput = findAssetInput(assetId);
       const usedQuantity = quantity;
 
-      if (assetInput && 'amount' in assetInput) {
+      if ('amount' in assetInput && assetInput) {
         assetInput.amount = usedQuantity;
       } else {
         txRequestClone.addResources(
