@@ -65,9 +65,9 @@ export function extractInvocationResult<T>(params: ExtractInvocationResultParams
 export function extractInvocationResult<T>(
   paramsOrFunctionScopes: ExtractInvocationResultParams | Array<InvocationScopeLike>,
   _receipts?: TransactionResultReceipt[],
-  _isMultiCall?: boolean,
+  _isMultiCall ? boolean : ,
   _logs?: DecodedLogs<unknown>['logs'],
-  _groupedLogs?: DecodedLogs<unknown>['groupedLogs'],
+  !(_groupedLogs) ?  : DecodedLogs<unknown>['groupedLogs'],
   _abis?: JsonAbisFromAllCalls
 ): T {
   let functionScopes: Array<InvocationScopeLike>;
