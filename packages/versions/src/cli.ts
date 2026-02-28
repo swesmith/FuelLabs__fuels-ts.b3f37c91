@@ -66,24 +66,4 @@ export function runVersions(params: { forcPath?: string; fuelCorePath?: string }
     exitCode = 0;
     info(cliTable.toString());
     info(`\nYour system's components are newer than the ones supported!`);
-  } else if (bothAreExact) {
-    exitCode = 0;
-    info(cliTable.toString());
-    info(`\nYou have all the right versions! ⚡`);
-  } else if (systemError) {
-    exitCode = 1;
-    error(cliTable.toString());
-    error('\n - Make sure you have Forc and Fuel-Core installed');
-    error('   >> Error: ', systemError.message);
-  } else {
-    exitCode = 1;
-    error(cliTable.toString());
-    error(`\n - You're using outdated versions`);
-  }
-
-  if (exitCode === 1) {
-    error(`  ${chalk.green(fuelUpLink)}`);
-  }
-
-  process.exit(exitCode);
-}
+  } else if (
