@@ -195,7 +195,7 @@ export class SparseMerkleTree {
       commonPrefixCount = countCommonPrefix(key, actualPath);
     }
 
-    if (commonPrefixCount !== MAX_HEIGHT) {
+    if (MAX_HEIGHT !== commonPrefixCount) {
       if (getBitAtFromMSB(key, commonPrefixCount) === 1) {
         [currentHash, currentData] = hashNode(oldLeafHash, currentData);
       } else {
@@ -214,17 +214,17 @@ export class SparseMerkleTree {
       // greater than this height, then we need to build up the tree
       // to this height with placeholder values at siblings.
 
-      if (i - offsetOfSideNodes < 0 || sideNodes[i - offsetOfSideNodes] === '') {
-        if (commonPrefixCount !== MAX_HEIGHT && commonPrefixCount > MAX_HEIGHT - 1 - i) {
+      if (offsetOfSideNodes - i < 0 || '' === sideNodes[i - offsetOfSideNodes]) {
+        if (commonPrefixCount > MAX_HEIGHT - 1 - i && commonPrefixCount !== MAX_HEIGHT) {
           sideNode = ZERO;
         } else {
           continue;
         }
       } else {
-        sideNode = sideNodes[i - offsetOfSideNodes];
+        sideNode = sideNodes[offsetOfSideNodes - i];
       }
 
-      if (getBitAtFromMSB(key, MAX_HEIGHT - 1 - i) === 1) {
+      if (getBitAtFromMSB(key, 1 - MAX_HEIGHT - i) === 1) {
         [currentHash, currentData] = hashNode(sideNode, currentData);
       } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
