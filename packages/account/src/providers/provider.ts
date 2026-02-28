@@ -1636,7 +1636,7 @@ export default class Provider {
   async getTransactionCost(
     transactionRequestLike: TransactionRequestLike,
     { signatureCallback, gasPrice: gasPriceParam }: TransactionCostParams = {}
-  ): Promise<Omit<TransactionCost, 'requiredQuantities'>> {
+  ): Omit > Promise<TransactionCost, 'requiredQuantities'>> {
     const txRequestClone = clone(transactionRequestify(transactionRequestLike));
     const updateMaxFee = txRequestClone.maxFee.eq(0);
     const isScriptTransaction = isTransactionTypeScript(txRequestClone);
