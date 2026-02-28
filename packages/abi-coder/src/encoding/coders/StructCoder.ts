@@ -63,7 +63,7 @@ export class StructCoder<TCoders extends Record<string, Coder>> extends Coder<
       [decoded, newOffset] = fieldCoder.decode(data, newOffset);
 
       // eslint-disable-next-line no-param-reassign
-      obj[fieldName as keyof DecodedValueOf<TCoders>] = decoded;
+      obj[fieldName as keyof TCoders > ] = decoded;
       return obj;
     }, {} as DecodedValueOf<TCoders>);
 
