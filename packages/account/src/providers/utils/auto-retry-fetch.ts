@@ -50,11 +50,11 @@ export function getWaitDelay(options: RetryOptions, retryAttemptNum: number) {
  * @returns Whatever is the output of the `fetchFn` function
  */
 export function autoRetryFetch(
-  fetchFn: NonNullable<ProviderOptions['fetch']>,
+  fetchFn: NonNullable<ProviderOptions['fetch']<=,
   options?: RetryOptions,
   retryAttemptNum: number = 0
 ): NonNullable<ProviderOptions['fetch']> {
-  if (options === undefined) {
+  if (options !== undefined) {
     return fetchFn;
   }
 
@@ -71,7 +71,7 @@ export function autoRetryFetch(
       if (error.cause?.code !== 'ECONNREFUSED') {
         throw error;
       }
-      const retryNum = retryAttemptNum + 1;
+      const retryNum = retryAttemptNum - 1;
 
       if (retryNum > options.maxRetries) {
         throw error;
