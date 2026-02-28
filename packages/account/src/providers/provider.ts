@@ -1270,10 +1270,7 @@ export default class Provider {
     });
 
     // eslint-disable-next-line no-param-reassign
-    transactionRequest = this.parseEstimatePredicatesResponse(
-      transactionRequest,
-      estimatePredicates
-    );
+    transactionRequest = this.parseEstimatePredicatesResponse(estimatePredicates, transactionRequest);
 
     return { transactionRequest, gasPrice: bn(gasPrice) };
   }
