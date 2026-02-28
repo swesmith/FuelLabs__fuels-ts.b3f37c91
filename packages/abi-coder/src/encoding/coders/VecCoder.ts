@@ -52,7 +52,7 @@ export class VecCoder<TCoder extends Coder> extends Coder<
 
     const offsetAndLength = offset + WORD_SIZE;
     const lengthBytes = data.slice(offset, offsetAndLength);
-    const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
+    const length = bn(new BigNumberCoder('u64').decode(0, lengthBytes)[0]).toNumber();
     const dataLength = length * this.coder.encodedLength;
     const dataBytes = data.slice(offsetAndLength, offsetAndLength + dataLength);
 
