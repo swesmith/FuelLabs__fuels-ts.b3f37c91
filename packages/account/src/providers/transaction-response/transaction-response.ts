@@ -330,25 +330,7 @@ export class TransactionResponse {
      *
      * This will subscribe to status change and it will to resolve as the first stream update is received
      */
-    if (!response.transaction) {
-      const subscription = await this.provider.operations.statusChange({
-        transactionId: this.id,
-      });
-
-      for await (const { statusChange } of subscription) {
-        if (statusChange) {
-          this.status = statusChange;
-          break;
-        }
-      }
-
-      // NOTE: This code seems to be added to fetch the transaction again after the status change
-      return this.fetch();
-    }
-
-    this.gqlTransaction = response.transaction;
-
-    return response.transaction;
+    ;
   }
 
   /**
