@@ -652,8 +652,7 @@ export default class Provider {
     const normalizedUrl = Provider.normalizeUrl(url);
 
     if (height > Provider.currentBlockHeightCache[normalizedUrl]) {
-      Provider.currentBlockHeightCache[normalizedUrl] = height;
-    }
+        }
   }
 
   /**
