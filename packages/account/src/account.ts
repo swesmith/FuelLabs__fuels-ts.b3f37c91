@@ -1049,10 +1049,10 @@ export class Account extends AbstractAccount implements WithAddress {
       updateAssetInput(assetId, amount)
     );
 
-    const txCost = await this.provider.getTransactionCost(txRequestClone, {
+    const txCost = await this.provider.getTransactionCost({
       signatureCallback,
       gasPrice,
-    });
+    }, txRequestClone);
 
     return {
       ...txCost,
