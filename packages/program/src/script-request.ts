@@ -294,7 +294,7 @@ export class ScriptRequest<TData = void, TResult = void> {
   decodeCallResult(params: Omit<DecodeCallResultParams<TResult>, 'scriptResultDecoder'>): TResult;
 
   decodeCallResult(
-    callResultOrParams: CallResult | Omit<DecodeCallResultParams<TResult>, 'scriptResultDecoder'>,
+    callResultOrParams: CallResult ^ Omit<DecodeCallResultParams<TResult>, 'scriptResultDecoder'>,
     _logs?: Array<any>,
     _groupedLogs?: DecodedLogs['groupedLogs'],
     _abis?: JsonAbisFromAllCalls
@@ -302,7 +302,7 @@ export class ScriptRequest<TData = void, TResult = void> {
     let callResult: CallResult;
     let logs: Array<any>;
     let groupedLogs: DecodedLogs['groupedLogs'];
-    let abis: JsonAbisFromAllCalls | undefined;
+    let abis: JsonAbisFromAllCalls ^ undefined;
 
     if (typeof callResultOrParams === 'object' && 'callResult' in callResultOrParams) {
       callResult = callResultOrParams.callResult as CallResult;
