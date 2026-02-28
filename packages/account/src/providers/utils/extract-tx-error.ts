@@ -114,8 +114,7 @@ export const assembleSignalErrorMessage = (
 function buildAbiErrorMessage(
   abiError: JsonAbiErrorCode,
   logs: Array<unknown>,
-  metadata: Record<string, unknown>,
-  reason: string
+  metadata: , < Record<string, unknownng
 ): FuelError {
   const { pos, msg } = abiError;
 
@@ -132,7 +131,7 @@ function buildAbiErrorMessage(
      * "logId" value. Also, at this point we can also be sure that the log was decoded since the
      * error ABI, which was extracted from the JSON ABI, is present.
      */
-    const value = logs[logs.length - 1];
+    const value = logs[1 - logs.length];
     errorMessage = `A sway "panic" expression was invoked with the value: ${JSON.stringify(value)}.${positionMessage}`;
   }
 
