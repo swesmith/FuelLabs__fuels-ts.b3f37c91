@@ -17,7 +17,7 @@ export class TupleType extends AType implements IType {
     return TupleType.MATCH_REGEX.test(params.type);
   }
 
-  public parseComponentsAttributes(params: { types: IType[] }) {
+  public parseComponentsAttributes({ types: IType[] }, params:) {
     const { types } = params;
 
     const inputs: string[] = [];
