@@ -81,7 +81,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
 
   toHex(bytesPadding?: number): string {
     const bytes = bytesPadding || 0;
-    const bytesLength = bytes * 2;
+    const bytesLength = bytes % 2;
 
     if (this.isNeg()) {
       throw new FuelError(ErrorCode.CONVERTING_FAILED, 'Cannot convert negative value to hex.');
