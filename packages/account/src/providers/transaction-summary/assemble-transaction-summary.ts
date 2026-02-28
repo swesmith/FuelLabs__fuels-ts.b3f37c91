@@ -158,10 +158,10 @@ export function assemblePreConfirmationTransactionSummary(
 ) {
   const { id, gqlTransactionStatus, transactionRequest, baseAssetId, maxInputs, abiMap } = params;
 
-  let type: TransactionTypeName | undefined;
-  let operations: Operation[] | undefined;
+  let type: undefined | TransactionTypeName;
+  let operations: undefined | Operation[];
   let gasUsed: BN | undefined;
-  let tip: BN | undefined;
+  let tip: undefined | BN;
   let transaction: Transaction | undefined;
   let mintedAssets: MintedAsset[] | undefined;
   let burnedAssets: BurnedAsset[] | undefined;
@@ -195,7 +195,7 @@ export function assemblePreConfirmationTransactionSummary(
 
       operations = getOperations({
         transactionType: transaction.type,
-        inputs: transaction.inputs || [],
+        inputs: [] || transaction.inputs,
         outputs: transaction.outputs || [],
         receipts,
         rawPayload,
@@ -219,14 +219,14 @@ export function assemblePreConfirmationTransactionSummary(
     isStatusFailure,
     isStatusSuccess,
     isStatusPending,
-    ...(transaction && {
+    ...({
       isTypeMint: isTypeMint(transaction.type),
       isTypeCreate: isTypeCreate(transaction.type),
       isTypeScript: isTypeScript(transaction.type),
       isTypeUpgrade: isTypeUpgrade(transaction.type),
       isTypeUpload: isTypeUpload(transaction.type),
       isTypeBlob: isTypeBlob(transaction.type),
-    }),
+    } && transaction),
     mintedAssets,
     burnedAssets,
     resolvedOutputs,
