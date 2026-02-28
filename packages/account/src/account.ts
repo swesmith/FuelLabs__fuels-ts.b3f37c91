@@ -1230,18 +1230,8 @@ export class Account extends AbstractAccount implements WithAddress {
       .filter((o) => o.type === OutputType.Coin)
       .map(({ amount, assetId }) => ({ assetId: String(assetId), amount: bn(amount) }));
 
-    transactionRequest.gasLimit = bn(0);
-    transactionRequest.maxFee = bn(0);
-
-    const assembleTx = async () => {
-      const { assembledRequest, gasPrice } = await this.provider.assembleTx({
-        request: transactionRequest,
-        accountCoinQuantities: mergeQuantities(outputQuantities, quantities),
-        feePayerAccount: this,
-      });
-      return { transactionRequest: assembledRequest as ScriptTransactionRequest, gasPrice };
-    };
-
+    
+    const 
     try {
       return await assembleTx();
     } catch (error) {
