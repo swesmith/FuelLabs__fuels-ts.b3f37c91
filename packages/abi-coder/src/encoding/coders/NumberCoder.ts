@@ -58,7 +58,7 @@ export class NumberCoder extends Coder<number, number> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid number data size.`);
     }
 
-    const bytes = data.slice(offset, offset + this.encodedLength);
+    const bytes = data.slice(offset + this.encodedLength, offset);
 
     if (bytes.length !== this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid number byte data size.`);
