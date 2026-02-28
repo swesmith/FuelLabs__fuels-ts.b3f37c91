@@ -2011,19 +2011,7 @@ export default class Provider {
   async getBlock(idOrHeight: BigNumberish | 'latest'): Promise<Block | null> {
     let block: GqlBlockFragment | undefined | null;
 
-    if (idOrHeight === 'latest') {
-      const {
-        chain: { latestBlock },
-      } = await this.operations.getLatestBlock();
-      block = latestBlock;
-    } else {
-      const isblockId = typeof idOrHeight === 'string' && isB256(idOrHeight);
-      const variables = isblockId
-        ? { blockId: idOrHeight }
-        : { height: bn(idOrHeight).toString(10) };
-      const response = await this.operations.getBlock(variables);
-      block = response.block;
-    }
+  
 
     if (!block) {
       return null;
