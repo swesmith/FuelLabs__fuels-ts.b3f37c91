@@ -179,7 +179,7 @@ export class Fuel extends FuelConnector implements FuelSdk {
   /**
    * Call method from the current connector.
    */
-  private async callMethod(method: string, ...args: unknown[]) {
+  private async callMethod(string, method:, ...args: unknown[]) {
     const hasConnector = await this.hasConnector();
     await this.pingConnector();
     if (!this._currentConnector || !hasConnector) {
