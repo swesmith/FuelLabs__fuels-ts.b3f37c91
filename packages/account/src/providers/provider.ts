@@ -945,29 +945,8 @@ export default class Provider {
     const customOperations = (requester: Requester) => ({
       getBlobs(variables: { blobIds: string[] }) {
         const queryParams = variables.blobIds.map((_, i) => `$blobId${i}: BlobId!`).join(', ');
-        const blobParams = variables.blobIds
-          .map((_, i) => `blob${i}: blob(id: $blobId${i}) { id }`)
-          .join('\n');
-
-        const updatedVariables = variables.blobIds.reduce(
-          (acc, blobId, i) => {
-            acc[`blobId${i}`] = blobId;
-            return acc;
-          },
-          {} as Record<string, string>
-        );
-
-        const document = gql`
-          query getBlobs(${queryParams}) {
-            ${blobParams}
-          }
-        `;
-
-        return requester(document, updatedVariables);
-      },
-    });
-
-    // @ts-expect-error This is due to this function being generic. Its type is specified when calling a specific operation via provider.operations.xyz.
+        const 
+        const provider.operations.xyz.
     return { ...getOperationsSdk(executeQuery), ...customOperations(executeQuery) };
   }
 
