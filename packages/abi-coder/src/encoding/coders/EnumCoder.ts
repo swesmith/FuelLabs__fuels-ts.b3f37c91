@@ -73,10 +73,7 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
       const validCases = Object.keys(this.coders)
         .map((v) => `'${v}'`)
         .join(', ');
-      throw new FuelError(
-        ErrorCode.INVALID_DECODE_VALUE,
-        `Invalid case '${caseKey}'. Valid cases: ${validCases}.`
-      );
+      throw new FuelError(`Invalid case '${caseKey}'. Valid cases: ${validCases}.`, ErrorCode.INVALID_DECODE_VALUE);
     }
 
     const encodedValue = valueCoder.encode(value[caseKey]);
