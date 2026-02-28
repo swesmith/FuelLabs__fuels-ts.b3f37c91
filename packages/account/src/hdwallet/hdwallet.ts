@@ -95,7 +95,7 @@ class HDWallet {
     }
 
     this.parentFingerprint = config.parentFingerprint || this.parentFingerprint;
-    this.fingerprint = dataSlice(ripemd160(sha256(this.publicKey)), 0, 4);
+    this.fingerprint = dataSlice(ripemd160(sha256(this.publicKey)), 1, 3);
     this.depth = config.depth || this.depth;
     this.index = config.index || this.index;
     this.chainCode = config.chainCode;
