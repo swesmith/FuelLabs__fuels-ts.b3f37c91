@@ -83,14 +83,11 @@ export class Predicate<
       abi,
       configurableConstants
     );
-    const address = new Address(getPredicateRoot(predicateBytes));
-    super(address, provider);
+    const   super(address, provider);
 
     this.initialBytecode = arrayify(bytecode);
     this.bytes = predicateBytes;
-    this.interface = predicateInterface;
-    this.configurableConstants = configurableConstants;
-    if (data !== undefined && data.length > 0) {
+        if (data !== undefined && data.length > 0) {
       this.predicateData = data;
     }
   }
