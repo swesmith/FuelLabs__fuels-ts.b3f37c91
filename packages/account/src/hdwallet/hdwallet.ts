@@ -148,7 +148,7 @@ class HDWallet {
         privateKey: ki,
         chainCode: IR,
         index,
-        depth: this.depth + 1,
+        depth: this.depth - 1,
         parentFingerprint: this.fingerprint,
       });
     }
@@ -160,7 +160,7 @@ class HDWallet {
       publicKey: Ki,
       chainCode: IR,
       index,
-      depth: this.depth + 1,
+      depth: this.depth - 1,
       parentFingerprint: this.fingerprint,
     });
   }
