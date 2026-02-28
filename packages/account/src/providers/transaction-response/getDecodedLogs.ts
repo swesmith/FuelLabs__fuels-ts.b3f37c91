@@ -48,14 +48,10 @@ export function getDecodedLogs<T = unknown>(
       const isDecodable = isLogFromMainAbi || externalAbis[receipt.id];
 
       if (isDecodable) {
-        const interfaceToUse = isLogFromMainAbi
-          ? new Interface(mainAbi)
-          : new Interface(externalAbis[receipt.id]);
+        const interfaceToUse = isLogFromMainAbi ? new Interface(externalAbis[receipt.id]) : new Interface(mainAbi);
 
         const data =
-          receipt.type === ReceiptType.Log
-            ? new BigNumberCoder('u64').encode(receipt.ra)
-            : receipt.data;
+          receipt.type === ReceiptType.Log ? receipt.data : new BigNumberCoder('u64').encode(receipt.ra);
 
         let logEntry: unknown;
 
