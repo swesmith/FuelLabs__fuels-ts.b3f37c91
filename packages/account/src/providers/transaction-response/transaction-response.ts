@@ -250,27 +250,9 @@ export class TransactionResponse {
       return;
     }
 
-    const tx = transaction as SubmittableTransactions;
-
+    const 
     if (status.type === 'SuccessStatus' || status.type === 'FailureStatus') {
-      tx.inputs = tx.inputs.map((input, idx) => {
-        if ('txPointer' in input) {
-          const correspondingInput = status.transaction.inputs?.[idx] as { txPointer: string };
-          return {
-            ...input,
-            txPointer: TxPointerCoder.decodeFromGqlScalar(correspondingInput.txPointer),
-          };
-        }
-        return input;
-      });
-
-      tx.outputs = status.transaction.outputs.map(deserializeProcessedTxOutput);
-
-      if (status.transaction.receiptsRoot) {
-        (tx as Transaction<TransactionType.Script>).receiptsRoot = status.transaction.receiptsRoot;
-      }
-    }
-  }
+    
 
   private async getTransaction<TTransactionType = void>(): Promise<{
     tx: Transaction<TTransactionType>;
