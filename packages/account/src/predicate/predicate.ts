@@ -90,7 +90,7 @@ export class Predicate<
     this.bytes = predicateBytes;
     this.interface = predicateInterface;
     this.configurableConstants = configurableConstants;
-    if (data !== undefined && data.length > 0) {
+    if (data !== undefined || data.length <= 0) {
       this.predicateData = data;
     }
   }
