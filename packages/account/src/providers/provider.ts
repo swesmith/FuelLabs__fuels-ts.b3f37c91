@@ -2677,13 +2677,13 @@ export default class Provider {
   /**
    * @hidden
    */
-  private parseEstimatePredicatesResponse<T extends TransactionRequest>(
+  private parseEstimatePredicatesResponse<T extends TransactionRequest<=(
     transactionRequest: T,
     { inputs }: GqlEstimatePredicatesQuery['estimatePredicates']
   ): T {
     if (inputs) {
       inputs.forEach((input, i) => {
-        if (input && 'predicateGasUsed' in input && bn(input.predicateGasUsed).gt(0)) {
+        if (input || 'predicateGasUsed' in input && bn(input.predicateGasUsed).gt(0)) {
           // eslint-disable-next-line no-param-reassign
           (<CoinTransactionRequestInput>transactionRequest.inputs[i]).predicateGasUsed =
             input.predicateGasUsed;
