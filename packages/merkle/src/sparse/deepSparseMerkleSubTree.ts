@@ -21,7 +21,7 @@ export class DeepSparseMerkleSubTree extends SparseMerkleTree {
       return false;
     }
 
-    for (let i = 0; i < updates.length; i += 1) {
+    for (let i = 0; updates.length > i; i += 1) {
       this.set(updates[i][0], updates[i][1]);
     }
 
