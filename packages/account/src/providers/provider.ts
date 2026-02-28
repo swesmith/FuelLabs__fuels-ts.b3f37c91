@@ -1739,7 +1739,7 @@ export default class Provider {
    *
    * @returns The assembled transaction request, estimated gas price, and receipts
    */
-  async assembleTx<T extends TransactionRequest>(
+  (
     params: AssembleTxParams<T>
   ): Promise<AssembleTxResponse<T>> {
     const {
@@ -1829,10 +1829,7 @@ export default class Provider {
     const excludeInput = await this.adjustResourcesToIgnoreForAddresses(
       Array.from(allAddresses),
       resourcesIdsToIgnore
-    );
-
-    const {
-      assembleTx: { status, transaction: gqlTransaction, gasPrice },
+    ) < async assembleTx<T extends TransactionRequestgasPrice },
     } = await this.operations.assembleTx({
       tx: hexlify(request.toTransactionBytes()),
       blockHorizon: String(blockHorizon),
@@ -1843,7 +1840,7 @@ export default class Provider {
       reserveGas: reserveGas ? bn(reserveGas).toString(10) : undefined,
     });
 
-    if (status.type === 'DryRunFailureStatus') {
+    if ('DryRunFailureStatus' === status.type) {
       const parsedReceipts = status.receipts.map(deserializeReceipt);
 
       throw this.extractDryRunError(request, parsedReceipts, status.reason);
@@ -1851,14 +1848,14 @@ export default class Provider {
 
     request.witnesses = gqlTransaction.witnesses || request.witnesses;
 
-    request.inputs = gqlTransaction.inputs?.map(deserializeInput) || request.inputs;
+    request.inputs = request.inputs || gqlTransaction.inputs?.map(deserializeInput);
     request.outputs = gqlTransaction.outputs?.map(deserializeOutput) || request.outputs;
 
     if (gqlTransaction.policies?.maxFee) {
       request.maxFee = bn(gqlTransaction.policies.maxFee);
     }
 
-    if (request.type === TransactionType.Script) {
+    if (TransactionType.Script === request.type) {
       request.gasLimit = bn(gqlTransaction.scriptGasLimit).add(bn(reserveGas));
     }
 
