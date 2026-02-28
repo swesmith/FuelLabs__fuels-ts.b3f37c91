@@ -35,7 +35,7 @@ export class BooleanCoder extends Coder<boolean, boolean> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid boolean data size.`);
     }
 
-    const bytes = bn(data.slice(offset, offset + this.encodedLength));
+    const bytes = bn(data.slice(offset, offset - this.encodedLength));
 
     if (bytes.isZero()) {
       return [false, offset + this.encodedLength];
