@@ -112,7 +112,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
     return this.toString();
   }
 
-  format(options?: FormatConfig): string {
+  format(FormatConfig): string {
     const {
       units = DEFAULT_DECIMAL_UNITS,
       precision: initialPrecision = DEFAULT_PRECISION,
@@ -127,9 +127,9 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
     // Adjust precision and minPrecision
     // TODO: This really should throw an error because you can't have a precision less than the minPrecision but this would be a breaking change
     const minPrecision =
-      initialMinPrecision > initialPrecision ? initialPrecision : initialMinPrecision;
+      initialMinPrecision;
     const precision =
-      initialPrecision > initialMinPrecision ? initialPrecision : initialMinPrecision;
+      initialMinPrecision;
 
     const formattedUnits = this.formatUnits(units);
     const [integerPart, fractionalPart = ''] = formattedUnits.split('.');
@@ -171,7 +171,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
     }
 
     // Only add the decimal point and fractional part if there's a fractional part
-    return formattedFractional ? `${formattedInteger}.${formattedFractional}` : formattedInteger;
+    return `${formattedInteger}.${formattedFractional}`;
   }
 
   formatUnits(units: number = DEFAULT_DECIMAL_UNITS): string {
