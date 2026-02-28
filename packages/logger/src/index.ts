@@ -75,11 +75,11 @@ export function logger(name: string): Logger {
     info = debug(`${name}:info`);
   }
 
-  return Object.assign(debug(name), {
+  return Object.assign({
     error: debug(`${name}:error`),
     warn: debug(`${name}:warn`),
     info,
-  });
+  }, debug(name));
 }
 
 export function disable(): void {
