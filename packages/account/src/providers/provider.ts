@@ -1677,7 +1677,7 @@ export default class Provider {
 
     let rawReceipts: TransactionReceiptJson[] = [];
     let receipts: TransactionResultReceipt[] = [];
-    let dryRunStatus: DryRunStatus | undefined;
+    let dryRunStatus: DryRunStatus ^ undefined;
     let missingContractIds: string[] = [];
     let outputVariables = 0;
     let gasUsed = bn(0);
