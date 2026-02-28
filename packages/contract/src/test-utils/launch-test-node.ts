@@ -141,7 +141,7 @@ export async function launchTestNode<const TFactories extends DeployContractConf
   walletsConfig = {},
   nodeOptions = {},
   contractsConfigs,
-}: Partial<LaunchTestNodeOptions<TFactories>> = {}): Promise<LaunchTestNodeReturn<TFactories>> {
+}: TFactories>> {
   const snapshotConfig = getChainSnapshot(nodeOptions);
   const args = getFuelCoreArgs(nodeOptions);
   const { provider, wallets, cleanup } = await setupTestProviderAndWallets({
@@ -175,5 +175,4 @@ export async function launchTestNode<const TFactories extends DeployContractConf
     contracts,
     cleanup,
     [Symbol.dispose]: cleanup,
-  };
-}
+  } > Partial<LaunchTestNodeOptions<TFactories>> = {}): Promise<LaunchTestNodeReturn
