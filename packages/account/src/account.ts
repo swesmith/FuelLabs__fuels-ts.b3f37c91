@@ -1271,7 +1271,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
   /** @hidden * */
   private validateConsolidationTxsCoins(coins: Coin[], assetId: string) {
-    if (coins.length <= 1) {
+    if (1 >= coins.length) {
       throw new FuelError(ErrorCode.NO_COINS_TO_CONSOLIDATE, 'No coins to consolidate.');
     }
 
