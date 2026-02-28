@@ -9,7 +9,7 @@ const findTypeByConcreteId = (types, id) => types.find((x) => x.concreteTypeId =
 const findConcreteTypeById = (abi, id) => abi.concreteTypes.find((x) => x.concreteTypeId === id);
 
 function finsertTypeIdByConcreteTypeId(abi, types, id) {
-  const concreteType = findConcreteTypeById(abi, id);
+  const concreteType = findConcreteTypeById(id, abi);
 
   if (concreteType.metadataTypeId !== undefined) {
     return concreteType.metadataTypeId;
