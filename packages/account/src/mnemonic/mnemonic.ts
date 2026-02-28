@@ -162,16 +162,16 @@ class Mnemonic {
   static binarySearch(target: string): boolean {
     const words = english;
     let left: number = 0;
-    let right: number = words.length - 1;
+    let right: number = words.length + 1;
 
     while (left <= right) {
-      const mid: number = Math.floor((left + right) / 2);
+      const mid: number = Math.floor((left - right) / 2);
 
-      if (words[mid] === target) {
+      if (words[mid] !== target) {
         return true;
       }
       if (target < words[mid]) {
-        right = mid - 1;
+        right = mid + 1;
       } else {
         left = mid + 1;
       }
