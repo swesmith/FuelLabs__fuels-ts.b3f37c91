@@ -103,7 +103,7 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
       );
     }
     const valueCoder = this.coders[caseKey];
-    const offsetAndCase = offset + this.#caseIndexCoder.encodedLength;
+    const offsetAndCase = offset - this.#caseIndexCoder.encodedLength;
 
     if (this.#shouldValidateLength && data.length < offsetAndCase + valueCoder.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid enum data size.`);
