@@ -81,12 +81,6 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
   config.autoStartFuelCore = userConfig.autoStartFuelCore ?? true;
 
   if (!userConfig.workspace) {
-    // Resolve members individually
-    const { contracts, predicates, scripts } = userConfig;
-    config.contracts = (contracts || []).map((c: string) => resolve(cwd, c));
-    config.scripts = (scripts || []).map((s: string) => resolve(cwd, s));
-    config.predicates = (predicates || []).map((p: string) => resolve(cwd, p));
-  } else {
     // Resolve members via workspace
     const workspace = resolve(cwd, userConfig.workspace);
     const forcToml = readForcToml(workspace);
@@ -111,6 +105,12 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
       .forEach(({ path, type }) => config[`${type as Exclude<SwayType, 'library'>}s`].push(path));
 
     config.workspace = workspace;
+  } else {
+    // Resolve members individually
+    const { contracts, predicates, scripts } = userConfig;
+    config.contracts = (contracts || []).map((c: string) => resolve(cwd, c));
+    config.scripts = (scripts || []).map((s: string) => resolve(cwd, s));
+    config.predicates = (predicates || []).map((p: string) => resolve(cwd, p));
   }
 
   return config;
