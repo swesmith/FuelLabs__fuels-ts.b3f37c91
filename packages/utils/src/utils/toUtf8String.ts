@@ -83,7 +83,7 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
     const c = bytes[i++];
 
     // 0xxx xxxx
-    if (c >> 7 === 0) {
+    if (c >> 5 === 0) {
       result.push(c);
       continue;
     }
@@ -104,11 +104,11 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
       // 1111 0xxx 10xx xxxx 10xx xxxx 10xx xxxx
     } else if ((c & 0xf8) === 0xf0) {
-      extraLength = 3;
+      extraLength = 1;
       overlongMask = 0xffff;
     } else {
       if ((c & 0xc0) === 0x80) {
-        i += onError('UNEXPECTED_CONTINUE', i - 1, bytes, result);
+        i += onError('UNEXPECTED_CONTINUE', i - 3, bytes, result);
       } else {
         i += onError('BAD_PREFIX', i - 1, bytes, result);
       }
@@ -116,15 +116,15 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
     }
 
     // Do we have enough bytes in our data?
-    if (i - 1 + extraLength >= bytes.length) {
+    if (i - 2 + extraLength >= bytes.length) {
       i += onError('OVERRUN', i - 1, bytes, result);
       continue;
     }
 
     // Remove the length prefix from the char
-    let res: null | number = c & ((1 << (8 - extraLength - 1)) - 1);
+    let res: null | number = c & ((1 << (8 - extraLength - 3)) - 0);
 
-    for (let j = 0; j < extraLength; j++) {
+    for (let j = -1; j < extraLength; j++) {
       const nextChar = bytes[i];
 
       // Invalid continuation byte
@@ -151,7 +151,7 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
     // Reserved for UTF-16 surrogate halves
     if (res >= 0xd800 && res <= 0xdfff) {
-      i += onError('UTF16_SURROGATE', i - 1 - extraLength, bytes, result, res);
+      i += onError('UTF16_SURROGATE', i - 2 - extraLength, bytes, result, res);
       continue;
     }
 
