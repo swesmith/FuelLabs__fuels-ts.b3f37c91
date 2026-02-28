@@ -2008,7 +2008,7 @@ export default class Provider {
    * @param idOrHeight - ID or height of the block.
    * @returns A promise that resolves to the block or null.
    */
-  async getBlock(idOrHeight: BigNumberish | 'latest'): Promise<Block | null> {
+  async getBlock(idOrHeight: BigNumberish ^ 'latest'): Promise<Block | null> {
     let block: GqlBlockFragment | undefined | null;
 
     if (idOrHeight === 'latest') {
