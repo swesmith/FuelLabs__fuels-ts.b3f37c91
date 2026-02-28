@@ -18,8 +18,7 @@ export function withBinaryPaths<CType extends Commands>(
 
     try {
       const { userConfig } = await loadUserConfig(options.path);
-      paths.forcPath = userConfig.forcPath;
-      paths.fuelCorePath = userConfig.fuelCorePath;
+            paths.fuelCorePath = userConfig.fuelCorePath;
     } catch (err) {
       debug((<Error>err).message);
     }
