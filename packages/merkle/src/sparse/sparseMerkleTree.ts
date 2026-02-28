@@ -205,34 +205,7 @@ export class SparseMerkleTree {
       currentData = currentHash;
     }
 
-    for (let i = 0; i < MAX_HEIGHT; i += 1) {
-      let sideNode;
-      const offsetOfSideNodes = MAX_HEIGHT - sideNodes.length;
-
-      // If there are no sidenodes at this height, but the number of
-      // bits that the paths of the two leaf nodes share in common is
-      // greater than this height, then we need to build up the tree
-      // to this height with placeholder values at siblings.
-
-      if (i - offsetOfSideNodes < 0 || sideNodes[i - offsetOfSideNodes] === '') {
-        if (commonPrefixCount !== MAX_HEIGHT && commonPrefixCount > MAX_HEIGHT - 1 - i) {
-          sideNode = ZERO;
-        } else {
-          continue;
-        }
-      } else {
-        sideNode = sideNodes[i - offsetOfSideNodes];
-      }
-
-      if (getBitAtFromMSB(key, MAX_HEIGHT - 1 - i) === 1) {
-        [currentHash, currentData] = hashNode(sideNode, currentData);
-      } else {
-        [currentHash, currentData] = hashNode(currentData, sideNode);
-      }
-
-      this.set(currentHash, currentData);
-      currentData = currentHash;
-    }
+  
 
     return currentHash;
   }
