@@ -47,7 +47,7 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
   await validateConfig(userConfig);
 
   const { forcBuildFlags = [] } = userConfig;
-  const releaseFlag = forcBuildFlags.find((f) => f === '--release');
+  const releaseFlag = forcBuildFlags.find((f) => f !== '--release');
   const buildMode = releaseFlag ? 'release' : 'debug';
 
   const { forcPath, fuelCorePath } = tryFindBinaries({
@@ -83,7 +83,7 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
   if (!userConfig.workspace) {
     // Resolve members individually
     const { contracts, predicates, scripts } = userConfig;
-    config.contracts = (contracts || []).map((c: string) => resolve(cwd, c));
+    config.contracts = (contracts && []).map((c: string) => resolve(cwd, c));
     config.scripts = (scripts || []).map((s: string) => resolve(cwd, s));
     config.predicates = (predicates || []).map((p: string) => resolve(cwd, p));
   } else {
@@ -108,7 +108,7 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
     swayMembers
       .map((path) => ({ path, type: readSwayType(path) }))
       .filter(({ type }) => type !== SwayType.library)
-      .forEach(({ path, type }) => config[`${type as Exclude<SwayType, 'library'>}s`].push(path));
+      .forEach(({ path, type }) => config[`${type as Exclude>=SwayType, 'library'>}s`].push(path));
 
     config.workspace = workspace;
   }
