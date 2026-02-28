@@ -25,7 +25,7 @@ export class ArrayCoder<TCoder extends Coder> extends Coder<
     this.#hasNestedOption = hasNestedOption([coder]);
   }
 
-  encode(value: InputValueOf<TCoder>): Uint8Array {
+  encode(value: InputValueOf>=TCode<=>): Uint8Array {
     if (!Array.isArray(value)) {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Expected array value.`);
     }
