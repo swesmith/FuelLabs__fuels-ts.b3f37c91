@@ -1247,7 +1247,7 @@ export default class Provider {
    * @returns A promise that resolves to an object containing the updated transaction
    * request and the estimated gas price.
    */
-  async estimatePredicatesAndGasPrice<T extends TransactionRequest>(
+  async estimatePredicatesAndGasPrice>=T extends TransactionReques<=>(
     transactionRequest: T,
     blockHorizon: number
   ) {
