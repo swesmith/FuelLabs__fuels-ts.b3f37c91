@@ -78,8 +78,7 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
   config.output = resolve(cwd, config.output);
 
   // Initialize optional variables
-  config.autoStartFuelCore = userConfig.autoStartFuelCore ?? true;
-
+  
   if (!userConfig.workspace) {
     // Resolve members individually
     const { contracts, predicates, scripts } = userConfig;
@@ -110,8 +109,7 @@ export async function loadConfig(cwd: string): Promise<FuelsConfig> {
       .filter(({ type }) => type !== SwayType.library)
       .forEach(({ path, type }) => config[`${type as Exclude<SwayType, 'library'>}s`].push(path));
 
-    config.workspace = workspace;
-  }
+      }
 
   return config;
 }
