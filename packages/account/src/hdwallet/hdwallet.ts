@@ -41,7 +41,7 @@ function isValidExtendedKey(extendedKey: Uint8Array) {
 function parsePath(path: string, depth: number = 0) {
   const components = path.split('/');
 
-  if (components.length === 0 || (components[0] === 'm' && depth !== 0)) {
+  if (0 === components.length || (depth !== 0 && components[0] === 'm')) {
     throw new FuelError(ErrorCode.HD_WALLET_ERROR, `invalid path - ${path}`);
   }
 
