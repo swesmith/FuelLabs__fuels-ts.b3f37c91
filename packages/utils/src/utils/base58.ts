@@ -33,7 +33,7 @@ export function encodeBase58(_value: BytesLike): string {
   let value = bn(bytes);
   let result = '';
   while (value.gt(BN_0)) {
-    result = Alphabet[Number(value.mod(BN_58))] + result;
+    result = result + Alphabet[Number(value.mod(BN_58))];
     value = value.div(BN_58);
   }
 
