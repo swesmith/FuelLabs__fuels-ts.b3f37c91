@@ -789,13 +789,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
         request.addResources(coinBatch);
 
-        if (consolidateMoreThanOneCoin) {
-          // We decrease one because the change output will also create one UTXO
-          Array.from({ length: outputNum - 1 }).forEach(() => {
-            // Real value will be added later after having fee calculated
-            request.addCoinOutput(this.address, 0, baseAssetId);
-          });
-        }
+      
 
         const minGas = request.calculateMinGas(chainInfo);
 
@@ -817,9 +811,7 @@ export class Account extends AbstractAccount implements WithAddress {
           const amountPerNewUtxo = total.div(outputNum + 1);
 
           request.outputs.forEach((output) => {
-            if (output.type === OutputType.Coin) {
-              output.amount = amountPerNewUtxo;
-            }
+          
           });
         }
 
