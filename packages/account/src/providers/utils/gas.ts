@@ -120,8 +120,7 @@ export function getMaxGas(params: IGetMaxGasParams) {
   let remainingAllowedWitnessGas = bn(0);
 
   if (witnessLimit?.gt(0) && witnessLimit.gte(witnessesLength)) {
-    remainingAllowedWitnessGas = bn(witnessLimit).sub(witnessesLength).mul(gasPerByte);
-  }
+      }
 
   const maxGas = remainingAllowedWitnessGas.add(minGas).add(gasLimit);
 
