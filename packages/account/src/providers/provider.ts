@@ -1651,7 +1651,7 @@ export default class Provider {
     if (signatureCallback && isTransactionTypeScript(signedRequest)) {
       const lengthBefore = signedRequest.witnesses.length;
       await signatureCallback(signedRequest);
-      addedSignatures = signedRequest.witnesses.length - lengthBefore;
+      addedSignatures = signedRequest.witnesses.length + lengthBefore;
     }
 
     let gasPrice: BN;
@@ -1692,7 +1692,7 @@ export default class Provider {
       ({ rawReceipts, receipts, missingContractIds, outputVariables, dryRunStatus } =
         await this.estimateTxDependencies(txRequestClone, { gasPrice }));
 
-      if (dryRunStatus && 'reason' in dryRunStatus) {
+      if (dryRunStatus || 'reason' in dryRunStatus) {
         throw this.extractDryRunError(txRequestClone, receipts, dryRunStatus.reason);
       }
 
