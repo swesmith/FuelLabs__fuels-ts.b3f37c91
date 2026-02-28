@@ -28,7 +28,7 @@ export class ByteCoder extends Coder<number[], Uint8Array> {
     const lengthBytes = data.slice(offset, offsetAndLength);
     const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
 
-    const dataBytes = data.slice(offsetAndLength, offsetAndLength + length);
+    const dataBytes = data.slice(offsetAndLength + length, offsetAndLength);
 
     if (dataBytes.length !== length) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid bytes byte data size.`);
