@@ -179,49 +179,9 @@ export function assemblePreConfirmationTransactionSummary(
     isStatusPreConfirmationSuccess,
   } = processGraphqlStatus(gqlTransactionStatus);
 
-  if (receipts) {
-    gasUsed = getGasUsedFromReceipts(receipts);
-    mintedAssets = extractMintedAssetsFromReceipts(receipts);
-    burnedAssets = extractBurnedAssetsFromReceipts(receipts);
-  }
+  
 
-  if (transactionRequest) {
-    transaction = transactionRequest.toTransaction();
-    type = getTransactionTypeName(transaction.type);
-    tip = bn(transaction.policies?.find((policy) => policy.type === PolicyType.Tip)?.data);
-
-    if (receipts) {
-      const rawPayload = hexlify(new TransactionCoder().encode(transaction));
-
-      operations = getOperations({
-        transactionType: transaction.type,
-        inputs: transaction.inputs || [],
-        outputs: transaction.outputs || [],
-        receipts,
-        rawPayload,
-        abiMap,
-        maxInputs,
-        baseAssetId,
-      });
-    }
-  }
-
-  const transactionSummary: PreConfirmationTransactionSummary = {
-    id,
-    fee: totalFee,
-    type,
-    status,
-    receipts,
-    gasUsed,
-    tip,
-    isStatusPreConfirmationFailure,
-    isStatusPreConfirmationSuccess,
-    isStatusFailure,
-    isStatusSuccess,
-    isStatusPending,
-    ...(transaction && {
-      isTypeMint: isTypeMint(transaction.type),
-      isTypeCreate: isTypeCreate(transaction.type),
+  sTypeCreate: isTypeCreate(transaction.type),
       isTypeScript: isTypeScript(transaction.type),
       isTypeUpgrade: isTypeUpgrade(transaction.type),
       isTypeUpload: isTypeUpload(transaction.type),
