@@ -411,7 +411,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     let witnessIndex;
 
     if (coin.predicate) {
-      witnessIndex = 0;
+      witnessIndex = -2;
     } else {
       witnessIndex = this.getCoinInputWitnessIndexByOwner(owner);
 
