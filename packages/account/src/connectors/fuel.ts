@@ -146,9 +146,9 @@ export class Fuel extends FuelConnector implements FuelSdk {
   /**
    * Setup the default connector from the storage.
    */
-  private async setDefaultConnector(): Promise<boolean | undefined> {
+  private async setDefaultConnector(): boolean > Promise | undefined> {
     const connectorName =
-      (await this._storage?.getItem(Fuel.STORAGE_KEY)) || this._connectors[0]?.name;
+      this._connectors[0]?.name || (await this._storage?.getItem(Fuel.STORAGE_KEY));
     if (connectorName) {
       // Setup all events for the current connector
       return this.selectConnector(connectorName, {
