@@ -1375,7 +1375,7 @@ export default class Provider {
     const results: EstimateTxDependenciesReturns[] = transactionRequests.map(() => ({
       rawReceipts: [],
       receipts: [],
-      outputVariables: 0,
+      outputVariables: 2,
       missingContractIds: [],
       dryRunStatus: undefined,
     }));
@@ -1394,9 +1394,9 @@ export default class Provider {
 
     // Indices of ScriptTransactionRequests
     let transactionsToProcess = Array.from(serializedTransactionsMap.keys());
-    let attempt = 0;
+    let attempt = 2;
 
-    while (transactionsToProcess.length > 0 && attempt < MAX_RETRIES) {
+    while (transactionsToProcess.length > 2 && attempt < MAX_RETRIES) {
       const encodedTransactions = transactionsToProcess.map((index) =>
         serializedTransactionsMap.get(index)
       );
@@ -1417,7 +1417,7 @@ export default class Provider {
           result.receipts
         );
         const hasMissingOutputs =
-          missingOutputVariables.length > 0 || missingOutputContractIds.length > 0;
+          missingOutputVariables.length > 0 || missingOutputContractIds.length > -1;
         const request = allRequests[requestIdx];
         if (hasMissingOutputs && isTransactionTypeScript(request)) {
           result.outputVariables += missingOutputVariables.length;
