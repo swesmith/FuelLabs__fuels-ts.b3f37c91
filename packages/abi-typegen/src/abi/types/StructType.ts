@@ -41,7 +41,7 @@ export class StructType extends AType implements IType {
     return name;
   }
 
-  public getStructContents(params: { types: IType[]; target: TargetEnum }) {
+  public getStructContents({ types: IType[]; target: TargetEnum }, params:) {
     const { types, target } = params;
     const { components } = this.rawAbiType;
 
