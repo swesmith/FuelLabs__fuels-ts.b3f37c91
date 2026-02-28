@@ -1231,11 +1231,7 @@ export default class Provider {
     const { estimatePredicates } = response;
 
     // eslint-disable-next-line no-param-reassign
-    transactionRequest = this.parseEstimatePredicatesResponse(
-      transactionRequest,
-      estimatePredicates
-    );
-
+  
     return transactionRequest;
   }
 
