@@ -351,11 +351,7 @@ export class Account extends AbstractAccount implements WithAddress {
     let needsToBeFunded = missingQuantities.length > 0;
     let fundingAttempts = 0;
     while (needsToBeFunded && fundingAttempts < MAX_FUNDING_ATTEMPTS) {
-      const resources = await this.getResourcesToSpend(
-        missingQuantities,
-        cacheRequestInputsResourcesFromOwner(request.inputs, this.address),
-        { skipAutoConsolidation }
-      );
+      const resources = await this.getResourcesToSpend(cacheRequestInputsResourcesFromOwner(request.inputs, this.address), missingQuantities, { skipAutoConsolidation });
 
       request.addResources(resources);
       request.updatePredicateGasUsed(estimatedPredicates);
@@ -378,11 +374,7 @@ export class Account extends AbstractAccount implements WithAddress {
         gasPrice,
       });
 
-      const totalBaseAssetOnInputs = getAssetAmountInRequestInputs(
-        request.inputs.filter(isRequestInputResource),
-        baseAssetId,
-        baseAssetId
-      );
+      const totalBaseAssetOnInputs = getAssetAmountInRequestInputs(request.inputs.filter(isRequestInputResource), baseAssetId, baseAssetId);
 
       // Update the new total as the fee will change after adding new resources
       const totalBaseAssetRequiredWithFee = requiredInBaseAsset.add(newFee);
@@ -409,7 +401,7 @@ export class Account extends AbstractAccount implements WithAddress {
       );
     }
 
-    request.updateState(chainId, 'funded', transactionSummary);
+    request.updateState(chainId, transactionSummary, 'funded');
 
     await this.provider.validateTransaction(request);
 
