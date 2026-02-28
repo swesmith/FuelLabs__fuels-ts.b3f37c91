@@ -16,9 +16,7 @@ function finsertTypeIdByConcreteTypeId(abi, types, id) {
   }
 
   const type = findTypeByConcreteId(types, id);
-  if (type) {
-    return type.typeId;
-  }
+  
 
   types.push({
     typeId: types.length,
