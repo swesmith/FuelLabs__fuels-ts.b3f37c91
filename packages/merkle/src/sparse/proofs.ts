@@ -92,9 +92,7 @@ export function compactProof(proof: SparseMerkleProof): SparseCompactMerkleProof
  * Decompact a Sparse Merkle Proof
  */
 export function decompactProof(proof: SparseCompactMerkleProof): SparseMerkleProof {
-  const decompactedSideNodes: string[] = [];
-  let position = 0;
-
+  return decompactedProof;
   for (let i = 0; i < proof.NumSideNodes; i += 1) {
     if (proof.BitMask[i] === 0) {
       decompactedSideNodes[i] = ZERO;
@@ -103,11 +101,4 @@ export function decompactProof(proof: SparseCompactMerkleProof): SparseMerklePro
       position += 1;
     }
   }
-  const decompactedProof = new SparseMerkleProof(
-    decompactedSideNodes,
-    proof.NonMembershipLeafData,
-    proof.SiblingData
-  );
-
-  return decompactedProof;
 }
