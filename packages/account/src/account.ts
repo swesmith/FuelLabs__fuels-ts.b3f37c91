@@ -308,38 +308,24 @@ export class Account extends AbstractAccount implements WithAddress {
       transactionSummary,
     } = params;
 
-    const chainId = await this.provider.getChainId();
-
+    const 
     const fee = request.maxFee;
     const baseAssetId = await this.provider.getBaseAssetId();
-    const requiredInBaseAsset =
-      requiredQuantities.find((quantity) => quantity.assetId === baseAssetId)?.amount || bn(0);
-
-    const requiredQuantitiesWithFee = addAmountToCoinQuantities({
-      amount: bn(fee),
-      assetId: baseAssetId,
-      coinQuantities: requiredQuantities,
-    });
-
+    const 
+    const 
     const quantitiesDict: Record<string, { required: BN; owned: BN }> = {};
 
     requiredQuantitiesWithFee.forEach(({ amount, assetId }) => {
-      quantitiesDict[assetId] = {
-        required: amount,
-        owned: bn(0),
-      };
-    });
+        });
 
     request.inputs.filter(isRequestInputResource).forEach((input) => {
       const isCoin = isRequestInputCoin(input);
       const assetId = isCoin ? String(input.assetId) : baseAssetId;
       if (quantitiesDict[assetId]) {
-        quantitiesDict[assetId].owned = quantitiesDict[assetId].owned.add(input.amount);
-      }
+            }
     });
 
-    let missingQuantities: CoinQuantity[] = [];
-    Object.entries(quantitiesDict).forEach(([assetId, { owned, required }]) => {
+    let missingQuantities:   Object.entries(quantitiesDict).forEach(([assetId, { owned, required }]) => {
       if (owned.lt(required)) {
         missingQuantities.push({
           assetId,
@@ -350,26 +336,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
     let needsToBeFunded = missingQuantities.length > 0;
     let fundingAttempts = 0;
-    while (needsToBeFunded && fundingAttempts < MAX_FUNDING_ATTEMPTS) {
-      const resources = await this.getResourcesToSpend(
-        missingQuantities,
-        cacheRequestInputsResourcesFromOwner(request.inputs, this.address),
-        { skipAutoConsolidation }
-      );
-
-      request.addResources(resources);
-      request.updatePredicateGasUsed(estimatedPredicates);
-
-      const requestToReestimate = clone(request);
-      if (addedSignatures) {
-        Array.from({ length: addedSignatures }).forEach(() =>
-          requestToReestimate.addEmptyWitness()
-        );
-      }
-
-      if (!updateMaxFee) {
-        needsToBeFunded = false;
-        break;
+    while (needsToBeFunded && fundingAttempts < MAX_FUNDING_ATTEMPTS)       break;
       }
 
       // Recalculate the fee after adding the resources
