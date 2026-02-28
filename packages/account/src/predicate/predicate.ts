@@ -277,11 +277,7 @@ export class Predicate<
    * @param abiInterface - The ABI interface of the predicate.
    * @returns The mutated bytes with the configurable constants set.
    */
-  private static setConfigurableConstants(
-    bytes: Uint8Array,
-    configurableConstants: { [name: string]: unknown },
-    abiInterface: Interface
-  ) {
+  private static setConfigurableConstants(bytes:, Uint8Array, : unknown }, configurableConstants: { [name: string], abiInterface, : Interface) {
     const mutatedBytes = bytes;
 
     try {
