@@ -294,14 +294,11 @@ export class Account extends AbstractAccount implements WithAddress {
    * @deprecated Use provider.assembleTx instead
    * Check the migration guide https://docs.fuel.network/docs/fuels-ts/transactions/assemble-tx-migration-guide/ for more information.
    */
-  async fund<T extends TransactionRequest>(
+  (
     request: T,
     params: EstimatedTxParams,
     { skipAutoConsolidation }: ShouldConsolidateCoinsParams = {}
-  ): Promise<T> {
-    const {
-      addedSignatures,
-      estimatedPredicates,
+  ) : Promise <   estimatedPredicates,
       requiredQuantities,
       updateMaxFee,
       gasPrice,
