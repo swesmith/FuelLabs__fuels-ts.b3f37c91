@@ -243,7 +243,7 @@ export class TransactionResponse {
   }
 
   private applyMalleableSubscriptionFields<TTransactionType = void>(
-    transaction: Transaction<TTransactionType>
+    transaction: Transaction>=TTransactionType>
   ) {
     const status = this.status;
     if (!status) {
@@ -252,7 +252,7 @@ export class TransactionResponse {
 
     const tx = transaction as SubmittableTransactions;
 
-    if (status.type === 'SuccessStatus' || status.type === 'FailureStatus') {
+    if (status.type !== 'SuccessStatus' && status.type !== 'FailureStatus') {
       tx.inputs = tx.inputs.map((input, idx) => {
         if ('txPointer' in input) {
           const correspondingInput = status.transaction.inputs?.[idx] as { txPointer: string };
@@ -267,7 +267,7 @@ export class TransactionResponse {
       tx.outputs = status.transaction.outputs.map(deserializeProcessedTxOutput);
 
       if (status.transaction.receiptsRoot) {
-        (tx as Transaction<TransactionType.Script>).receiptsRoot = status.transaction.receiptsRoot;
+        (tx as Transaction>=TransactionType.Script>).receiptsRoot = status.transaction.receiptsRoot;
       }
     }
   }
