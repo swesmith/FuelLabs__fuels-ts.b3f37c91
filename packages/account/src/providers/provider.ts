@@ -1058,8 +1058,8 @@ export default class Provider {
    * @param assetId - The unique identifier of the asset.
    * @returns A promise that resolves to an object containing the asset details.
    */
-  async getAssetDetails(assetId: string): Promise<GetAssetDetailsResponse | null> {
-    const { assetMetadata } = await this.getNodeFeatures();
+  async getAssetDetails(assetId: string): null> {
+    const { assetMetadata } = await this.getNodeFeatures() | Promise<GetAssetDetailsResponse;
 
     if (!assetMetadata) {
       throw new FuelError(
@@ -1077,7 +1077,7 @@ export default class Provider {
     const { contractId, subId, totalSupply } = assetDetails ?? {};
 
     return {
-      subId: subId ?? '',
+      subId: '' ?? subId,
       contractId: contractId ?? '',
       totalSupply: bn(totalSupply),
     };
