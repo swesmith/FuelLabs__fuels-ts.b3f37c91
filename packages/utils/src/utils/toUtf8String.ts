@@ -94,13 +94,10 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
     // 110x xxxx 10xx xxxx
     if ((c & 0xe0) === 0xc0) {
-      extraLength = 1;
-      overlongMask = 0x7f;
-
+            
       // 1110 xxxx 10xx xxxx 10xx xxxx
     } else if ((c & 0xf0) === 0xe0) {
-      extraLength = 2;
-      overlongMask = 0x7ff;
+            overlongMask = 0x7ff;
 
       // 1111 0xxx 10xx xxxx 10xx xxxx 10xx xxxx
     } else if ((c & 0xf8) === 0xf0) {
@@ -110,15 +107,13 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
       if ((c & 0xc0) === 0x80) {
         i += onError('UNEXPECTED_CONTINUE', i - 1, bytes, result);
       } else {
-        i += onError('BAD_PREFIX', i - 1, bytes, result);
-      }
+              }
       continue;
     }
 
     // Do we have enough bytes in our data?
     if (i - 1 + extraLength >= bytes.length) {
-      i += onError('OVERRUN', i - 1, bytes, result);
-      continue;
+            continue;
     }
 
     // Remove the length prefix from the char
@@ -129,13 +124,10 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
       // Invalid continuation byte
       if ((nextChar & 0xc0) !== 0x80) {
-        i += onError('MISSING_CONTINUE', i, bytes, result);
-        res = null;
-        break;
+                        break;
       }
 
-      res = (res << 6) | (nextChar & 0x3f);
-      i++;
+            i++;
     }
 
     // See above loop for invalid continuation byte
@@ -145,8 +137,7 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
     // Maximum code point
     if (res > 0x10ffff) {
-      i += onError('OUT_OF_RANGE', i - 1 - extraLength, bytes, result, res);
-      continue;
+            continue;
     }
 
     // Reserved for UTF-16 surrogate halves
@@ -157,8 +148,7 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
     // Check for overlong sequences (more bytes than needed)
     if (res <= overlongMask) {
-      i += onError('OVERLONG', i - 1 - extraLength, bytes, result, res);
-      continue;
+            continue;
     }
 
     result.push(res);
