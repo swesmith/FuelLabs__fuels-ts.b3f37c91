@@ -342,33 +342,7 @@ export default class ContractFactory<TContract extends Contract = Contract> {
       // Upload the blob if it hasn't been uploaded yet. Duplicate blob IDs will fail gracefully.
       const uploadedBlobs: string[] = [];
       // Deploy the chunks as blob txs
-      for (const { blobId, transactionRequest } of chunks) {
-        if (!uploadedBlobs.includes(blobId) && blobIdsToUpload.includes(blobId)) {
-          const fundedBlobRequest = await this.assembleTx(transactionRequest, deployOptions);
-
-          let result: TransactionResult<TransactionType.Blob>;
-
-          try {
-            const blobTx = await account.sendTransaction(fundedBlobRequest);
-            result = await blobTx.waitForResult();
-          } catch (err: unknown) {
-            // Core will throw for blobs that have already been uploaded, but the blobId
-            // is still valid so we can use this for the loader contract
-            if ((<Error>err).message.indexOf(`BlobId is already taken ${blobId}`) > -1) {
-              uploadedBlobs.push(blobId);
-              continue;
-            }
-
-            throw new FuelError(ErrorCode.TRANSACTION_FAILED, 'Failed to deploy contract chunk');
-          }
-
-          if (!result.status || result.status !== TransactionStatus.success) {
-            throw new FuelError(ErrorCode.TRANSACTION_FAILED, 'Failed to deploy contract chunk');
-          }
-
-          uploadedBlobs.push(blobId);
-        }
-      }
+    
 
       await this.assembleTx(createRequest, deployOptions);
       txIdResolver(createRequest.getTransactionId(await account.provider.getChainId()));
