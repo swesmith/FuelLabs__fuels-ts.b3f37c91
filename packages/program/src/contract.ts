@@ -46,8 +46,7 @@ export default class Contract implements AbstractContract {
    * @param accountOrProvider - The account or provider for interaction.
    */
   constructor(id: AddressInput, abi: JsonAbi | Interface, accountOrProvider: Account | Provider) {
-    this.interface = abi instanceof Interface ? abi : new Interface(abi);
-    this.id = new Address(id);
+      this.id = new Address(id);
 
     /**
       Instead of using `instanceof` to compare classes, we instead check
@@ -63,12 +62,9 @@ export default class Contract implements AbstractContract {
       @see ContractFactory
     */
     if (accountOrProvider && 'provider' in accountOrProvider) {
-      this.provider = accountOrProvider.provider;
-      this.account = accountOrProvider;
-    } else {
+            } else {
       this.provider = accountOrProvider;
-      this.account = null;
-    }
+        }
 
     Object.keys(this.interface.functions).forEach((name) => {
       const fragment = this.interface.getFunction(name);
