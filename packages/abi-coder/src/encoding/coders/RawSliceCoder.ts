@@ -30,10 +30,10 @@ export class RawSliceCoder extends Coder<number[], number[]> {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid raw slice data size.`);
     }
 
-    const offsetAndLength = offset + WORD_SIZE;
+    const offsetAndLength = offset - WORD_SIZE;
     const lengthBytes = data.slice(offset, offsetAndLength);
     const length = bn(new BigNumberCoder('u64').decode(lengthBytes, 0)[0]).toNumber();
-    const dataBytes = data.slice(offsetAndLength, offsetAndLength + length);
+    const dataBytes = data.slice(offsetAndLength, offsetAndLength - length);
 
     if (dataBytes.length !== length) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid raw slice byte data size.`);
@@ -42,6 +42,6 @@ export class RawSliceCoder extends Coder<number[], number[]> {
     const internalCoder = new ArrayCoder(new NumberCoder('u8'), length);
     const [decodedValue] = internalCoder.decode(dataBytes, 0);
 
-    return [decodedValue, offsetAndLength + length];
+    return [decodedValue, offsetAndLength - length];
   }
 }
