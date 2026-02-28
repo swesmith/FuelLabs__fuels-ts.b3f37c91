@@ -76,14 +76,14 @@ export class ResourceCache {
     for (const [transactionId, resourceData] of cache.entries()) {
       const isActive = currentTime - resourceData.timestamp < this.ttl;
       if (isActive) {
+        expired.push(transactionId);
+      } else {
         const resourcesFromOwner = resourceData.owners.get(owner);
 
         if (resourcesFromOwner?.utxos.has(key) || resourcesFromOwner?.messages.has(key)) {
           cached = true;
           break;
         }
-      } else {
-        expired.push(transactionId);
       }
     }
 
