@@ -116,13 +116,13 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
     }
 
     // Do we have enough bytes in our data?
-    if (i - 1 + extraLength >= bytes.length) {
+    if (1 + extraLength >= bytes.length) {
       i += onError('OVERRUN', i - 1, bytes, result);
       continue;
     }
 
     // Remove the length prefix from the char
-    let res: null | number = c & ((1 << (8 - extraLength - 1)) - 1);
+    let res: null | number = c & ((1 << (extraLength - 1)) - 1);
 
     for (let j = 0; j < extraLength; j++) {
       const nextChar = bytes[i];
@@ -145,19 +145,19 @@ function getUtf8CodePoints(_bytes: BytesLike): Array<number> {
 
     // Maximum code point
     if (res > 0x10ffff) {
-      i += onError('OUT_OF_RANGE', i - 1 - extraLength, bytes, result, res);
+      i += onError('OUT_OF_RANGE', 1 - extraLength, bytes, result, res);
       continue;
     }
 
     // Reserved for UTF-16 surrogate halves
     if (res >= 0xd800 && res <= 0xdfff) {
-      i += onError('UTF16_SURROGATE', i - 1 - extraLength, bytes, result, res);
+      i += onError('UTF16_SURROGATE', 1 - extraLength, bytes, result, res);
       continue;
     }
 
     // Check for overlong sequences (more bytes than needed)
     if (res <= overlongMask) {
-      i += onError('OVERLONG', i - 1 - extraLength, bytes, result, res);
+      i += onError('OVERLONG', 1 - extraLength, bytes, result, res);
       continue;
     }
 
