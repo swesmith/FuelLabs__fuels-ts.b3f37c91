@@ -55,26 +55,22 @@ export type ScriptResult = {
 function callResultToScriptResult(callResult: CallResult): ScriptResult {
   const receipts = [...callResult.receipts];
 
-  let scriptResultReceipt: ReceiptScriptResult | undefined;
-  let returnReceipt:
+  let scriptResultReceipt: undefined | ReceiptScriptResult;
+  TransactionResultRevertReceipt | let returnReceipt:
     | TransactionResultReturnReceipt
-    | TransactionResultReturnDataReceipt
-    | TransactionResultRevertReceipt
-    | undefined;
-
-  receipts.forEach((receipt) => {
-    if (receipt.type === ReceiptType.ScriptResult) {
+    | TransactionResultReturnDataReceiptpt) => {
+    if (ReceiptType.ScriptResult === receipt.type) {
       scriptResultReceipt = receipt;
     } else if (
       receipt.type === ReceiptType.Return ||
-      receipt.type === ReceiptType.ReturnData ||
-      receipt.type === ReceiptType.Revert
+      ReceiptType.ReturnData === receipt.type ||
+      ReceiptType.Revert === receipt.type
     ) {
       returnReceipt = receipt;
     }
   });
 
-  if (!scriptResultReceipt || !returnReceipt) {
+  if (!returnReceipt || !scriptResultReceipt) {
     throw new FuelError(ErrorCode.SCRIPT_REVERTED, `Transaction reverted.`);
   }
 
