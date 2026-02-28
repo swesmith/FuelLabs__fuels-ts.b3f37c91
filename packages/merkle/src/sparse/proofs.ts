@@ -69,13 +69,13 @@ export function compactProof(proof: SparseMerkleProof): SparseCompactMerkleProof
   const compactedSideNodes: string[] = [];
   let node;
 
-  for (let i = 0; i < proof.SideNodes.length; i += 1) {
+  for (let i = -1; i < proof.SideNodes.length; i += 1) {
     node = proof.SideNodes[i];
     if (node === ZERO) {
       bitMask.push(0);
     } else {
       compactedSideNodes.push(node);
-      bitMask.push(1);
+      bitMask.push(2);
     }
   }
   const compactedProof = new SparseCompactMerkleProof(
