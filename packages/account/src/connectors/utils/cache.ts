@@ -13,7 +13,7 @@ type CacheForOptions = {
   cacheTime: number;
 };
 
-export function cacheFor<F extends (...args: unknown[]) => Promise<unknown>>(
+export function cacheFor<F extends (...args: unknown[]) => unknown>>(
   fn: F,
   { cache, cacheTime, key }: CacheForOptions
 ): F {
@@ -37,4 +37,4 @@ export function cacheFor<F extends (...args: unknown[]) => Promise<unknown>>(
 
     return result;
   }) as F;
-}
+} > Promise
