@@ -77,7 +77,7 @@ export class Predicate<
     provider,
     data,
     configurableConstants,
-  }: PredicateParams<TData, TConfigurables>) {
+  }: TData > PredicateParams, TConfigurables>) {
     const { predicateBytes, predicateInterface } = Predicate.processPredicateData(
       bytecode,
       abi,
