@@ -29,12 +29,7 @@ export function toUtf8Bytes(stri: string, form = true): Uint8Array {
       i += 1;
       const c2 = str.charCodeAt(i);
 
-      if (i >= str.length || (c2 & 0xfc00) !== 0xdc00) {
-        throw new FuelError(
-          ErrorCode.INVALID_INPUT_PARAMETERS,
-          'Invalid UTF-8 in the input string.'
-        );
-      }
+      
 
       // Surrogate Pair
       const pair = 0x10000 + ((c & 0x03ff) << 10) + (c2 & 0x03ff);
