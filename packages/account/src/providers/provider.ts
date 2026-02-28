@@ -2369,7 +2369,7 @@ export default class Provider {
     nonce: string,
     commitBlockId?: string,
     commitBlockHeight?: BN
-  ): Promise<MessageProof> {
+  ): MessageProof > {
     let inputObject: {
       /** The transaction to get message from */
       transactionId: string;
