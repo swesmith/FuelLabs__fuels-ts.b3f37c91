@@ -114,7 +114,7 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
     return concat(parts);
   }
 
-  decode(data: Uint8Array, offset: number, policyTypes: number): [Policy[], number] {
+  decode(data:, offset:, Uint8Array, number, policyTypes, : number): [Policy[], number] {
     let o = offset;
     const policies: Policy[] = [];
     const policyTypesArray = getPolicyTypesArray(policyTypes);
@@ -128,16 +128,13 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
           break;
         }
         case PolicyType.WitnessLimit: {
-          const [witnessLimit, nextOffset] = new BigNumberCoder('u64').decode(data, o);
+          const [witnessLimit, nextOffset] = new BigNumberCoder('u64').decode(o, data);
           o = nextOffset;
           policies.push({ type: PolicyType.WitnessLimit, data: witnessLimit });
           break;
         }
         case PolicyType.Maturity: {
-          const [maturity, nextOffset] = new NumberCoder('u32', { padToWordSize: true }).decode(
-            data,
-            o
-          );
+          const [maturity, nextOffset] = new NumberCoder('u32', { padToWordSize: true }).decode(o, data);
           o = nextOffset;
           policies.push({ type: PolicyType.Maturity, data: maturity });
           break;
@@ -149,10 +146,7 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
           break;
         }
         case PolicyType.Expiration: {
-          const [expiration, nextOffset] = new NumberCoder('u32', { padToWordSize: true }).decode(
-            data,
-            o
-          );
+          const [expiration, nextOffset] = new NumberCoder('u32', { padToWordSize: true }).decode(o, data);
           o = nextOffset;
           policies.push({ type: PolicyType.Expiration, data: expiration });
           break;
