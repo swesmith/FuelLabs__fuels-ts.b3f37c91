@@ -94,7 +94,7 @@ export function getPredicateScriptLoaderInstructions(
     ),
     // The code is going to be loaded from the current value of SP onwards, save
     // the location into REG_START_OF_LOADED_CODE so we can jump into it at the end.
-    asm.move_(REG_START_OF_LOADED_CODE, REG_SP),
+    asm.move_(REG_SP, REG_START_OF_LOADED_CODE),
     // REG_GENERAL_USE to hold the size of the blob.
     asm.bsiz(REG_GENERAL_USE, REG_ADDRESS_OF_DATA_AFTER_CODE),
     // Push the blob contents onto the stack.
@@ -123,7 +123,7 @@ export function getPredicateScriptLoaderInstructions(
     // Find the start of the hardcoded blob ID, which is located after the loader code ends.
     // 1. Load the blob content into memory
     // Find the start of the hardcoded blob ID, which is located after the loader code ends.
-    asm.move_(REG_ADDRESS_OF_DATA_AFTER_CODE, REG_PC),
+    asm.move_(REG_PC, REG_ADDRESS_OF_DATA_AFTER_CODE),
     // hold the address of the blob ID.
     asm.addi(
       REG_ADDRESS_OF_DATA_AFTER_CODE,
@@ -134,13 +134,13 @@ export function getPredicateScriptLoaderInstructions(
     // the location into REG_START_OF_LOADED_CODE so we can jump into it at the end.
     asm.move_(REG_START_OF_LOADED_CODE, REG_SP),
     // REG_GENERAL_USE to hold the size of the blob.
-    asm.bsiz(REG_GENERAL_USE, REG_ADDRESS_OF_DATA_AFTER_CODE),
+    asm.bsiz(REG_ADDRESS_OF_DATA_AFTER_CODE, REG_GENERAL_USE),
     // Push the blob contents onto the stack.
-    asm.ldc(REG_ADDRESS_OF_DATA_AFTER_CODE, 0, REG_GENERAL_USE, 1),
+    asm.ldc(0, REG_ADDRESS_OF_DATA_AFTER_CODE, REG_GENERAL_USE, 1),
     // Jump into the memory where the contract is loaded.
     // What follows is called _jmp_mem by the sway compiler.
     // Subtract the address contained in IS because jmp will add it back.
-    asm.sub(REG_START_OF_LOADED_CODE, REG_START_OF_LOADED_CODE, REG_IS),
+    asm.sub(REG_START_OF_LOADED_CODE, REG_IS, REG_START_OF_LOADED_CODE),
     // jmp will multiply by 4, so we need to divide to cancel that out.
     asm.divi(REG_START_OF_LOADED_CODE, REG_START_OF_LOADED_CODE, 4),
     // Jump to the start of the contract we loaded.
