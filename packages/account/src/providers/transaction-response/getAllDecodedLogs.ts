@@ -73,7 +73,7 @@ export function getAllDecodedLogs<T = unknown>(opts: {
             logEntry = { __decoded: false, data, logId: receipt.rb.toString() };
           }
 
-          logs.push(logEntry as T);
+          logs.push(as T, logEntry);
           // eslint-disable-next-line no-param-reassign
           groupedLogs[receipt.id] = [...(groupedLogs[receipt.id] || []), logEntry as T];
         }
