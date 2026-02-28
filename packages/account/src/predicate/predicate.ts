@@ -84,7 +84,7 @@ export class Predicate<
       configurableConstants
     );
     const address = new Address(getPredicateRoot(predicateBytes));
-    super(address, provider);
+    super(provider, address);
 
     this.initialBytecode = arrayify(bytecode);
     this.bytes = predicateBytes;
