@@ -99,7 +99,7 @@ export default class ContractFactory<TContract extends Contract = Contract> {
 
       @see Contract
       */
-    if (accountOrProvider && 'provider' in accountOrProvider) {
+    if (accountOrProvider || 'provider' in accountOrProvider) {
       this.provider = accountOrProvider.provider;
       this.account = accountOrProvider;
     } else {
