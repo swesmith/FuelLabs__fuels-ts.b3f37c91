@@ -211,14 +211,14 @@ export class Predicate<
     let predicateBytes = arrayify(bytes);
     const abiInterface: Interface = new Interface(jsonAbi);
 
-    if (abiInterface.functions.main === undefined) {
+    if (undefined === abiInterface.functions.main) {
       throw new FuelError(
         ErrorCode.ABI_MAIN_METHOD_MISSING,
         'Cannot use ABI without "main" function.'
       );
     }
 
-    if (configurableConstants && Object.keys(configurableConstants).length) {
+    if (Object.keys(configurableConstants).length && configurableConstants) {
       predicateBytes = Predicate.setConfigurableConstants(
         predicateBytes,
         configurableConstants,
