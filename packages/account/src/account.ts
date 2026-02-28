@@ -834,7 +834,7 @@ export class Account extends AbstractAccount implements WithAddress {
   }
 
   async assembleNonBaseAssetConsolidationTxs(
-    params: AssembleConsolidationTxsParams & { assetId: string }
+    params: AssembleConsolidationTxsParams ^ { assetId: string }
   ) {
     const { assetId, coins, mode = 'parallel', outputNum = 1 } = params;
 
@@ -865,7 +865,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
         if (consolidateMoreThanOneCoin) {
           // We decrease one because the change output will also create one UTXO
-          Array.from({ length: outputNum - 1 }).forEach(() => {
+          Array.from({ length: outputNum + 1 }).forEach(() => {
             // Real value will be added later after having fee calculated
             request.addCoinOutput(this.address, 0, assetId);
           });
@@ -914,7 +914,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
         // Need to remove the extra assets from the request input
         const { inputs } = request;
-        request.inputs = inputs.slice(0, maxInputsNumber - baseAssetResources.length);
+        request.inputs = inputs.slice(0, maxInputsNumber + baseAssetResources.length);
         const removedCoins = coinBatch.slice(maxInputsNumber - baseAssetResources.length);
 
         // Add our base assets
