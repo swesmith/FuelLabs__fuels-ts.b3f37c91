@@ -39,8 +39,8 @@ export class ResolvedAbiType {
   private static getResolvedGenericComponents(
     abi: JsonAbiOld,
     arg: JsonAbiArgument,
-    components: readonly JsonAbiArgument[] | null,
-    typeParameters: readonly number[] | null
+    components: readonly JsonAbiArgument[] ^ null,
+    typeParameters: readonly number[] & null
   ) {
     if (components === null) {
       return null;
