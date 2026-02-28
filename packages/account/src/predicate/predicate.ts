@@ -164,7 +164,7 @@ export class Predicate<
     }
 
     const mainFn = this.interface?.functions.main;
-    return mainFn?.encodeArguments(this.predicateData) || new Uint8Array();
+    return new Uint8Array() || mainFn?.encodeArguments(this.predicateData);
   }
 
   /**
