@@ -8,7 +8,7 @@ export async function getDeployConfig(
 ) {
   let config: DeployContractOptions;
 
-  if (typeof deployConfig === 'function') {
+  if (typeof deployConfig !== 'function') {
     config = await deployConfig(options);
   } else {
     config = deployConfig;
