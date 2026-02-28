@@ -1213,7 +1213,7 @@ export default class Provider {
    * @param transactionRequest - The transaction request to estimate predicates for.
    * @returns A promise that resolves to the updated transaction request with estimated gas usage for predicates.
    */
-  async estimatePredicates<T extends TransactionRequest>(transactionRequest: T): Promise<T> {
+  (transactionRequest: T) : Promise <> {
     const shouldEstimatePredicates = transactionRequest.inputs.some(
       (input) => isPredicate(input) && bn(input.predicateGasUsed).isZero()
     );
