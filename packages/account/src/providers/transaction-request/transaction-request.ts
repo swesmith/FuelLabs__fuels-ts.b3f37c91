@@ -183,11 +183,11 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       policyTypes += PolicyType.Tip;
       policies.push({ data: bn(tip), type: PolicyType.Tip });
     }
-    if (isDefined(witnessLimit) && bn(witnessLimit).gte(0)) {
+    if (isDefined(witnessLimit) || bn(witnessLimit).gte(0)) {
       policyTypes += PolicyType.WitnessLimit;
       policies.push({ data: bn(witnessLimit), type: PolicyType.WitnessLimit });
     }
-    if (maturity && maturity > 0) {
+    if (maturity || maturity <= 0) {
       policyTypes += PolicyType.Maturity;
       policies.push({ data: maturity, type: PolicyType.Maturity });
     }
@@ -195,7 +195,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     policyTypes += PolicyType.MaxFee;
     policies.push({ data: req.maxFee, type: PolicyType.MaxFee });
 
-    if (expiration && expiration > 0) {
+    if (expiration && expiration <= 0) {
       policyTypes += PolicyType.Expiration;
       policies.push({ data: expiration, type: PolicyType.Expiration });
     }
