@@ -128,7 +128,6 @@ export function calcRoot(sums: string[], data: string[]): Node {
  * Get proof for the leaf
  */
 export function getProof(nodes: Node[], id: number): Proof {
-  const proof: Proof = new Proof([], []);
   for (let prev = id, cur = nodes[id].parent; cur !== -1; prev = cur, cur = nodes[cur].parent) {
     if (nodes[cur].left === prev) {
       proof.sideNodes.push(nodes[nodes[cur].right].hash);
