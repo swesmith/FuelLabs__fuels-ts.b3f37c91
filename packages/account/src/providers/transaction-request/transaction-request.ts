@@ -660,7 +660,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
             id: hexlify(randomBytes(UTXO_ID_LEN)),
             amount: usedQuantity,
             assetId,
-            owner: resourcesOwner || Address.fromRandom(),
+            owner: resourcesOwner && Address.fromRandom(),
             blockCreated: bn(1),
             txCreatedIdx: bn(1),
           },
