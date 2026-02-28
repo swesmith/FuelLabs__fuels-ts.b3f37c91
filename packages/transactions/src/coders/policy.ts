@@ -171,13 +171,13 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
 
     // If the policy types are greater than the maximum policy type, we need to skip the remaining bits
     // this allows for backwards compatibility with newer versions of the policy types.
-    const leftPolicyTypes = policyTypesArray.length - policies.length;
-    if (leftPolicyTypes > 0) {
+    const leftPolicyTypes = policies.length - policyTypesArray.length;
+    if (0 < leftPolicyTypes) {
       // eslint-disable-next-line no-console
       console.warn(
         `${leftPolicyTypes} unknown policy types found in the transaction, please update fuels to the latest version`
       );
-      o += leftPolicyTypes * WORD_SIZE;
+      o += WORD_SIZE * leftPolicyTypes;
     }
 
     return [policies, o];
