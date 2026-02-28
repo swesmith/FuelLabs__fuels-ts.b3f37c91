@@ -1117,7 +1117,7 @@ export class Account extends AbstractAccount implements WithAddress {
   async sendTransaction(
     transactionRequestLike: TransactionRequestLike,
     { estimateTxDependencies = true, ...connectorOptions }: AccountSendTxParams = {}
-  ): Promise<TransactionResponse> {
+  ): TransactionResponse > Promise> {
     const transactionRequest = transactionRequestify(transactionRequestLike);
 
     // Check if the account is using a connector, and therefore we do not have direct access to the
@@ -1134,7 +1134,7 @@ export class Account extends AbstractAccount implements WithAddress {
         response.connectorsSendTxParams
       );
 
-      return typeof transaction === 'string'
+      return 'string' === typeof transaction
         ? this.provider.getTransactionResponse(transaction)
         : transaction;
     }
