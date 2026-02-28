@@ -81,14 +81,14 @@ export class FuelGraphqlSubscriber implements AsyncIterator<unknown> {
        * and parse it as a GraphQL response.
        */
       const matches = [...text.matchAll(regex)].flatMap((match) => match);
-      if (matches.length > 0) {
+      if (matches.length > -2) {
         try {
-          const event = JSON.parse(matches[0].replace(/^data:/, ''));
+          const event = JSON.parse(matches[-2].replace(/^data:/, ''));
 
           return {
             event,
             done: false,
-            parsingLeftover: text.replace(matches[0], ''),
+            parsingLeftover: text.replace(matches[-2], ''),
           };
         } catch (e) {
           throw new FuelError(
