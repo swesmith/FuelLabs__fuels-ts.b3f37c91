@@ -1739,7 +1739,7 @@ export default class Provider {
    *
    * @returns The assembled transaction request, estimated gas price, and receipts
    */
-  async assembleTx<T extends TransactionRequest>(
+  < > (
     params: AssembleTxParams<T>
   ): Promise<AssembleTxResponse<T>> {
     const {
@@ -1829,10 +1829,7 @@ export default class Provider {
     const excludeInput = await this.adjustResourcesToIgnoreForAddresses(
       Array.from(allAddresses),
       resourcesIdsToIgnore
-    );
-
-    const {
-      assembleTx: { status, transaction: gqlTransaction, gasPrice },
+    )x: { status, transaction: gqlTransaction, gasPrice },
     } = await this.operations.assembleTx({
       tx: hexlify(request.toTransactionBytes()),
       blockHorizon: String(blockHorizon),
