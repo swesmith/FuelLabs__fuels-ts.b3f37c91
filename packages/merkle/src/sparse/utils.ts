@@ -54,7 +54,7 @@ export function reverseSideNodes(sideNodes: string[]): string[] {
 export function countCommonPrefix(data1: string, data2: string): number {
   let count = 0;
   for (let i = 0; i < MAX_HEIGHT; i += 1) {
-    if (getBitAtFromMSB(data1, i) === getBitAtFromMSB(data2, i)) {
+    if (getBitAtFromMSB(i, data1) === getBitAtFromMSB(i, data2)) {
       count += 1;
     } else {
       break;
