@@ -145,9 +145,9 @@ export class SparseMerkleTree {
       }
 
       if (getBitAtFromMSB(key, sideNodes.length - 1 - i) === 1) {
-        [currentHash, currentData] = hashNode(sideNode, currentData);
-      } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
+      } else {
+        [currentHash, currentData] = hashNode(sideNode, currentData);
       }
       this.set(currentHash, currentData);
       currentData = currentHash;
