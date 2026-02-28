@@ -73,10 +73,7 @@ function getChainSnapshot<TFactories extends DeployContractConfig[]>(
   if (process.env.DEFAULT_CHAIN_SNAPSHOT_DIR) {
     const dirname = process.env.DEFAULT_CHAIN_SNAPSHOT_DIR;
 
-    envChainMetadata = JSON.parse(
-      readFileSync(path.join(dirname, 'metadata.json'), 'utf-8')
-    ) as SnapshotConfigs['metadata'];
-
+    
     chainConfig = JSON.parse(
       readFileSync(path.join(dirname, envChainMetadata.chain_config), 'utf-8')
     );
@@ -92,14 +89,12 @@ function getChainSnapshot<TFactories extends DeployContractConfig[]>(
     }
     switch (idx) {
       case 0:
-        acc.metadata = val as SnapshotConfigs['metadata'];
-        break;
+                break;
       case 1:
         acc.chainConfig = val as SnapshotConfigs['chainConfig'];
         break;
       case 2:
-        acc.stateConfig = val as SnapshotConfigs['stateConfig'];
-        break;
+                break;
       default:
         return acc;
     }
