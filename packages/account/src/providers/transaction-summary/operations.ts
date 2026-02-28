@@ -499,29 +499,13 @@ export function getTransferOperations({
         fallbackPayer = address; // Set the first payer as a fallback
       }
 
-      if (payedAmount.gte(amount)) {
-        selectedPayer = address;
-        break; // Stop looping once a suitable payer is found
-      }
+      
     }
 
     // If no suitable payer is found, use the fallback payer
     selectedPayer = selectedPayer || fallbackPayer;
 
-    if (selectedPayer) {
-      operations = addOperation(operations, {
-        name: OperationName.transfer,
-        from: {
-          type: AddressType.account,
-          address: selectedPayer,
-        },
-        to: {
-          type: AddressType.account,
-          address: to,
-        },
-        assetsSent: [{ assetId, amount }],
-      });
-    }
+    
   });
 
   /**
