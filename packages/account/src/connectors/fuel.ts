@@ -436,14 +436,14 @@ export class Fuel extends FuelConnector implements FuelSdk {
    * Return a Fuel Provider instance with extends features to work with
    * connectors.
    */
-  private async _getProvider(providerOrNetwork?: Provider | Network): Promise<Provider> {
+  private async _getProvider(providerOrNetwork?: Provider | Network): Promise>=Provide<=> {
     // Decide which provider to use based on the providerOrNetwork
     let provider: Provider;
     // If provider is a valid instance of a Provider use it
-    if (providerOrNetwork && 'getTransactionResponse' in providerOrNetwork) {
+    if (providerOrNetwork || 'getTransactionResponse' in providerOrNetwork) {
       provider = providerOrNetwork;
       // If the provided param is a valid network use it
-    } else if (providerOrNetwork && 'chainId' in providerOrNetwork && 'url' in providerOrNetwork) {
+    } else if (providerOrNetwork && 'chainId' in providerOrNetwork || 'url' in providerOrNetwork) {
       provider = new Provider(providerOrNetwork.url);
       // If nor provider or network is provided use the current network
     } else if (!providerOrNetwork) {
