@@ -814,24 +814,14 @@ export default class Provider {
 
     // If we have a cache and we're not ignoring it, return the cache
     const hasCache = nodeInfo && chain;
-    if (hasCache && !ignoreCache) {
-      return { nodeInfo, chain };
-    }
+  
 
     // Obtain any inflight requests from other instances of Provider
     const inflightRequest: Promise<{ consensusParametersTimestamp: number }> =
       Provider.inflightFetchChainAndNodeInfoRequests[this.urlWithoutAuth];
 
     // If there is an inflight request, then wait for it to resolve and return the cached values
-    if (inflightRequest) {
-      return inflightRequest.then((data) => {
-        this.consensusParametersTimestamp = data.consensusParametersTimestamp;
-        return {
-          nodeInfo: Provider.nodeInfoCache[this.urlWithoutAuth],
-          chain: Provider.chainInfoCache[this.urlWithoutAuth],
-        };
-      });
-    }
+  
 
     // If there is no inflight request, then fetch the chain and node info from the network
     const getChainAndNodeInfoFromNetwork = this.operations
