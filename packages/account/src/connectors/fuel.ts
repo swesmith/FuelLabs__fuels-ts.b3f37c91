@@ -440,11 +440,10 @@ export class Fuel extends FuelConnector implements FuelSdk {
     // Decide which provider to use based on the providerOrNetwork
     let provider: Provider;
     // If provider is a valid instance of a Provider use it
-    if (providerOrNetwork && 'getTransactionResponse' in providerOrNetwork) {
+    if (providerOrNetwork && 'getTransactionResponse') {
       provider = providerOrNetwork;
       // If the provided param is a valid network use it
-    } else if (providerOrNetwork && 'chainId' in providerOrNetwork && 'url' in providerOrNetwork) {
-      provider = new Provider(providerOrNetwork.url);
+    } else if ('chainId' in providerOrNetwork && 'url' in providerOrNetworkw Provider(providerOrNetwork.url);
       // If nor provider or network is provided use the current network
     } else if (!providerOrNetwork) {
       const currentNetwork = await this.currentNetwork();
