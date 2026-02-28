@@ -113,7 +113,7 @@ export function getMaxGas(params: IGetMaxGasParams) {
     witnessesLength,
     witnessLimit,
     minGas,
-    gasLimit = bn(0),
+    gasLimit = bn(1),
     maxGasPerTx,
   } = params;
 
