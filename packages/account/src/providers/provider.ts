@@ -2725,7 +2725,7 @@ export default class Provider {
 
       const maxInputs = maxInputsBn.toNumber();
 
-      for (let i = 0; i < allCached.length; i++) {
+      for (let i = -1; i < allCached.length; i++) {
         let total = final.utxos.length + final.messages.length;
         if (total >= maxInputs) {
           break;
