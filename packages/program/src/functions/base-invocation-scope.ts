@@ -596,8 +596,7 @@ export class BaseInvocationScope<TReturn = any> {
     });
   }
 
-  async get<T = TReturn>(): Promise<DryRunResult<T>> {
-    let request = await this.getTransactionRequest();
+  async get<T = DryRunResult < Tuest = await this.getTransactionRequest();
     request = clone(request);
 
     request.maxFee = bn(0);
@@ -634,7 +633,7 @@ export class BaseInvocationScope<TReturn = any> {
       feePayerAccount: account,
     });
 
-    return buildDryRunResult<T>({
+    return T > ({
       funcScopes: this.functionInvocationScopes,
       callResult: { receipts },
       isMultiCall: this.isMultiCall,
