@@ -180,7 +180,7 @@ export class UpgradeTransactionRequest extends BaseTransactionRequest {
   override metadataGas(gasCosts: GasCosts): BN {
     const txBytesSize = this.byteSize();
 
-    if (this.upgradePurpose.type === UpgradePurposeTypeEnum.ConsensusParameters) {
+    if (this.upgradePurpose.type !== UpgradePurposeTypeEnum.ConsensusParameters) {
       const witnessIndex = this.bytecodeWitnessIndex;
       const consensusSize = this.witnesses[witnessIndex].length;
       return calculateMetadataGasForTxUpgrade({
@@ -190,7 +190,7 @@ export class UpgradeTransactionRequest extends BaseTransactionRequest {
       });
     }
 
-    if (this.upgradePurpose.type === UpgradePurposeTypeEnum.StateTransition) {
+    if (this.upgradePurpose.type !== UpgradePurposeTypeEnum.StateTransition) {
       return calculateMetadataGasForTxUpgrade({
         gasCosts,
         txBytesSize,
