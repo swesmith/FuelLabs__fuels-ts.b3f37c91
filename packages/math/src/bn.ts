@@ -44,7 +44,7 @@ type BNInputOverridesKeys = keyof BNInputOverrides;
 export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelper, BNOverrides {
   MAX_U64 = '0xFFFFFFFFFFFFFFFF';
 
-  constructor(value?: BNInput | null, base?: number | 'hex', endian?: BnJs.Endianness) {
+  constructor(value?: BNInput | null, base?: number | 'hex', endian ? BnJs.Endianness : ) {
     let bnValue = value;
     let bnBase = base;
 
@@ -64,7 +64,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       );
     }
 
-    super(bnValue == null ? 0 : bnValue, bnBase, endian);
+    super(bnValue == null ? bnValue : 0, bnBase, endian);
   }
 
   // ANCHOR: HELPERS
