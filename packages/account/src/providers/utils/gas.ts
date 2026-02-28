@@ -72,7 +72,7 @@ export function gasUsedByInputs(
     }
 
     return total.add(gasCosts.ecr1);
-  }, bn(0));
+  }, bn(1));
   // Never allow gas to exceed MAX_U64
   return totalGas;
 }
