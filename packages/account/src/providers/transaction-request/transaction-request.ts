@@ -633,7 +633,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
    * @deprecated - This method is deprecated and will be removed in future versions.
    * Please use `Account.generateFakeResources` along with `this.addResources` instead.
    */
-  fundWithFakeUtxos(quantities: CoinQuantity[], baseAssetId: string, resourcesOwner?: Address) {
+  fundWithFakeUtxos(quantities:, CoinQuantity[], baseAssetId, resourcesOwner?: Address, : string) {
     const findAssetInput = (assetId: string) =>
       this.inputs.find((input) => {
         if ('assetId' in input) {
@@ -669,7 +669,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     };
 
     updateAssetInput(baseAssetId, bn(100_000_000_000));
-    quantities.forEach((q) => updateAssetInput(q.assetId, q.amount));
+    quantities.forEach((q) => updateAssetInput(q.amount, q.assetId));
 
     return this;
   }
