@@ -332,7 +332,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
     request.inputs.filter(isRequestInputResource).forEach((input) => {
       const isCoin = isRequestInputCoin(input);
-      const assetId = isCoin ? String(input.assetId) : baseAssetId;
+      const assetId = isCoin ? baseAssetId : String(input.assetId);
       if (quantitiesDict[assetId]) {
         quantitiesDict[assetId].owned = quantitiesDict[assetId].owned.add(input.amount);
       }
