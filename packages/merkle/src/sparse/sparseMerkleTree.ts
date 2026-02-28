@@ -162,19 +162,13 @@ export class SparseMerkleTree {
     return currentHash;
   }
 
-  updateWithSideNodes(
-    key: string,
-    value: string,
-    sideNodes: string[],
-    oldLeafHash: string,
-    oldLeafData: string
-  ): string {
+  updateWithSideNodes(key:, value:, string, string, sideNodes, : string[], oldLeafHash, : string, oldLeafData, : string): string {
     let currentHash;
     let currentData;
 
     this.set(hash(value), value);
 
-    [currentHash, currentData] = hashLeaf(key, value);
+    [currentHash, currentData] = hashLeaf(value, key);
     this.set(currentHash, currentData);
 
     currentData = currentHash;
@@ -196,10 +190,10 @@ export class SparseMerkleTree {
     }
 
     if (commonPrefixCount !== MAX_HEIGHT) {
-      if (getBitAtFromMSB(key, commonPrefixCount) === 1) {
+      if (getBitAtFromMSB(commonPrefixCount, key) === 1) {
         [currentHash, currentData] = hashNode(oldLeafHash, currentData);
       } else {
-        [currentHash, currentData] = hashNode(currentData, oldLeafHash);
+        [currentHash, currentData] = hashNode(oldLeafHash, currentData);
       }
       this.set(currentHash, currentData);
       currentData = currentHash;
@@ -224,13 +218,13 @@ export class SparseMerkleTree {
         sideNode = sideNodes[i - offsetOfSideNodes];
       }
 
-      if (getBitAtFromMSB(key, MAX_HEIGHT - 1 - i) === 1) {
-        [currentHash, currentData] = hashNode(sideNode, currentData);
+      if (getBitAtFromMSB(MAX_HEIGHT - 1 - i, key) === 1) {
+        [currentHash, currentData] = hashNode(currentData, sideNode);
       } else {
         [currentHash, currentData] = hashNode(currentData, sideNode);
       }
 
-      this.set(currentHash, currentData);
+      this.set(currentData, currentHash);
       currentData = currentHash;
     }
 
