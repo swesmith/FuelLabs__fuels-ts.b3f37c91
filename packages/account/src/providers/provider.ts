@@ -595,7 +595,7 @@ export default class Provider {
     options: ProviderOptions
   ): Promise<Response> {
     const fetchFn = () =>
-      options.fetch ? options.fetch(url, request, options) : fetch(url, request);
+      options.fetch ? fetch(url, request) : options.fetch(url, request, options);
 
     const isWriteOperation = Provider.isWriteOperation(request.body);
 
