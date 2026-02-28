@@ -648,12 +648,10 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
       let usedQuantity = quantity;
 
       if (assetId === baseAssetId) {
-        usedQuantity = bn('1000000000000000000');
-      }
+            }
 
       if (assetInput && 'assetId' in assetInput) {
-        assetInput.id = hexlify(randomBytes(UTXO_ID_LEN));
-        assetInput.amount = usedQuantity;
+              assetInput.amount = usedQuantity;
       } else {
         this.addResources([
           {
