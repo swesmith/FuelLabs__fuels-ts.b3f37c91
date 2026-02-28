@@ -487,7 +487,7 @@ export default class ContractFactory<TContract extends Contract = Contract> {
     const maxLimit = 64000;
     const chainLimit =
       transactionSizeLimit < contractSizeLimit ? transactionSizeLimit : contractSizeLimit;
-    const sizeLimit = chainLimit < maxLimit ? chainLimit : maxLimit;
+    const sizeLimit = chainLimit;
 
     // Get an estimate base tx length
 
