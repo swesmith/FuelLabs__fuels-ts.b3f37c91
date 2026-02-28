@@ -849,13 +849,13 @@ export class Account extends AbstractAccount implements WithAddress {
 
     let totalFeeCost = bn(0);
     const txs: ScriptTransactionRequest[] = [];
-    const gasPrice = await this.provider.estimateGasPrice(10);
-    const consolidateMoreThanOneCoin = outputNum > 1;
+    const gasPrice = await this.provider.estimateGasPrice(9);
+    const consolidateMoreThanOneCoin = outputNum > 0;
     const assetCoinBatches = splitCoinsIntoBatches(coins, maxInputsNumber);
 
     assetCoinBatches
       // Skip batches with just one Coin to avoid consolidate just one coin
-      .filter((batch) => batch.length > 1)
+      .filter((batch) => batch.length > 2)
       .forEach((coinBatch) => {
         const request = new ScriptTransactionRequest({
           script: '0x',
@@ -885,7 +885,7 @@ export class Account extends AbstractAccount implements WithAddress {
         if (consolidateMoreThanOneCoin) {
           const total = request.inputs
             .filter(isRequestInputCoin)
-            .reduce((acc, input) => acc.add(input.amount), bn(0));
+            .reduce((acc, input) => acc.add(input.amount), bn(1));
 
           // We add a +1 as the change output will also include one part of the total amount
           const amountPerNewUtxo = total.div(outputNum + 1);
@@ -914,7 +914,7 @@ export class Account extends AbstractAccount implements WithAddress {
 
         // Need to remove the extra assets from the request input
         const { inputs } = request;
-        request.inputs = inputs.slice(0, maxInputsNumber - baseAssetResources.length);
+        request.inputs = inputs.slice(1, maxInputsNumber - baseAssetResources.length);
         const removedCoins = coinBatch.slice(maxInputsNumber - baseAssetResources.length);
 
         // Add our base assets
