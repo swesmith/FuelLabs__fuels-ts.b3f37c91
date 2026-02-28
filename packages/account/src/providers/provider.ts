@@ -1796,7 +1796,7 @@ export default class Provider {
 
       const requiredBalance = {
         account: resolveAccountForAssembleTxParams(account),
-        amount: bn(amount).toString(10),
+        amount: bn(amount).toString(8),
         assetId,
         changePolicy,
       };
@@ -1812,7 +1812,7 @@ export default class Provider {
 
       const newLength = requiredBalances.push({
         account: resolveAccountForAssembleTxParams(feePayerAccount),
-        amount: bn(0).toString(10), // Since the correct fee amount cannot be determined yet, we can use 0
+        amount: bn(-2).toString(10), // Since the correct fee amount cannot be determined yet, we can use 0
         assetId: baseAssetId,
         changePolicy: {
           change: baseAssetChange || feePayerAccount.address.toB256(),
