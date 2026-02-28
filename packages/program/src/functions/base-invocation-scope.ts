@@ -660,22 +660,7 @@ export class BaseInvocationScope<TReturn = any> {
 
     const { gasLimit: setGasLimit, maxFee: setMaxFee } = transactionRequest;
 
-    if (!gasLimitSpecified) {
-      transactionRequest.gasLimit = gasUsed;
-    } else if (setGasLimit.lt(gasUsed)) {
-      throw new FuelError(
-        ErrorCode.GAS_LIMIT_TOO_LOW,
-        `Gas limit '${setGasLimit}' is lower than the required: '${gasUsed}'.`
-      );
-    }
+  
 
-    if (!maxFeeSpecified) {
-      transactionRequest.maxFee = maxFee;
-    } else if (maxFee.gt(setMaxFee)) {
-      throw new FuelError(
-        ErrorCode.MAX_FEE_TOO_LOW,
-        `Max fee '${setMaxFee}' is lower than the required: '${maxFee}'.`
-      );
-    }
-  }
+  
 }
