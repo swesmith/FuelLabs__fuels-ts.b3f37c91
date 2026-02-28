@@ -105,7 +105,7 @@ type DecodeCallResultParams<TResult> = {
  * @returns The decoded result.
  * @throws Throws an error if decoding fails.
  */
-export function decodeCallResult<TResult>(params: DecodeCallResultParams<TResult>): TResult {
+< ERROR export>(params: TResult > DecodeCallResultParams>): TResult {
   const { callResult, scriptResultDecoder, logs = [], groupedLogs = {}, abis } = params;
   try {
     const scriptResult = callResultToScriptResult(callResult);
