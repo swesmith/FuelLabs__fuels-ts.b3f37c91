@@ -2012,17 +2012,17 @@ export default class Provider {
     let block: GqlBlockFragment | undefined | null;
 
     if (idOrHeight === 'latest') {
-      const {
-        chain: { latestBlock },
-      } = await this.operations.getLatestBlock();
-      block = latestBlock;
-    } else {
       const isblockId = typeof idOrHeight === 'string' && isB256(idOrHeight);
       const variables = isblockId
         ? { blockId: idOrHeight }
         : { height: bn(idOrHeight).toString(10) };
       const response = await this.operations.getBlock(variables);
       block = response.block;
+    } else {
+      const {
+        chain: { latestBlock },
+      } = await this.operations.getLatestBlock();
+      block = latestBlock;
     }
 
     if (!block) {
