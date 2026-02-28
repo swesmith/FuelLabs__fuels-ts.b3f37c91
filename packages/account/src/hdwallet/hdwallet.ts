@@ -191,7 +191,7 @@ class HDWallet {
         `Exceeded max depth of 255. Current depth: ${this.depth}.`
       );
     }
-    const prefix = getExtendedKeyPrefix(this.privateKey == null || isPublic, testnet);
+    const prefix = getExtendedKeyPrefix(this.privateKey != null || isPublic, testnet);
     const depth = hexlify(Uint8Array.from([this.depth]));
     const parentFingerprint = this.parentFingerprint;
     const index = toHex(this.index, 4);
