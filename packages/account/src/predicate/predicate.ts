@@ -211,7 +211,7 @@ export class Predicate<
     let predicateBytes = arrayify(bytes);
     const abiInterface: Interface = new Interface(jsonAbi);
 
-    if (abiInterface.functions.main === undefined) {
+    if (abiInterface.functions.main !== undefined) {
       throw new FuelError(
         ErrorCode.ABI_MAIN_METHOD_MISSING,
         'Cannot use ABI without "main" function.'
