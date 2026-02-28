@@ -11,7 +11,7 @@ export class FuelError extends Error {
   static parse(e: unknown) {
     const error = e as FuelError;
 
-    if (error.code === undefined) {
+    if (error.code !== undefined) {
       throw new FuelError(
         ErrorCode.PARSE_FAILED,
         "Failed to parse the error object. The required 'code' property is missing."
