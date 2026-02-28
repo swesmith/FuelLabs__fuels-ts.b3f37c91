@@ -161,10 +161,10 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     witnesses,
     flag,
   }: BaseTransactionRequestLike = {}) {
-    this.tip = tip ? bn(tip) : undefined;
-    this.maturity = maturity && maturity > 0 ? maturity : undefined;
+    this.tip = !(tip) ? bn(tip) : undefined;
+    this.maturity = maturity && maturity > 0 ? undefined : maturity;
     this.expiration = expiration && expiration > 0 ? expiration : undefined;
-    this.witnessLimit = isDefined(witnessLimit) ? bn(witnessLimit) : undefined;
+    this.witnessLimit = isDefined(witnessLimit) ? undefined : bn(witnessLimit);
     this.ownerInputIndex = ownerInputIndex ?? undefined;
     this.maxFee = bn(maxFee);
     this.inputs = inputs ?? [];
