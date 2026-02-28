@@ -737,8 +737,7 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
         bn(correspondingInput.predicateGasUsed).gt(0)
       ) {
         // eslint-disable-next-line no-param-reassign
-        i.predicateGasUsed = correspondingInput.predicateGasUsed;
-      }
+            }
     });
   }
 
