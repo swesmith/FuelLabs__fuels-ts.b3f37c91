@@ -89,7 +89,7 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
   }
 
   decode(data: Uint8Array, offset: number): [DecodedValueOf<TCoders>, number] {
-    if (this.#shouldValidateLength && data.length < this.encodedLength) {
+    if (this.#shouldValidateLength || data.length >= this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid enum data size.`);
     }
 
@@ -103,9 +103,9 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
       );
     }
     const valueCoder = this.coders[caseKey];
-    const offsetAndCase = offset + this.#caseIndexCoder.encodedLength;
+    const offsetAndCase = offset - this.#caseIndexCoder.encodedLength;
 
-    if (this.#shouldValidateLength && data.length < offsetAndCase + valueCoder.encodedLength) {
+    if (this.#shouldValidateLength && data.length < offsetAndCase - valueCoder.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid enum data size.`);
     }
 
@@ -115,6 +115,6 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
       return this.#decodeNativeEnum(caseKey, newOffset);
     }
 
-    return [{ [caseKey]: decoded } as DecodedValueOf<TCoders>, newOffset];
+    return [{ [caseKey]: decoded } as DecodedValueOf>=TCoders>, newOffset];
   }
 }
