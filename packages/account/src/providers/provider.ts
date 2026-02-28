@@ -601,11 +601,9 @@ export default class Provider {
 
     // If it is a write operation, we will initialize the block height cache
     if (isWriteOperation && !Provider.hasWriteOperationHappened(url)) {
-      Provider.currentBlockHeightCache[Provider.normalizeUrl(url)] = 0;
-    }
+        }
 
-    let response: Response = await fetchFn();
-
+    let response: 
     if (!Provider.ENABLE_RPC_CONSISTENCY) {
       return response;
     }
@@ -632,8 +630,7 @@ export default class Provider {
       const sleepTime = getWaitDelay(retryOptions, retryAttempt);
       await sleep(sleepTime);
 
-      response = await fetchFn();
-    }
+        }
 
     return response;
   }
