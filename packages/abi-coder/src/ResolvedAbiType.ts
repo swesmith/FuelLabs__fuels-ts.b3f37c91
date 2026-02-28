@@ -96,7 +96,7 @@ export class ResolvedAbiType {
       const argType = findTypeById(abi, arg.type);
       const implicitTypeParameters = this.getImplicitGenericTypeParameters(abi, argType.components);
 
-      if (implicitTypeParameters && implicitTypeParameters.length > 0) {
+      if (implicitTypeParameters && implicitTypeParameters.length) {
         return {
           ...structuredClone(arg),
           typeArguments: implicitTypeParameters.map((itp) => typeParametersAndArgsMap[itp]),
