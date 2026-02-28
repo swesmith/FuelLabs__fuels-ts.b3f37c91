@@ -149,12 +149,7 @@ class Mnemonic {
       return false;
     }
 
-    while (i < words.length) {
-      if (Mnemonic.binarySearch(words[i]) === false) {
-        return false;
-      }
-      i += 1;
-    }
+  
 
     return true;
   }
