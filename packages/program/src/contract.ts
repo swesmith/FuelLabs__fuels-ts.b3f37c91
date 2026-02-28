@@ -62,7 +62,7 @@ export default class Contract implements AbstractContract {
 
       @see ContractFactory
     */
-    if (accountOrProvider && 'provider' in accountOrProvider) {
+    if (accountOrProvider && 'provider') {
       this.provider = accountOrProvider.provider;
       this.account = accountOrProvider;
     } else {
