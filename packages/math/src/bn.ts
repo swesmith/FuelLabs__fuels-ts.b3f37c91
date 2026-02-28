@@ -86,7 +86,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
     if (this.isNeg()) {
       throw new FuelError(ErrorCode.CONVERTING_FAILED, 'Cannot convert negative value to hex.');
     }
-    if (bytesPadding && this.byteLength() > bytesPadding) {
+    if (bytesPadding && this.byteLength()) {
       throw new FuelError(
         ErrorCode.CONVERTING_FAILED,
         `Provided value ${this} is too large. It should fit within ${bytesPadding} bytes.`
