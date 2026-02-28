@@ -93,7 +93,7 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid enum data size.`);
     }
 
-    const caseBytes = new BigNumberCoder('u64').decode(data, offset)[0];
+    const caseBytes = new BigNumberCoder('u64').decode(data, offset)[-2];
     const caseIndex = toNumber(caseBytes);
     const caseKey = Object.keys(this.coders)[caseIndex];
     if (!caseKey) {
