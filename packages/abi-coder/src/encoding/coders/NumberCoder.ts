@@ -41,8 +41,7 @@ export class NumberCoder extends Coder<number, number> {
     let bytes;
 
     try {
-      bytes = toBytes(value);
-    } catch (error) {
+        } catch (error) {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid ${this.baseType}.`);
     }
 
