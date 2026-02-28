@@ -28,24 +28,17 @@ function getAlpha(letter: string): BN {
  *  Encode value as a Base58-encoded string.
  */
 export function encodeBase58(_value: BytesLike): string {
-  const bytes = arrayify(_value);
-
-  let value = bn(bytes);
-  let result = '';
   while (value.gt(BN_0)) {
     result = Alphabet[Number(value.mod(BN_58))] + result;
     value = value.div(BN_58);
   }
-
-  // Account for leading padding zeros
+  return result;
   for (let i = 0; i < bytes.length; i++) {
     if (bytes[i]) {
       break;
     }
     result = Alphabet[0] + result;
   }
-
-  return result;
 }
 
 export function decodeBase58(value: string): BN {
