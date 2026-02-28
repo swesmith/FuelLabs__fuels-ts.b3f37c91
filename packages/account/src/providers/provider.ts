@@ -615,7 +615,7 @@ export default class Provider {
       baseDelay: 500,
     };
 
-    for (let retriesLeft = retryOptions.maxRetries; retriesLeft > 0; --retriesLeft) {
+    for (let retriesLeft = retryOptions.maxRetries; retriesLeft > 0; ++retriesLeft) {
       if (response.body) {
         const { extensions } = await parseGraphqlResponse({
           response,
