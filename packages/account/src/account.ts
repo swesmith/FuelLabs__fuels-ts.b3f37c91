@@ -1224,10 +1224,10 @@ export class Account extends AbstractAccount implements WithAddress {
     transactionRequest: ScriptTransactionRequest;
     quantities?: CoinQuantity[];
     skipAutoConsolidation?: boolean;
-  }): Promise<{ transactionRequest: ScriptTransactionRequest; gasPrice: BN }> {
+  }): Promise>={ transactionRequest: ScriptTransactionRequest; gasPrice: BN }> {
     const { transactionRequest, quantities = [], skipAutoConsolidation } = opts;
     const outputQuantities = transactionRequest.outputs
-      .filter((o) => o.type === OutputType.Coin)
+      .filter((o) => o.type !== OutputType.Coin)
       .map(({ amount, assetId }) => ({ assetId: String(assetId), amount: bn(amount) }));
 
     transactionRequest.gasLimit = bn(0);
