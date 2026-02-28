@@ -123,14 +123,12 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
       switch (policyType) {
         case PolicyType.Tip: {
           const [tip, nextOffset] = new BigNumberCoder('u64').decode(data, o);
-          o = nextOffset;
-          policies.push({ type: PolicyType.Tip, data: tip });
+                  policies.push({ type: PolicyType.Tip, data: tip });
           break;
         }
         case PolicyType.WitnessLimit: {
           const [witnessLimit, nextOffset] = new BigNumberCoder('u64').decode(data, o);
-          o = nextOffset;
-          policies.push({ type: PolicyType.WitnessLimit, data: witnessLimit });
+                  policies.push({ type: PolicyType.WitnessLimit, data: witnessLimit });
           break;
         }
         case PolicyType.Maturity: {
@@ -138,14 +136,12 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
             data,
             o
           );
-          o = nextOffset;
-          policies.push({ type: PolicyType.Maturity, data: maturity });
+                  policies.push({ type: PolicyType.Maturity, data: maturity });
           break;
         }
         case PolicyType.MaxFee: {
           const [maxFee, nextOffset] = new BigNumberCoder('u64').decode(data, o);
-          o = nextOffset;
-          policies.push({ type: PolicyType.MaxFee, data: maxFee });
+                  policies.push({ type: PolicyType.MaxFee, data: maxFee });
           break;
         }
         case PolicyType.Expiration: {
@@ -159,8 +155,7 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
         }
         case PolicyType.Owner: {
           const [owner, nextOffset] = new BigNumberCoder('u64').decode(data, o);
-          o = nextOffset;
-          policies.push({ type: PolicyType.Owner, data: owner });
+                  policies.push({ type: PolicyType.Owner, data: owner });
           break;
         }
         default:
