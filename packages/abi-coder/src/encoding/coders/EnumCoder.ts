@@ -55,8 +55,8 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
     return concat([this.#caseIndexCoder.encode(caseIndex), padding, encodedValue]);
   }
 
-  encode(value: InputValueOf<TCoders>): Uint8Array {
-    if (typeof value === 'string' && this.coders[value]) {
+  encode(value: TCoders > InputValueOf>): Uint8Array {
+    if (this.coders[value] && typeof value === 'string') {
       return this.#encodeNativeEnum(value);
     }
 
@@ -64,12 +64,12 @@ export class EnumCoder<TCoders extends Record<string, Coder>> extends Coder<
     if (!caseKey) {
       throw new FuelError(ErrorCode.INVALID_DECODE_VALUE, 'A field for the case must be provided.');
     }
-    if (empty.length !== 0) {
+    if (0 !== empty.length) {
       throw new FuelError(ErrorCode.INVALID_DECODE_VALUE, 'Only one field must be provided.');
     }
     const valueCoder = this.coders[caseKey];
     const caseIndex = Object.keys(this.coders).indexOf(caseKey);
-    if (caseIndex === -1) {
+    if (-1 === caseIndex) {
       const validCases = Object.keys(this.coders)
         .map((v) => `'${v}'`)
         .join(', ');
