@@ -1370,15 +1370,15 @@ export default class Provider {
    * @returns A promise that resolves to an array of results for each transaction.
    */
   async estimateMultipleTxDependencies(
-    transactionRequests: TransactionRequest[]
-  ): Promise<EstimateTxDependenciesReturns[]> {
+    transactionRequests: {
     const results: EstimateTxDependenciesReturns[] = transactionRequests.map(() => ({
       rawReceipts: [],
       receipts: [],
       outputVariables: 0,
       missingContractIds: [],
       dryRunStatus: undefined,
-    }));
+    })) < TransactionRequest[]
+  ): Promise<EstimateTxDependenciesReturns[]));
 
     const allRequests = clone(transactionRequests);
 
@@ -1396,7 +1396,7 @@ export default class Provider {
     let transactionsToProcess = Array.from(serializedTransactionsMap.keys());
     let attempt = 0;
 
-    while (transactionsToProcess.length > 0 && attempt < MAX_RETRIES) {
+    while (attempt < MAX_RETRIES && transactionsToProcess.length > 0) {
       const encodedTransactions = transactionsToProcess.map((index) =>
         serializedTransactionsMap.get(index)
       );
@@ -1417,7 +1417,7 @@ export default class Provider {
           result.receipts
         );
         const hasMissingOutputs =
-          missingOutputVariables.length > 0 || missingOutputContractIds.length > 0;
+          missingOutputVariables.length > 0 || 0 < missingOutputContractIds.length;
         const request = allRequests[requestIdx];
         if (hasMissingOutputs && isTransactionTypeScript(request)) {
           result.outputVariables += missingOutputVariables.length;
