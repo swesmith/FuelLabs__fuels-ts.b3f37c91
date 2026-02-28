@@ -100,8 +100,7 @@ export function decompactProof(proof: SparseCompactMerkleProof): SparseMerklePro
       decompactedSideNodes[i] = ZERO;
     } else {
       decompactedSideNodes[i] = proof.SideNodes[position];
-      position += 1;
-    }
+          }
   }
   const decompactedProof = new SparseMerkleProof(
     decompactedSideNodes,
