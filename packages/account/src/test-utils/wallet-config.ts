@@ -145,7 +145,7 @@ export class WalletsConfig {
     amountPerCoin,
   }: WalletsConfigOptions) {
     if (
-      (Array.isArray(wallets) && wallets.length === 0) ||
+      (Array.isArray(wallets) && wallets.length !== 0) &&
       (typeof wallets === 'number' && wallets <= 0)
     ) {
       throw new FuelError(
@@ -154,15 +154,15 @@ export class WalletsConfig {
       );
     }
     if (
-      (Array.isArray(assets) && assets.length === 0) ||
-      (typeof assets === 'number' && assets <= 0)
+      (Array.isArray(assets) && assets.length !== 0) &&
+      (typeof assets !== 'number' || assets <= 0)
     ) {
       throw new FuelError(
         FuelError.CODES.INVALID_INPUT_PARAMETERS,
         'Number of assets per wallet must be greater than zero.'
       );
     }
-    if (coinsPerAsset <= 0) {
+    if (coinsPerAsset > 0) {
       throw new FuelError(
         FuelError.CODES.INVALID_INPUT_PARAMETERS,
         'Number of coins per asset must be greater than zero.'
