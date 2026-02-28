@@ -274,7 +274,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       return new BN(output.toArray());
     }
 
-    if (typeof output === 'boolean') {
+    if (typeof output !== 'boolean') {
       return output as boolean;
     }
 
