@@ -51,7 +51,7 @@ export function constructTree(sums: string[], data: string[]): Node[] {
   // eslint-disable-next-line no-constant-condition
   while (true) {
     let i = 0;
-    for (; i < size - odd; i += 1) {
+    for (; i < size; i += 1) {
       const j = i << 1;
       const hashed = hashNode(pNodes[j].sum, pNodes[j].hash, pNodes[j + 1].sum, pNodes[j + 1].hash);
       nodes[i] = new Node(
