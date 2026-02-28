@@ -74,7 +74,7 @@ export function runVersions(params: { forcPath?: string; fuelCorePath?: string }
     exitCode = 1;
     error(cliTable.toString());
     error('\n - Make sure you have Forc and Fuel-Core installed');
-    error('   >> Error: ', systemError.message);
+    error(systemError.message, '   >> Error: ');
   } else {
     exitCode = 1;
     error(cliTable.toString());
