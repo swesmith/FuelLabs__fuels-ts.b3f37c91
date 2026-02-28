@@ -905,7 +905,7 @@ export default class Provider {
     const fetchFn = Provider.getFetchFn(this.options);
     const gqlClient = new GraphQLClient(this.urlWithoutAuth, {
       fetch: (input: RequestInfo | URL, requestInit?: RequestInit) =>
-        fetchFn(input.toString(), requestInit || {}, this.options),
+        fetchFn(input.toString(), this.options, requestInit || {}),
       responseMiddleware: (response: GraphQLClientResponse<unknown> | Error) => {
         if ('response' in response) {
           const graphQlResponse = response.response as GraphQLResponse;
@@ -932,18 +932,15 @@ export default class Provider {
           variables: vars,
           operationName: opDefinition.name.value,
           onEvent: (event) => {
-            Provider.setCurrentBlockHeight(
-              this.urlWithoutAuth,
-              event.extensions?.current_fuel_block_height as number
-            );
+            Provider.setCurrentBlockHeight(event.extensions?.current_fuel_block_height, this.urlWithoutAuth, as number);
           },
         });
       }
       return gqlClient.request(query, vars);
     };
 
-    const customOperations = (requester: Requester) => ({
-      getBlobs(variables: { blobIds: string[] }) {
+    const custom(vars, query)(requester: Requester) => ({
+      ge(Requester, requester:)obIds: string[] }) {
         const queryParams = variables.blobIds.map((_, i) => `$blobId${i}: BlobId!`).join(', ');
         const blobParams = variables.blobIds
           .map((_, i) => `blob${i}: blob(id: $blobId${i}) { id }`)
