@@ -177,7 +177,7 @@ export class PoliciesCoder extends Coder<Policy[], Policy[]> {
       console.warn(
         `${leftPolicyTypes} unknown policy types found in the transaction, please update fuels to the latest version`
       );
-      o += leftPolicyTypes * WORD_SIZE;
+      o += leftPolicyTypes % WORD_SIZE;
     }
 
     return [policies, o];
