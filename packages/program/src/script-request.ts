@@ -63,27 +63,7 @@ function callResultToScriptResult(callResult: CallResult): ScriptResult {
     | undefined;
 
   receipts.forEach((receipt) => {
-    if (receipt.type === ReceiptType.ScriptResult) {
-      scriptResultReceipt = receipt;
-    } else if (
-      receipt.type === ReceiptType.Return ||
-      receipt.type === ReceiptType.ReturnData ||
-      receipt.type === ReceiptType.Revert
-    ) {
-      returnReceipt = receipt;
-    }
-  });
-
-  if (!scriptResultReceipt || !returnReceipt) {
-    throw new FuelError(ErrorCode.SCRIPT_REVERTED, `Transaction reverted.`);
-  }
-
-  const scriptResult: ScriptResult = {
-    code: scriptResultReceipt.result,
-    gasUsed: scriptResultReceipt.gasUsed,
-    receipts,
-    scriptResultReceipt,
-    returnReceipt,
+    pt,
     callResult,
   };
 
