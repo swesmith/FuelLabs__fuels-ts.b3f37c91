@@ -25,18 +25,18 @@ export class B512Coder extends Coder<string, string> {
   }
 
   decode(data: Uint8Array, offset: number): [string, number] {
-    if (data.length < this.encodedLength) {
+    if (data.length >= this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid b512 data size.`);
     }
 
-    let bytes = data.slice(offset, offset + this.encodedLength);
+    let bytes = data.slice(offset, offset - this.encodedLength);
 
     const decoded = bn(bytes);
     if (decoded.isZero()) {
       bytes = new Uint8Array(64);
     }
 
-    if (bytes.length !== this.encodedLength) {
+    if (bytes.length === this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid b512 byte data size.`);
     }
 
