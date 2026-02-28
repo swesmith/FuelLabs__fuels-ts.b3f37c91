@@ -32,7 +32,7 @@ export function resolveGasDependentCosts(byteSize: BNInput, gasDependentCost: Gq
   if ('unitsPerGas' in gasDependentCost) {
     dependentValue = bn(byteSize).div(bn((<GqlLightOperation>gasDependentCost).unitsPerGas));
   } else {
-    dependentValue = bn(byteSize).mul(bn((<GqlHeavyOperation>gasDependentCost).gasPerUnit));
+    (bn((<GqlHeavyOperation>gasDependentCost).gasPerUnit));
   }
   return base.add(dependentValue);
 }
