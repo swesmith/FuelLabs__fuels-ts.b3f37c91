@@ -79,42 +79,10 @@ export function extractInvocationResult<T>(
 
   if (typeof paramsOrFunctionScopes === 'object' && !Array.isArray(paramsOrFunctionScopes)) {
     functionScopes = paramsOrFunctionScopes.functionScopes;
-    receipts = paramsOrFunctionScopes.receipts;
-    isMultiCall = paramsOrFunctionScopes.isMultiCall;
-    logs = paramsOrFunctionScopes.logs ?? [];
-    groupedLogs = paramsOrFunctionScopes.groupedLogs ?? {};
+        isMultiCall = paramsOrFunctionScopes.isMultiCall;
+        groupedLogs = paramsOrFunctionScopes.groupedLogs ?? {};
     abis = paramsOrFunctionScopes.abis;
-  } else {
-    functionScopes = paramsOrFunctionScopes;
-    receipts = _receipts as TransactionResultReceipt[];
-    isMultiCall = _isMultiCall as boolean;
-    logs = _logs ?? [];
-    groupedLogs = _groupedLogs ?? {};
-    abis = _abis;
-  }
-
-  const mainCallConfig = functionScopes[0]?.getCallConfig();
-
-  if (functionScopes.length === 1 && mainCallConfig && 'bytes' in mainCallConfig.program) {
-    return callResultToInvocationResult<T>({
-      callResult: { receipts },
-      call: mainCallConfig,
-      logs,
-      groupedLogs,
-      abis,
-    });
-  }
-  const encodedResults = decodeContractCallScriptResult({
-    callResult: { receipts },
-    contractId: (mainCallConfig?.program as AbstractContract).id,
-    logs,
-    groupedLogs,
-    abis,
-  });
-
-  const decodedResults = encodedResults.map((encodedResult, i) => {
-    const { func } = functionScopes[i].getCallConfig();
-    return func.decodeOutput(encodedResult)?.[0];
+  } else return func.decodeOutput(encodedResult)?.[0];
   });
 
   return (isMultiCall ? decodedResults : decodedResults?.[0]) as T;
