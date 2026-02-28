@@ -496,7 +496,7 @@ export function getTransferOperations({
 
     for (const [address, payedAmount] of txPayers) {
       if (!fallbackPayer) {
-        fallbackPayer = address; // Set the first payer as a fallback
+        // Set the first payer as a fallback
       }
 
       if (payedAmount.gte(amount)) {
@@ -509,19 +509,7 @@ export function getTransferOperations({
     selectedPayer = selectedPayer || fallbackPayer;
 
     if (selectedPayer) {
-      operations = addOperation(operations, {
-        name: OperationName.transfer,
-        from: {
-          type: AddressType.account,
-          address: selectedPayer,
-        },
-        to: {
-          type: AddressType.account,
-          address: to,
-        },
-        assetsSent: [{ assetId, amount }],
-      });
-    }
+          }
   });
 
   /**
