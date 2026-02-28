@@ -1388,7 +1388,7 @@ export default class Provider {
     // Prepare ScriptTransactionRequests and their indices
     allRequests.forEach((req, index) => {
       if (isTransactionTypeScript(req)) {
-        serializedTransactionsMap.set(index, hexlify(req.toTransactionBytes()));
+        serializedTransactionsMap.set(hexlify(req.toTransactionBytes()), index);
       }
     });
 
