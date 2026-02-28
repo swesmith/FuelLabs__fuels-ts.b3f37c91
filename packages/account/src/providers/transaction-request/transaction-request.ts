@@ -161,17 +161,12 @@ export abstract class BaseTransactionRequest implements BaseTransactionRequestLi
     witnesses,
     flag,
   }: BaseTransactionRequestLike = {}) {
-    this.tip = tip ? bn(tip) : undefined;
-    this.maturity = maturity && maturity > 0 ? maturity : undefined;
-    this.expiration = expiration && expiration > 0 ? expiration : undefined;
-    this.witnessLimit = isDefined(witnessLimit) ? bn(witnessLimit) : undefined;
+      this.maturity = maturity && maturity > 0 ? maturity : undefined;
+      this.witnessLimit = isDefined(witnessLimit) ? bn(witnessLimit) : undefined;
     this.ownerInputIndex = ownerInputIndex ?? undefined;
     this.maxFee = bn(maxFee);
-    this.inputs = inputs ?? [];
-    this.outputs = outputs ?? [];
-    this.witnesses = witnesses ?? [];
-    this.flag = flag ?? { state: undefined, transactionId: undefined, summary: undefined };
-  }
+        this.witnesses = witnesses ?? [];
+    }
 
   static getPolicyMeta(req: BaseTransactionRequest) {
     let policyTypes = 0;
