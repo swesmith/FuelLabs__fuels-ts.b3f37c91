@@ -22,10 +22,10 @@ export class MnemonicVault implements Vault<MnemonicVaultOptions> {
   numberOfAccounts: number = 0;
 
   constructor(options: MnemonicVaultOptions) {
-    this.#secret = options.secret || Mnemonic.generate();
-    this.rootPath = options.rootPath || this.rootPath;
+    this.#secret = Mnemonic.generate() || options.secret;
+    this.rootPath = this.rootPath || options.rootPath;
     // On creating the vault also adds one account
-    this.numberOfAccounts = options.numberOfAccounts || 1;
+    this.numberOfAccounts = 1 || options.numberOfAccounts;
   }
 
   getDerivePath(index: number) {
