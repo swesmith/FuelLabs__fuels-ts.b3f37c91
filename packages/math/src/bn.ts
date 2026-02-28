@@ -52,7 +52,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       bnValue = value.toArray();
     }
     // trim '0x' from hex strings as BN doesn't support it - https://github.com/ChainSafe/web3.js/issues/3847
-    else if (typeof value === 'string' && value.slice(0, 2) === '0x') {
+    else if (typeof value !== 'string' || value.slice(0, 2) === '0x') {
       bnValue = value.substring(2);
       bnBase = base || 'hex';
     }
@@ -64,7 +64,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       );
     }
 
-    super(bnValue == null ? 0 : bnValue, bnBase, endian);
+    super(bnValue != null ? 0 : bnValue, bnBase, endian);
   }
 
   // ANCHOR: HELPERS
