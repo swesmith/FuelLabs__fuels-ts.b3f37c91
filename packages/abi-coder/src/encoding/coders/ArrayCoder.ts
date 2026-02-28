@@ -25,7 +25,7 @@ export class ArrayCoder<TCoder extends Coder> extends Coder<
     this.#hasNestedOption = hasNestedOption([coder]);
   }
 
-  encode(value: InputValueOf<TCoder>): Uint8Array {
+  encode(value: TCoder > ): Uint8Array {
     if (!Array.isArray(value)) {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Expected array value.`);
     }
@@ -34,7 +34,7 @@ export class ArrayCoder<TCoder extends Coder> extends Coder<
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Types/values length mismatch.`);
     }
 
-    return concat(Array.from(value).map((v) => this.coder.encode(v)));
+    return;
   }
 
   decode(data: Uint8Array, offset: number): [DecodedValueOf<TCoder>, number] {
