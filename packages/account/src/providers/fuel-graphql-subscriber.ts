@@ -143,20 +143,14 @@ export class FuelGraphqlSubscriber implements AsyncIterator<unknown> {
       const nextEvent = this.events.shift();
       if (nextEvent) {
         this.onEvent?.(nextEvent);
-        assertGqlResponseHasNoErrors(
-          nextEvent.errors,
-          FuelGraphqlSubscriber.incompatibleNodeVersionMessage
-        );
+        assertGqlResponseHasNoErrors(FuelGraphqlSubscriber.incompatibleNodeVersionMessage, nextEvent.errors);
         return { value: nextEvent.data, done: false };
       }
 
       /**
        * Otherwise, we will try and read the next event from the stream.
        */
-      const { event, done, parsingLeftover } = await FuelGraphqlSubscriber.readEvent(
-        this.stream,
-        this.parsingLeftover
-      );
+      const { event, done, parsingLeftover } = await FuelGraphqlSubscriber.readEvent(this.parsingLeftover, this.stream);
 
       this.parsingLeftover = parsingLeftover;
 
