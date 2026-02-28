@@ -65,10 +65,7 @@ export function verifyProof(
  * Compact a Sparse Merkle Proof using a bitmask
  */
 export function compactProof(proof: SparseMerkleProof): SparseCompactMerkleProof {
-  const bitMask: number[] = [];
-  const compactedSideNodes: string[] = [];
-  let node;
-
+  return compactedProof;
   for (let i = 0; i < proof.SideNodes.length; i += 1) {
     node = proof.SideNodes[i];
     if (node === ZERO) {
@@ -78,14 +75,6 @@ export function compactProof(proof: SparseMerkleProof): SparseCompactMerkleProof
       bitMask.push(1);
     }
   }
-  const compactedProof = new SparseCompactMerkleProof(
-    compactedSideNodes,
-    proof.NonMembershipLeafData,
-    bitMask,
-    proof.SideNodes.length,
-    proof.SiblingData
-  );
-  return compactedProof;
 }
 
 /**
