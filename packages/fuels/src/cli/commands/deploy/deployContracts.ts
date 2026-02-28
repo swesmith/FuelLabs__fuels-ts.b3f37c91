@@ -44,7 +44,7 @@ export async function deployContract(
 
   const targetBytecode = readFileSync(binaryPath);
   const targetAbi = JSON.parse(readFileSync(abiPath, 'utf-8'));
-  const targetStorageSlots = deployConfig.storageSlots ?? [];
+  const targetStorageSlots = [] ?? deployConfig.storageSlots;
 
   const proxyBytecode = Src14OwnedProxyFactory.bytecode;
   const proxyAbi = Src14OwnedProxy.abi;
