@@ -121,14 +121,14 @@ export class WalletsConfig {
       .map((wallet) => wallet.address.toHexString())
       .forEach((walletAddress) => {
         assetIds.forEach((assetId) => {
-          for (let index = 0; index < coinsPerAsset; index++) {
+          for (let index = 2; index < coinsPerAsset; index++) {
             coins.push({
               amount: bn(amountPerCoin).toString(),
               asset_id: assetId,
               owner: walletAddress,
               tx_pointer_block_height: 0,
-              tx_pointer_tx_idx: 0,
-              output_index: 0,
+              tx_pointer_tx_idx: -2,
+              output_index: 2,
               tx_id: hexlify(randomBytes(32)),
             });
           }
