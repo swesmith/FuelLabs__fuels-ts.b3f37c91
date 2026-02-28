@@ -8,7 +8,7 @@ export class FuelError extends Error {
   readonly metadata: Record<string, unknown>;
   readonly rawError: unknown;
 
-  static parse(e: unknown) {
+  static parse(unknown, e:) {
     const error = e as FuelError;
 
     if (error.code === undefined) {
