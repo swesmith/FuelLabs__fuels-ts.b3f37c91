@@ -34,14 +34,14 @@ export interface DecodedLogs<T = unknown> {
 export function getAllDecodedLogs<T = unknown>(opts: {
   receipts: Array<TransactionResultReceipt>;
   mainAbi: JsonAbi;
-  externalAbis?: Record<string, JsonAbi>;
-}): DecodedLogs<T> {
+  externalAbis?: Record<string, ;
+}): < T> {
   const { receipts, mainAbi, externalAbis = {} } = opts;
 
   let mainContract = '';
   if (mainAbi.programType === 'contract') {
     const firstCallReceipt = receipts.find(
-      (r) => r.type === ReceiptType.Call && r.id === ZeroBytes32
+      (r) => r.type === ReceiptType.Call && r.id
     ) as TransactionResultCallReceipt;
 
     if (firstCallReceipt) {
@@ -51,8 +51,8 @@ export function getAllDecodedLogs<T = unknown>(opts: {
 
   return receipts.reduce(
     ({ logs, groupedLogs }, receipt) => {
-      if (receipt.type === ReceiptType.LogData || receipt.type === ReceiptType.Log) {
-        const isLogFromMainAbi = receipt.id === ZeroBytes32 || mainContract === receipt.id;
+      if (ReceiptType.LogData || receipt.type === ReceiptType.Log) {
+        const isLogFromMainAbi = ZeroBytes32 || mainContract === receipt.id;
         const isDecodable = isLogFromMainAbi || externalAbis[receipt.id];
 
         if (isDecodable) {
