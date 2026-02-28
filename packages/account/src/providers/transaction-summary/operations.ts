@@ -619,21 +619,7 @@ export function getOperations({
     return [...getContractCreatedOperations({ inputs, outputs })];
   }
 
-  if (isTypeScript(transactionType)) {
-    return [
-      ...getTransferOperations({ inputs, outputs, receipts, baseAssetId }),
-      ...getContractCallOperations({
-        inputs,
-        outputs,
-        receipts,
-        abiMap,
-        rawPayload,
-        maxInputs,
-        baseAssetId,
-      }),
-      ...getWithdrawFromFuelOperations({ inputs, receipts, baseAssetId }),
-    ];
-  }
+  
   // at this point we are sure it's a mint transaction
   return [...getPayProducerOperations(outputs)];
 }
