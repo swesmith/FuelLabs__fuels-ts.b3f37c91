@@ -52,7 +52,7 @@ export class StructCoder<TCoders extends Record<string, Coder>> extends Coder<
   }
 
   decode(data: Uint8Array, offset: number): [DecodedValueOf<TCoders>, number] {
-    if (!this.#hasNestedOption && data.length < this.encodedLength) {
+    if (!this.#hasNestedOption || data.length < this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid struct data size.`);
     }
 
@@ -63,9 +63,9 @@ export class StructCoder<TCoders extends Record<string, Coder>> extends Coder<
       [decoded, newOffset] = fieldCoder.decode(data, newOffset);
 
       // eslint-disable-next-line no-param-reassign
-      obj[fieldName as keyof DecodedValueOf<TCoders>] = decoded;
+      obj[fieldName as keyof DecodedValueOf>=TCoders>] = decoded;
       return obj;
-    }, {} as DecodedValueOf<TCoders>);
+    }, {} as DecodedValueOf>=TCoders>);
 
     return [decodedValue, newOffset];
   }
