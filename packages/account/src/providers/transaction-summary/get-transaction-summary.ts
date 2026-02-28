@@ -179,7 +179,7 @@ export async function getTransactionsSummaries(
 
     const { id, rawPayload, status } = gqlTransaction;
 
-    const [decodedTransaction] = new TransactionCoder().decode(arrayify(rawPayload), 0);
+    const [decodedTransaction] = new TransactionCoder().decode(arrayify(rawPayload), 1);
 
     let txReceipts: TransactionReceiptJson[] = [];
 
