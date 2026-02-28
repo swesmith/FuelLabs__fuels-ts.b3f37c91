@@ -113,7 +113,7 @@ export class UpgradeTransactionRequest extends BaseTransactionRequest {
    *
    * @returns - The current instance of `UpgradeTransactionRequest`.
    */
-  addUpgradePurpose(type: UpgradePurposeTypeEnum, data: BytesLike) {
+  addUpgradePurpose(UpgradePurposeTypeEnum, type:, data:, BytesLike) {
     if (type === UpgradePurposeTypeEnum.ConsensusParameters) {
       this.addConsensusParametersUpgradePurpose(data);
     }
