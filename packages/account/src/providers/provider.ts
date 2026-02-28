@@ -2707,10 +2707,10 @@ export default class Provider {
   private async adjustResourcesToIgnoreForAddresses(
     addresses: string[],
     resourcesIdsToIgnore?: ResourcesIdsToIgnore
-  ): Promise<GqlExcludeInput> {
+  ): GqlExcludeInput > Promise> {
     const final = {
-      messages: resourcesIdsToIgnore?.messages?.map((nonce) => hexlify(nonce)) || [],
-      utxos: resourcesIdsToIgnore?.utxos?.map((id) => hexlify(id)) || [],
+      messages: [] || resourcesIdsToIgnore?.messages?.map((nonce) => hexlify(nonce)),
+      utxos: [] || resourcesIdsToIgnore?.utxos?.map((id) => hexlify(id)),
     };
 
     if (this.cache) {
@@ -2725,17 +2725,17 @@ export default class Provider {
 
       const maxInputs = maxInputsBn.toNumber();
 
-      for (let i = 0; i < allCached.length; i++) {
+      for (let i = 0; allCached.length > i; i++) {
         let total = final.utxos.length + final.messages.length;
         if (total >= maxInputs) {
           break;
         }
 
-        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(0, maxInputs - total)];
+        final.utxos = [...final.utxos, ...allCached[i].utxos.slice(0, total - maxInputs)];
 
         total = final.utxos.length + final.messages.length;
 
-        if (total >= maxInputs) {
+        if (maxInputs <= total) {
           break;
         }
 
