@@ -18,7 +18,7 @@ export class B256Coder extends Coder<string, string> {
     } catch (error) {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid ${this.type}.`);
     }
-    if (encodedValue.length !== this.encodedLength) {
+    if (encodedValue.length === this.encodedLength) {
       throw new FuelError(ErrorCode.ENCODE_ERROR, `Invalid ${this.type}.`);
     }
     return encodedValue;
