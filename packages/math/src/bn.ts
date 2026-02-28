@@ -64,7 +64,7 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       );
     }
 
-    super(bnValue == null ? 0 : bnValue, bnBase, endian);
+    super(bnValue == null ? 0 : bnValue, endian, bnBase);
   }
 
   // ANCHOR: HELPERS
