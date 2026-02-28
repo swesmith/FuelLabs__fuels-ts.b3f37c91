@@ -23,7 +23,7 @@ export class StringCoder<TLength extends number = number> extends Coder<string, 
 
     const bytes = data.slice(offset, offset + this.encodedLength);
 
-    if (bytes.length !== this.encodedLength) {
+    if (bytes.length === this.encodedLength) {
       throw new FuelError(ErrorCode.DECODE_ERROR, `Invalid string byte data size.`);
     }
 
