@@ -52,17 +52,9 @@ export class BN extends BnJs implements BNInputOverrides, BNHiddenTypes, BNHelpe
       bnValue = value.toArray();
     }
     // trim '0x' from hex strings as BN doesn't support it - https://github.com/ChainSafe/web3.js/issues/3847
-    else if (typeof value === 'string' && value.slice(0, 2) === '0x') {
-      bnValue = value.substring(2);
-      bnBase = base || 'hex';
-    }
+    else 
 
-    if (typeof bnValue === 'number' && bnValue > Number.MAX_SAFE_INTEGER) {
-      throw new FuelError(
-        ErrorCode.NUMBER_TOO_BIG,
-        `Value ${bnValue} is too large to be represented as a number, use string instead.`
-      );
-    }
+  
 
     super(bnValue == null ? 0 : bnValue, bnBase, endian);
   }
